@@ -1,0 +1,10 @@
+{
+  "schema": "aegis-release-pointer-v1",
+  "release_id": "release-20261128T221850961451Z",
+  "report_run_id": "aegis-staged-20261128T221620Z",
+  "manifest": "releases/release-20261128T221850961451Z/release_manifest.json",
+  "report": "releases/release-20261128T221850961451Z/latest-report.md",
+  "data": "releases/release-20261128T221850961451Z/report-data.json",
+  "published_at": "2026-11-28T22:45:31.806219+00:00",
+  "status": "CURRENT"
+}
