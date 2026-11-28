@@ -25,7 +25,27 @@ const GROUP_ORDER = [
   "ust_yields",
   "volatility"
 ];
-const REPORT_PATH = "data/latest-report.md";
+const LEGACY_REPORT_PATH = "data/latest-report.md";
+const RELEASE_POINTER_PATH = "data/current-release.json";
+let REPORT_PATH = LEGACY_REPORT_PATH;
+let ACTIVE_RELEASE = null;
+
+async function resolveReportPath() {
+  try {
+    const response = await fetch(RELEASE_POINTER_PATH, { cache: "no-store" });
+    if (!response.ok) return LEGACY_REPORT_PATH;
+    const pointer = await response.json();
+    if (pointer?.schema !== "aegis-release-pointer-v1" || typeof pointer.report !== "string") {
+      return LEGACY_REPORT_PATH;
+    }
+    const report = pointer.report.trim();
+    if (!report.startsWith("releases/") || report.includes("..")) return LEGACY_REPORT_PATH;
+    ACTIVE_RELEASE = pointer;
+    return `data/${report}`;
+  } catch (_) {
+    return LEGACY_REPORT_PATH;
+  }
+}
 const INDICATOR_GROUPS = [
   {
     title: "Trend",
@@ -193,7 +213,15 @@ function parseReportMetrics(markdown) {
 }
 
 async function loadReport() {
-  const response = await fetch(REPORT_PATH);
+  REPORT_PATH = await resolveReportPath();
+  let response = await fetch(REPORT_PATH, { cache: "no-store" });
+  if (!response.ok && REPORT_PATH !== LEGACY_REPORT_PATH) {
+    // A valid pointer with an unavailable release asset must not blank the
+    // existing public report. Fall back to the compatibility URL.
+    REPORT_PATH = LEGACY_REPORT_PATH;
+    ACTIVE_RELEASE = null;
+    response = await fetch(REPORT_PATH, { cache: "no-store" });
+  }
   if (!response.ok) throw new Error("Published report not found");
   const markdown = await response.text();
   parseReportMetrics(markdown);
