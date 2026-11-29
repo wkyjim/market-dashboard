@@ -1,0 +1,2375 @@
+{
+  "market_view": "溫和成長、通膨仍高、政策偏緊但信用穩定",
+  "executive_summary": [
+    "成長與就業資料偏穩：非農增加、失業率下降，初請仍低。",
+    "通膨水準續升，核心通膨與PCE仍高，政策寬鬆空間受限。",
+    "聯邦基金利率3.88%，曲線正斜率0.25%，信用價差窄而穩定。",
+    "風險情緒中性偏弱：信用面支持，但BTC/ETH同步下跌。"
+  ],
+  "market_snapshot": [
+    {
+      "asset": "Health Care",
+      "latest": "184.20",
+      "change": "+3.80%",
+      "observation": "大型製藥與醫療服務權重高，防禦性較強；但缺乏已驗證盈利預測與修正資料，基本面判斷受限。"
+    },
+    {
+      "asset": "Consumer Staples",
+      "latest": "92.68",
+      "change": "+3.14%",
+      "observation": "WMT、COST、PG、KO等權重提供穩定性；但未見盈利預測或修正資料，不能假設基本面改善。"
+    },
+    {
+      "asset": "Consumer Discretionary",
+      "latest": "119.97",
+      "change": "+3.53%",
+      "observation": "有板塊輪動新聞支持，但缺乏盈利與修正資料；基本面改善需由後續財報確認。"
+    },
+    {
+      "asset": "Real Estate",
+      "latest": "44.14",
+      "change": "+2.94%",
+      "observation": "WELL、PLD、EQIX等權重集中於數據中心、工業與醫療地產；缺乏盈利與修正資料，基本面判斷有限。"
+    },
+    {
+      "asset": "Financials",
+      "latest": "57.16",
+      "change": "+2.84%",
+      "observation": "BRK-B、JPM、V、MA等大型權重提供質量與多元收入來源；盈利與修正資料缺失限制深度判斷。"
+    },
+    {
+      "asset": "Utilities",
+      "latest": "43.73",
+      "change": "+1.67%",
+      "observation": "NEE、SO、DUK等權重偏穩定收益；電力需求與監管結果重要，但無盈利預測或修正資料可驗證。"
+    },
+    {
+      "asset": "Materials",
+      "latest": "52.15",
+      "change": "+5.52%",
+      "observation": "LIN、NEM、VMC、ECL等權重涵蓋化工、黃金與建材；缺乏盈利與修正資料，基本面可見度不足。"
+    },
+    {
+      "asset": "Industrials",
+      "latest": "165.56",
+      "change": "+2.60%",
+      "observation": "GE、CAT、RTX、GEV等權重受資本開支、國防與基礎建設影響；無盈利與修正資料，難以確認訂單轉化。"
+    },
+    {
+      "asset": "Communication Services",
+      "latest": "107.48",
+      "change": "+4.59%",
+      "observation": "META、Google、NFLX、TTWO等權重高，具平台與內容變現能力；但盈利預測與修正資料缺失。"
+    },
+    {
+      "asset": "Information Technology",
+      "latest": "160.15",
+      "change": "-0.34%",
+      "observation": "AAPL、NVDA、MSFT等權重高，長期成長主題仍在；但沒有盈利預測、修正或前瞻估值資料，不能假設調整後已便宜。"
+    },
+    {
+      "asset": "Energy",
+      "latest": "61.67",
+      "change": "+1.28%",
+      "observation": "XOM、CVX、COP等高權重一體化與上游公司具現金流潛力；但無盈利與修正資料，不能推論盈利上行。"
+    }
+  ],
+  "macro_analysis": [
+    "觀察：實質GDP水準24611.077十億美元（2026-07）；非農就業由9月159044千人升至10月159293千人，失業率由4.2%降至4.1%；初請203000、續請1697000。判斷：成長與就業仍具韌性，但未見加速證據。",
+    "觀察：CPI由9月336.298升至10月337.476；核心CPI 338.896、核心PCE 130.902、PCE 132.257。判斷：物價水準仍上行，通膨壓力未完全消退，且缺少同比口徑。",
+    "觀察：聯邦基金有效利率3.88%（11/24及11/26一致）。判斷：政策利率仍處限制性水準；資料不足以判斷下次會議方向。",
+    "觀察：10Y-2Y利差0.25%（11/27），曲線正斜率；政策利率3.88%。判斷：利率曲線未倒掛，但缺少各期限收益率，無法判斷利率中樞下行幅度。",
+    "觀察：高收益OAS 3.72%（11/24）／3.77%（11/26），投資級OAS 0.98%／0.99%。判斷：信用價差仍窄且穩定，信用條件未見明顯壓力。",
+    "觀察：BTC 59321.4219、ETH 1645.991，11/28均下跌約0.91%；信用價差穩定。判斷：傳統信用流動性尚穩，但加密風險資產同步走弱，顯示風險偏好邊際降溫。"
+  ],
+  "multi_asset": [
+    "限制性利率與仍高物價限制估值擴張，股票更偏向板塊與廣度修復而非全面風險偏好回升。",
+    "信用價差窄且穩定，與加密資產走弱形成分歧，顯示壓力集中在高波動/久期敏感資產而非傳統信用。",
+    "曲線正斜率但缺少完整收益率，債券資金流偏流入只支持避險配置增加，不能解讀為明確降息交易。",
+    "能源、黃金與商品缺乏完整價格證據，跨資產配置結論應以股票、信用、利率與加密資金流為主。"
+  ],
+  "macro_source_ids": [
+    "S001",
+    "S002",
+    "S003",
+    "S004",
+    "S005",
+    "S006",
+    "S007"
+  ],
+  "sectors": [
+    {
+      "sector": "Health Care",
+      "score": 72,
+      "relative_performance_5d": "2.06%",
+      "relative_performance_20d": "5.42%",
+      "relative_performance_60d": "11.31%",
+      "relative_position": "短中長期均明顯跑贏SPY，60日相對表現居前，屬防禦與品質兼具的強勢板塊。",
+      "earnings_outlook": "DATA_UNAVAILABLE",
+      "earnings_revisions": "DATA_UNAVAILABLE",
+      "forward_valuation": "DATA_UNAVAILABLE",
+      "valuation_context": "Trailing P/E 30.024513，估值偏高；僅有落後估值，不能推論前瞻估值便宜。",
+      "macro_alignment": "溫和成長、失業率下降有利醫療需求；但通膨仍高與利率限制使高估值受壓。",
+      "fundamental_outlook": "大型製藥與醫療服務權重高，防禦性較強；但缺乏已驗證盈利預測與修正資料，基本面判斷受限。",
+      "major_drivers": [
+        "相對表現強勁",
+        "LLY、JNJ、ABBV等大型權重",
+        "防禦需求與人口結構支持"
+      ],
+      "risks": [
+        "Trailing P/E偏高",
+        "缺乏盈利與修正驗證",
+        "高利率環境壓抑估值"
+      ],
+      "catalysts": [
+        "後續財報與指引更新",
+        "通膨回落降低估值壓力"
+      ],
+      "relative_attractiveness": "相對吸引力偏高，但主要來自相對強度與防禦性，不是已驗證的低估。",
+      "evidence_confidence": "MEDIUM",
+      "source_ids": [
+        "S053",
+        "S055",
+        "S001",
+        "S002",
+        "S003",
+        "S004",
+        "S005",
+        "S006",
+        "S007"
+      ],
+      "return_5d_pct": 3.8,
+      "return_20d_pct": 0.09,
+      "return_60d_pct": 6.5,
+      "relative_5d_pct": 2.06,
+      "relative_20d_pct": 5.42,
+      "relative_60d_pct": 11.31,
+      "spy_return_5d_pct": 1.74,
+      "spy_return_20d_pct": -5.33,
+      "spy_return_60d_pct": -4.81,
+      "close": 184.2,
+      "etf": "XLV",
+      "view": "大型製藥與醫療服務權重高，防禦性較強；但缺乏已驗證盈利預測與修正資料，基本面判斷受限。"
+    },
+    {
+      "sector": "Consumer Staples",
+      "score": 76,
+      "relative_performance_5d": "1.4%",
+      "relative_performance_20d": "10.43%",
+      "relative_performance_60d": "13.17%",
+      "relative_position": "20日與60日相對表現非常強，5日亦跑贏，符合避險/防禦配置特徵。",
+      "earnings_outlook": "DATA_UNAVAILABLE",
+      "earnings_revisions": "DATA_UNAVAILABLE",
+      "forward_valuation": "DATA_UNAVAILABLE",
+      "valuation_context": "Trailing P/E 24.941254，較Health Care低但仍非便宜；缺少前瞻估值資料。",
+      "macro_alignment": "通膨仍高、風險情緒中性偏避險，有利必需消費的定價能力與防禦屬性；高利率仍限制估值。",
+      "fundamental_outlook": "WMT、COST、PG、KO等權重提供穩定性；但未見盈利預測或修正資料，不能假設基本面改善。",
+      "major_drivers": [
+        "強勢相對表現",
+        "防禦性與必需需求",
+        "大型消費龍頭集中度高"
+      ],
+      "risks": [
+        "估值不算低",
+        "若成長重新加速可能落後周期性板塊",
+        "缺乏盈利驗證"
+      ],
+      "catalysts": [
+        "通膨/消費數據更新",
+        "財報與同店銷售指引"
+      ],
+      "relative_attractiveness": "相對吸引力高，因相對強度與宏觀避險契合度佳；但估值與盈利可見度限制評分。",
+      "evidence_confidence": "MEDIUM",
+      "source_ids": [
+        "S058",
+        "S064",
+        "S001",
+        "S002",
+        "S003",
+        "S004",
+        "S005",
+        "S006",
+        "S007"
+      ],
+      "return_5d_pct": 3.14,
+      "return_20d_pct": 5.1,
+      "return_60d_pct": 8.36,
+      "relative_5d_pct": 1.4,
+      "relative_20d_pct": 10.43,
+      "relative_60d_pct": 13.17,
+      "spy_return_5d_pct": 1.74,
+      "spy_return_20d_pct": -5.33,
+      "spy_return_60d_pct": -4.81,
+      "close": 92.68,
+      "etf": "XLP",
+      "view": "WMT、COST、PG、KO等權重提供穩定性；但未見盈利預測或修正資料，不能假設基本面改善。"
+    },
+    {
+      "sector": "Consumer Discretionary",
+      "score": 68,
+      "relative_performance_5d": "1.79%",
+      "relative_performance_20d": "8.57%",
+      "relative_performance_60d": "9.26%",
+      "relative_position": "各期均跑贏SPY，20日與60日相對表現強，顯示修復性輪動。",
+      "earnings_outlook": "DATA_UNAVAILABLE",
+      "earnings_revisions": "DATA_UNAVAILABLE",
+      "forward_valuation": "DATA_UNAVAILABLE",
+      "valuation_context": "Trailing P/E 25.108828，估值中等偏高；AMZN與TSLA合計權重高，指數表現易受少數個股影響。",
+      "macro_alignment": "就業與GDP仍具韌性支持可選消費；但通膨偏高、政策利率限制與風險偏好偏弱構成壓力。",
+      "fundamental_outlook": "有板塊輪動新聞支持，但缺乏盈利與修正資料；基本面改善需由後續財報確認。",
+      "major_drivers": [
+        "相對表現改善",
+        "BofA輪動相關報道",
+        "AMZN、TSLA高權重"
+      ],
+      "risks": [
+        "高利率壓抑耐用品與信貸消費",
+        "權重集中",
+        "缺乏盈利與前瞻估值資料"
+      ],
+      "catalysts": [
+        "零售與消費信心數據",
+        "大型零售/平台公司財報"
+      ],
+      "relative_attractiveness": "相對吸引力中高，動能與輪動訊號正面，但宏觀與估值限制其領先持續性。",
+      "evidence_confidence": "MEDIUM",
+      "source_ids": [
+        "S059",
+        "S062",
+        "S001",
+        "S002",
+        "S003",
+        "S004",
+        "S005",
+        "S006",
+        "S007"
+      ],
+      "return_5d_pct": 3.53,
+      "return_20d_pct": 3.24,
+      "return_60d_pct": 4.45,
+      "relative_5d_pct": 1.79,
+      "relative_20d_pct": 8.57,
+      "relative_60d_pct": 9.26,
+      "spy_return_5d_pct": 1.74,
+      "spy_return_20d_pct": -5.33,
+      "spy_return_60d_pct": -4.81,
+      "close": 119.97,
+      "etf": "XLY",
+      "view": "有板塊輪動新聞支持，但缺乏盈利與修正資料；基本面改善需由後續財報確認。"
+    },
+    {
+      "sector": "Real Estate",
+      "score": 61,
+      "relative_performance_5d": "1.2%",
+      "relative_performance_20d": "7.84%",
+      "relative_performance_60d": "5.75%",
+      "relative_position": "各期均跑贏SPY，但60日相對幅度低於主要防禦板塊。",
+      "earnings_outlook": "DATA_UNAVAILABLE",
+      "earnings_revisions": "DATA_UNAVAILABLE",
+      "forward_valuation": "DATA_UNAVAILABLE",
+      "valuation_context": "Trailing P/E 29.474401，估值偏高；利率敏感板塊在限制性利率下估值容錯率較低。",
+      "macro_alignment": "信用價差穩定有利融資環境；但政策利率3.88%且通膨仍高，對REITs估值與資本成本不利。",
+      "fundamental_outlook": "WELL、PLD、EQIX等權重集中於數據中心、工業與醫療地產；缺乏盈利與修正資料，基本面判斷有限。",
+      "major_drivers": [
+        "信用價差穩定",
+        "相對表現轉強",
+        "數據中心與工業地產權重"
+      ],
+      "risks": [
+        "利率敏感度高",
+        "Trailing P/E偏高",
+        "缺乏盈利與前瞻估值驗證"
+      ],
+      "catalysts": [
+        "利率預期變化",
+        "REITs財報與租賃數據"
+      ],
+      "relative_attractiveness": "相對吸引力中等，短期相對強勢正面，但高估值與利率約束使其不宜僅憑動能看好。",
+      "evidence_confidence": "MEDIUM",
+      "source_ids": [
+        "S060",
+        "S065",
+        "S001",
+        "S002",
+        "S003",
+        "S004",
+        "S005",
+        "S006",
+        "S007"
+      ],
+      "return_5d_pct": 2.94,
+      "return_20d_pct": 2.51,
+      "return_60d_pct": 0.94,
+      "relative_5d_pct": 1.2,
+      "relative_20d_pct": 7.84,
+      "relative_60d_pct": 5.75,
+      "spy_return_5d_pct": 1.74,
+      "spy_return_20d_pct": -5.33,
+      "spy_return_60d_pct": -4.81,
+      "close": 44.14,
+      "etf": "XLRE",
+      "view": "WELL、PLD、EQIX等權重集中於數據中心、工業與醫療地產；缺乏盈利與修正資料，基本面判斷有限。"
+    },
+    {
+      "sector": "Financials",
+      "score": 70,
+      "relative_performance_5d": "1.1%",
+      "relative_performance_20d": "5.72%",
+      "relative_performance_60d": "3.94%",
+      "relative_position": "各期均跑贏SPY，但60日相對表現溫和，屬穩健而非爆發式領先。",
+      "earnings_outlook": "DATA_UNAVAILABLE",
+      "earnings_revisions": "DATA_UNAVAILABLE",
+      "forward_valuation": "DATA_UNAVAILABLE",
+      "valuation_context": "Trailing P/E 15.438887，為樣本中較低估值之一；但缺少前瞻估值，不能等同於前瞻便宜。",
+      "macro_alignment": "曲線正斜率、信用價差窄且穩定，對銀行與金融中介較有利；但通膨與高政策利率增加信用與交易波動風險。",
+      "fundamental_outlook": "BRK-B、JPM、V、MA等大型權重提供質量與多元收入來源；盈利與修正資料缺失限制深度判斷。",
+      "major_drivers": [
+        "正斜率曲線",
+        "信用價差穩定",
+        "Trailing P/E相對較低"
+      ],
+      "risks": [
+        "高利率下信用成本可能上升",
+        "若成長放緩，信貸需求下降",
+        "缺乏盈利與修正驗證"
+      ],
+      "catalysts": [
+        "FOMC路徑與利率曲線變化",
+        "銀行財報、信貸損失準備更新"
+      ],
+      "relative_attractiveness": "相對吸引力中高，估值與宏觀匹配度較佳；但需避免假設低Trailing P/E即代表低估。",
+      "evidence_confidence": "MEDIUM",
+      "source_ids": [
+        "S061",
+        "S066",
+        "S001",
+        "S002",
+        "S003",
+        "S004",
+        "S005",
+        "S006",
+        "S007"
+      ],
+      "return_5d_pct": 2.84,
+      "return_20d_pct": 0.39,
+      "return_60d_pct": -0.87,
+      "relative_5d_pct": 1.1,
+      "relative_20d_pct": 5.72,
+      "relative_60d_pct": 3.94,
+      "spy_return_5d_pct": 1.74,
+      "spy_return_20d_pct": -5.33,
+      "spy_return_60d_pct": -4.81,
+      "close": 57.16,
+      "etf": "XLF",
+      "view": "BRK-B、JPM、V、MA等大型權重提供質量與多元收入來源；盈利與修正資料缺失限制深度判斷。"
+    },
+    {
+      "sector": "Utilities",
+      "score": 67,
+      "relative_performance_5d": "-0.07%",
+      "relative_performance_20d": "6.7%",
+      "relative_performance_60d": "7.29%",
+      "relative_position": "5日略低於SPY，但20日與60日明顯跑贏，屬中長期防禦性領先。",
+      "earnings_outlook": "DATA_UNAVAILABLE",
+      "earnings_revisions": "DATA_UNAVAILABLE",
+      "forward_valuation": "DATA_UNAVAILABLE",
+      "valuation_context": "Trailing P/E 17.98737，估值低於多數防禦板塊；仍缺少前瞻估值資料。",
+      "macro_alignment": "風險情緒中性偏避險有利公用事業；但高利率與通膨仍對資本密集、監管回報率敏感板塊構成壓力。",
+      "fundamental_outlook": "NEE、SO、DUK等權重偏穩定收益；電力需求與監管結果重要，但無盈利預測或修正資料可驗證。",
+      "major_drivers": [
+        "中長期相對表現強",
+        "避險配置需求",
+        "Trailing P/E相對溫和"
+      ],
+      "risks": [
+        "利率敏感",
+        "監管與資本支出壓力",
+        "缺乏盈利與前瞻估值資料"
+      ],
+      "catalysts": [
+        "利率預期回落",
+        "監管裁決與電力需求更新"
+      ],
+      "relative_attractiveness": "相對吸引力中高，防禦性與估值較為平衡；短期動能略弱但中期表現支持。",
+      "evidence_confidence": "MEDIUM",
+      "source_ids": [
+        "S063",
+        "S067",
+        "S001",
+        "S002",
+        "S003",
+        "S004",
+        "S005",
+        "S006",
+        "S007"
+      ],
+      "return_5d_pct": 1.67,
+      "return_20d_pct": 1.37,
+      "return_60d_pct": 2.48,
+      "relative_5d_pct": -0.07,
+      "relative_20d_pct": 6.7,
+      "relative_60d_pct": 7.29,
+      "spy_return_5d_pct": 1.74,
+      "spy_return_20d_pct": -5.33,
+      "spy_return_60d_pct": -4.81,
+      "close": 43.73,
+      "etf": "XLU",
+      "view": "NEE、SO、DUK等權重偏穩定收益；電力需求與監管結果重要，但無盈利預測或修正資料可驗證。"
+    },
+    {
+      "sector": "Materials",
+      "score": 63,
+      "relative_performance_5d": "3.78%",
+      "relative_performance_20d": "4.61%",
+      "relative_performance_60d": "3.3%",
+      "relative_position": "5日相對表現最強之一，但20日與60日僅溫和跑贏，顯示短期反彈而非持續領先。",
+      "earnings_outlook": "DATA_UNAVAILABLE",
+      "earnings_revisions": "DATA_UNAVAILABLE",
+      "forward_valuation": "DATA_UNAVAILABLE",
+      "valuation_context": "Trailing P/E 21.687202，估值中等；缺少商品價格與前瞻估值資料，不能推論景氣上行。",
+      "macro_alignment": "溫和成長與就業韌性支持工業需求；但通膨仍高、利率限制與商品價格資料不足，使宏觀契合度有限。",
+      "fundamental_outlook": "LIN、NEM、VMC、ECL等權重涵蓋化工、黃金與建材；缺乏盈利與修正資料，基本面可見度不足。",
+      "major_drivers": [
+        "短期相對動能強",
+        "成長韌性支持工業需求",
+        "黃金與工業金屬權重"
+      ],
+      "risks": [
+        "商品價格資料不足",
+        "高利率與強勢美元可能壓抑需求",
+        "缺乏盈利與前瞻估值驗證"
+      ],
+      "catalysts": [
+        "商品價格與通膨更新",
+        "建築與製造數據"
+      ],
+      "relative_attractiveness": "相對吸引力中等，短期動能突出但中期證據不足，需更多商品與盈利資料確認。",
+      "evidence_confidence": "MEDIUM",
+      "source_ids": [
+        "S068",
+        "S073",
+        "S001",
+        "S002",
+        "S003",
+        "S004",
+        "S005",
+        "S006",
+        "S007"
+      ],
+      "return_5d_pct": 5.52,
+      "return_20d_pct": -0.72,
+      "return_60d_pct": -1.51,
+      "relative_5d_pct": 3.78,
+      "relative_20d_pct": 4.61,
+      "relative_60d_pct": 3.3,
+      "spy_return_5d_pct": 1.74,
+      "spy_return_20d_pct": -5.33,
+      "spy_return_60d_pct": -4.81,
+      "close": 52.15,
+      "etf": "XLB",
+      "view": "LIN、NEM、VMC、ECL等權重涵蓋化工、黃金與建材；缺乏盈利與修正資料，基本面可見度不足。"
+    },
+    {
+      "sector": "Industrials",
+      "score": 55,
+      "relative_performance_5d": "0.86%",
+      "relative_performance_20d": "2.64%",
+      "relative_performance_60d": "0.63%",
+      "relative_position": "各期僅小幅跑贏SPY，60日接近持平，相對動能偏弱。",
+      "earnings_outlook": "DATA_UNAVAILABLE",
+      "earnings_revisions": "DATA_UNAVAILABLE",
+      "forward_valuation": "DATA_UNAVAILABLE",
+      "valuation_context": "Trailing P/E 26.553259，估值偏高；在利率限制環境下容錯率有限。",
+      "macro_alignment": "GDP與就業韌性支持訂單與運輸需求；但缺乏加速證據，且高利率可能壓抑資本開支週期。",
+      "fundamental_outlook": "GE、CAT、RTX、GEV等權重受資本開支、國防與基礎建設影響；無盈利與修正資料，難以確認訂單轉化。",
+      "major_drivers": [
+        "GDP與就業韌性",
+        "國防與電力設備權重",
+        "輕微相對領先"
+      ],
+      "risks": [
+        "估值偏高",
+        "成長未見加速",
+        "缺乏盈利與前瞻估值資料"
+      ],
+      "catalysts": [
+        "製造業與運輸數據",
+        "國防訂單與資本開支指引"
+      ],
+      "relative_attractiveness": "相對吸引力中等偏低，宏觀支持存在但估值與相對動能不足。",
+      "evidence_confidence": "MEDIUM",
+      "source_ids": [
+        "S069",
+        "S070",
+        "S001",
+        "S002",
+        "S003",
+        "S004",
+        "S005",
+        "S006",
+        "S007"
+      ],
+      "return_5d_pct": 2.6,
+      "return_20d_pct": -2.69,
+      "return_60d_pct": -4.18,
+      "relative_5d_pct": 0.86,
+      "relative_20d_pct": 2.64,
+      "relative_60d_pct": 0.63,
+      "spy_return_5d_pct": 1.74,
+      "spy_return_20d_pct": -5.33,
+      "spy_return_60d_pct": -4.81,
+      "close": 165.56,
+      "etf": "XLI",
+      "view": "GE、CAT、RTX、GEV等權重受資本開支、國防與基礎建設影響；無盈利與修正資料，難以確認訂單轉化。"
+    },
+    {
+      "sector": "Communication Services",
+      "score": 74,
+      "relative_performance_5d": "2.85%",
+      "relative_performance_20d": "11.53%",
+      "relative_performance_60d": "0.42%",
+      "relative_position": "20日相對表現最強，5日亦強，但60日僅略跑贏，顯示近期快速修復而非長期穩定領先。",
+      "earnings_outlook": "DATA_UNAVAILABLE",
+      "earnings_revisions": "DATA_UNAVAILABLE",
+      "forward_valuation": "DATA_UNAVAILABLE",
+      "valuation_context": "Trailing P/E 17.072716，估值在成長型權重板塊中相對溫和；但缺少前瞻估值與盈利驗證。",
+      "macro_alignment": "溫和成長與穩定信用支持廣告、訂閱與平台經濟；風險偏好偏弱可能壓制高beta傳媒與遊戲。",
+      "fundamental_outlook": "META、Google、NFLX、TTWO等權重高，具平台與內容變現能力；但盈利預測與修正資料缺失。",
+      "major_drivers": [
+        "20日相對表現極強",
+        "Trailing P/E相對溫和",
+        "META與Google高權重"
+      ],
+      "risks": [
+        "60日相對表現弱",
+        "權重集中於大型平台",
+        "缺乏盈利與前瞻估值資料"
+      ],
+      "catalysts": [
+        "廣告與訂閱數據",
+        "大型平台財報與AI產品更新"
+      ],
+      "relative_attractiveness": "相對吸引力偏高，因近期動能與估值組合較佳；但需警惕60日動能未確認。",
+      "evidence_confidence": "MEDIUM",
+      "source_ids": [
+        "S071",
+        "S072",
+        "S001",
+        "S002",
+        "S003",
+        "S004",
+        "S005",
+        "S006",
+        "S007"
+      ],
+      "return_5d_pct": 4.59,
+      "return_20d_pct": 6.2,
+      "return_60d_pct": -4.39,
+      "relative_5d_pct": 2.85,
+      "relative_20d_pct": 11.53,
+      "relative_60d_pct": 0.42,
+      "spy_return_5d_pct": 1.74,
+      "spy_return_20d_pct": -5.33,
+      "spy_return_60d_pct": -4.81,
+      "close": 107.48,
+      "etf": "XLC",
+      "view": "META、Google、NFLX、TTWO等權重高，具平台與內容變現能力；但盈利預測與修正資料缺失。"
+    },
+    {
+      "sector": "Information Technology",
+      "score": 45,
+      "relative_performance_5d": "-2.08%",
+      "relative_performance_20d": "-9.82%",
+      "relative_performance_60d": "-7.96%",
+      "relative_position": "各期均明顯落後SPY，20日落後幅度最大，屬弱勢板塊。",
+      "earnings_outlook": "DATA_UNAVAILABLE",
+      "earnings_revisions": "DATA_UNAVAILABLE",
+      "forward_valuation": "DATA_UNAVAILABLE",
+      "valuation_context": "Trailing P/E 28.24282，估值偏高；在限制性利率與通膨仍高環境下，估值壓力較大。",
+      "macro_alignment": "高利率與通膨黏性不利久期較長的成長股；信用穩定提供部分支持，但不足以扭轉估值壓力。",
+      "fundamental_outlook": "AAPL、NVDA、MSFT等權重高，長期成長主題仍在；但沒有盈利預測、修正或前瞻估值資料，不能假設調整後已便宜。",
+      "major_drivers": [
+        "AI與大型科技權重",
+        "長期成長主題",
+        "信用環境穩定"
+      ],
+      "risks": [
+        "相對表現顯著落後",
+        "Trailing P/E偏高",
+        "利率與通膨壓抑估值"
+      ],
+      "catalysts": [
+        "半導體與AI資本開支更新",
+        "大型科技財報與指引"
+      ],
+      "relative_attractiveness": "相對吸引力偏低，弱勢動能與高估值抵消長期成長敘事；需盈利資料改善才可上調。",
+      "evidence_confidence": "MEDIUM",
+      "source_ids": [
+        "S076",
+        "S077",
+        "S001",
+        "S002",
+        "S003",
+        "S004",
+        "S005",
+        "S006",
+        "S007"
+      ],
+      "return_5d_pct": -0.34,
+      "return_20d_pct": -15.15,
+      "return_60d_pct": -12.77,
+      "relative_5d_pct": -2.08,
+      "relative_20d_pct": -9.82,
+      "relative_60d_pct": -7.96,
+      "spy_return_5d_pct": 1.74,
+      "spy_return_20d_pct": -5.33,
+      "spy_return_60d_pct": -4.81,
+      "close": 160.15,
+      "etf": "XLK",
+      "view": "AAPL、NVDA、MSFT等權重高，長期成長主題仍在；但沒有盈利預測、修正或前瞻估值資料，不能假設調整後已便宜。"
+    },
+    {
+      "sector": "Energy",
+      "score": 52,
+      "relative_performance_5d": "-0.46%",
+      "relative_performance_20d": "-4.92%",
+      "relative_performance_60d": "-0.46%",
+      "relative_position": "5日與60日略落後SPY，20日明顯落後，短期修復有限。",
+      "earnings_outlook": "DATA_UNAVAILABLE",
+      "earnings_revisions": "DATA_UNAVAILABLE",
+      "forward_valuation": "DATA_UNAVAILABLE",
+      "valuation_context": "Trailing P/E 15.403652，估值偏低；但能源盈利高度受油價與價差影響，缺少商品價格與前瞻估值資料。",
+      "macro_alignment": "通膨仍高可能支持能源名目價格，但缺乏能源價格驗證；溫和成長與風險偏好偏弱對需求預期支持有限。",
+      "fundamental_outlook": "XOM、CVX、COP等高權重一體化與上游公司具現金流潛力；但無盈利與修正資料，不能推論盈利上行。",
+      "major_drivers": [
+        "Trailing P/E偏低",
+        "大型一體化公司權重高",
+        "通膨環境下潜在定價支持"
+      ],
+      "risks": [
+        "缺乏能源價格資料",
+        "20日相對落後",
+        "盈利與前瞻估值不可得"
+      ],
+      "catalysts": [
+        "油價與煉油價差變化",
+        "庫存與OPEC+政策更新"
+      ],
+      "relative_attractiveness": "相對吸引力中等偏低，估值低但動能弱且關鍵商品資料不足，需更多驗證。",
+      "evidence_confidence": "MEDIUM",
+      "source_ids": [
+        "S074",
+        "S075",
+        "S001",
+        "S002",
+        "S003",
+        "S004",
+        "S005",
+        "S006",
+        "S007"
+      ],
+      "return_5d_pct": 1.28,
+      "return_20d_pct": -10.25,
+      "return_60d_pct": -5.27,
+      "relative_5d_pct": -0.46,
+      "relative_20d_pct": -4.92,
+      "relative_60d_pct": -0.46,
+      "spy_return_5d_pct": 1.74,
+      "spy_return_20d_pct": -5.33,
+      "spy_return_60d_pct": -4.81,
+      "close": 61.67,
+      "etf": "XLE",
+      "view": "XOM、CVX、COP等高權重一體化與上游公司具現金流潛力；但無盈利與修正資料，不能推論盈利上行。"
+    }
+  ],
+  "sector_fundamentals": "| Sector | 5D rel SPY | 20D rel SPY | 60D rel SPY | Revenue growth median / aggregate / weighted | Earnings growth median / aggregate | Op margin median / aggregate | P/E TTM median (n) | P/E vs 1Y | Breadth >20D | Coverage | Measurement |\n| --- | ---: | ---: | ---: | --- | --- | --- | ---: | ---: | ---: | --- | --- |\n| Health Care | +2.06% | +5.42% | +11.31% | 7.72% / 7.82% / 7.82% | 10.8% / -8.32% | 14.17% / 5.44% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 56.7% (60) | 100.0% fin / 93.3% PE | CLASSIFIED_RESEARCH_UNIVERSE |\n| Consumer Staples | +1.40% | +10.43% | +13.17% | 5.08% / 6.63% / 6.63% | 11.84% / 7.76% | 13.69% / 8.61% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 81.2% (32) | 93.9% fin / 84.8% PE | CLASSIFIED_RESEARCH_UNIVERSE |\n| Consumer Discretionary | +1.79% | +8.57% | +9.26% | 6.34% / 7.87% / 7.87% | 6.87% / 28.76% | 15.92% / 11.29% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 63.8% (47) | 100.0% fin / 95.7% PE | CLASSIFIED_RESEARCH_UNIVERSE |\n| Real Estate | +1.20% | +7.84% | +5.75% | 7.24% / 12.86% / 12.86% | 18.07% / 28.83% | 24.35% / 27.68% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 66.7% (30) | 100.0% fin / 96.7% PE | CLASSIFIED_RESEARCH_UNIVERSE |\n| Financials | +1.10% | +5.72% | +3.94% | 8.39% / 6.67% / 6.67% | 15.42% / 13.72% | 24.13% / 21.4% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 57.3% (75) | 100.0% fin / 86.8% PE | CLASSIFIED_RESEARCH_UNIVERSE |\n| Utilities | -0.07% | +6.70% | +7.29% | 8.33% / 10.94% / 10.94% | 10.87% / 17.9% | 23.04% / 22.21% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 67.7% (31) | 100.0% fin / 100.0% PE | CLASSIFIED_RESEARCH_UNIVERSE |\n| Materials | +3.78% | +4.61% | +3.30% | 8.04% / 9.11% / 9.11% | 4.34% / 8.6% | 11.33% / 13.58% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 54.2% (24) | 100.0% fin / 87.5% PE | CLASSIFIED_RESEARCH_UNIVERSE |\n| Industrials | +0.86% | +2.64% | +0.63% | 7.96% / 10.47% / 10.47% | 11.3% / 4.96% | 17.34% / 14.43% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 55.4% (83) | 97.6% fin / 96.4% PE | CLASSIFIED_RESEARCH_UNIVERSE |\n| Communication Services | +2.85% | +11.53% | +0.42% | 9.01% / 15.27% / 15.27% | -4.79% / 50.41% | 19.97% / 26.91% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 63.6% (22) | 100.0% fin / 81.8% PE | CLASSIFIED_RESEARCH_UNIVERSE |\n| Information Technology | -2.08% | -9.82% | -7.96% | 17.8% / 30.81% / 30.81% | 38.36% / 65.94% | 21.76% / 33.99% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 17.1% (76) | 100.0% fin / 93.4% PE | CLASSIFIED_RESEARCH_UNIVERSE |\n| Energy | -0.46% | -4.92% | -0.46% | 20.75% / 22.19% / 22.19% | 41.09% / 100.62% | 22.51% / 15.81% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 0.0% (21) | 95.2% fin / 90.5% PE | CLASSIFIED_RESEARCH_UNIVERSE |\n\nUniverse definitions: full historical US ticker set 15350; latest priced tickers 12880; classified research issuers 503; screening eligible universe 9053. The 503-name classified research universe is not the entire US equity universe.\nPoint-in-time note: metrics use the active classified research universe where SEC/price coverage exists. Coverage counts are shown in the table; missing fields are not estimated. Sector performance is measured through the sector ETF proxy, not full constituent returns. Market-cap values are populated for only 414 latest priced rows, so no market-cap-weighted sector aggregate is claimed. TTM periods are issuer-specific and are not calendar-aligned; prior-year comparisons use the nearest TTM observation at least 300 days earlier. SEC facts are deduplicated by CIK, metric and period. P/E values are withheld because the split-adjusted EPS lineage is not verified; the table only shows candidate P/E coverage. Sources: sec_financials.financial_metrics, public.us_equities, public.us_equities_indicators; sector relative performance uses sector ETF proxies.",
+  "sector_fundamental_coverage": [
+    {
+      "sector": "Health Care",
+      "measurement": "CLASSIFIED_RESEARCH_UNIVERSE",
+      "financial_coverage_pct": 100.0,
+      "pe_coverage_pct": 93.3,
+      "status": "FULL_UNIVERSE_WHERE_AVAILABLE"
+    },
+    {
+      "sector": "Consumer Staples",
+      "measurement": "CLASSIFIED_RESEARCH_UNIVERSE",
+      "financial_coverage_pct": 93.9,
+      "pe_coverage_pct": 84.8,
+      "status": "FULL_UNIVERSE_WHERE_AVAILABLE"
+    },
+    {
+      "sector": "Consumer Discretionary",
+      "measurement": "CLASSIFIED_RESEARCH_UNIVERSE",
+      "financial_coverage_pct": 100.0,
+      "pe_coverage_pct": 95.7,
+      "status": "FULL_UNIVERSE_WHERE_AVAILABLE"
+    },
+    {
+      "sector": "Real Estate",
+      "measurement": "CLASSIFIED_RESEARCH_UNIVERSE",
+      "financial_coverage_pct": 100.0,
+      "pe_coverage_pct": 96.7,
+      "status": "FULL_UNIVERSE_WHERE_AVAILABLE"
+    },
+    {
+      "sector": "Financials",
+      "measurement": "CLASSIFIED_RESEARCH_UNIVERSE",
+      "financial_coverage_pct": 100.0,
+      "pe_coverage_pct": 86.8,
+      "status": "FULL_UNIVERSE_WHERE_AVAILABLE"
+    },
+    {
+      "sector": "Utilities",
+      "measurement": "CLASSIFIED_RESEARCH_UNIVERSE",
+      "financial_coverage_pct": 100.0,
+      "pe_coverage_pct": 100.0,
+      "status": "FULL_UNIVERSE_WHERE_AVAILABLE"
+    },
+    {
+      "sector": "Materials",
+      "measurement": "CLASSIFIED_RESEARCH_UNIVERSE",
+      "financial_coverage_pct": 100.0,
+      "pe_coverage_pct": 87.5,
+      "status": "FULL_UNIVERSE_WHERE_AVAILABLE"
+    },
+    {
+      "sector": "Industrials",
+      "measurement": "CLASSIFIED_RESEARCH_UNIVERSE",
+      "financial_coverage_pct": 97.6,
+      "pe_coverage_pct": 96.4,
+      "status": "FULL_UNIVERSE_WHERE_AVAILABLE"
+    },
+    {
+      "sector": "Communication Services",
+      "measurement": "CLASSIFIED_RESEARCH_UNIVERSE",
+      "financial_coverage_pct": 100.0,
+      "pe_coverage_pct": 81.8,
+      "status": "FULL_UNIVERSE_WHERE_AVAILABLE"
+    },
+    {
+      "sector": "Information Technology",
+      "measurement": "CLASSIFIED_RESEARCH_UNIVERSE",
+      "financial_coverage_pct": 100.0,
+      "pe_coverage_pct": 93.4,
+      "status": "FULL_UNIVERSE_WHERE_AVAILABLE"
+    },
+    {
+      "sector": "Energy",
+      "measurement": "CLASSIFIED_RESEARCH_UNIVERSE",
+      "financial_coverage_pct": 95.2,
+      "pe_coverage_pct": 90.5,
+      "status": "FULL_UNIVERSE_WHERE_AVAILABLE"
+    }
+  ],
+  "sector_aggregation": {
+    "as_of": "2026-11-27",
+    "status": "COMPLETED",
+    "classification_count": 503,
+    "financial_covered_count": 495,
+    "universe_counts": {
+      "us_equities_all_history_tickers": 15350,
+      "us_equities_latest_tickers": 12880,
+      "latest_priced_rows": 12880,
+      "market_cap_nonnull": 414,
+      "classified_active_tickers": 503,
+      "classified_distinct_ciks": 500
+    },
+    "sectors": [
+      {
+        "sector": "Communication Services",
+        "universe_count": 22,
+        "financial_coverage_count": 22,
+        "financial_coverage_pct": 100.0,
+        "pe_coverage_count": 18,
+        "pe_coverage_pct": 81.8,
+        "revenue_growth_median_pct": 9.01,
+        "revenue_growth_aggregate_pct": 15.27,
+        "revenue_growth_weighted_pct": 15.27,
+        "revenue_growth_weighting_basis": "REVENUE_WEIGHTED",
+        "earnings_growth_median_pct": -4.79,
+        "earnings_growth_aggregate_pct": 50.41,
+        "negative_earnings_bases_excluded": 3,
+        "operating_margin_median_pct": 19.97,
+        "operating_margin_aggregate_pct": 26.91,
+        "pe_ttm_median": null,
+        "pe_measurement": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "pe_candidate_coverage_count": 18,
+        "pe_status": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "pe_ttm_1y_median": null,
+        "pe_vs_1y_median_pct": null,
+        "pe_history_status": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "breadth_positive_20d_pct": 63.6,
+        "breadth_coverage_count": 22,
+        "ttm_latest_period_end": "2026-10-03",
+        "ttm_prior_period_end": "2025-09-30",
+        "ttm_alignment": "NOT_CALENDAR_ALIGNED; latest/prior TTM dates differ by issuer",
+        "duplicate_fact_policy": "DEDUPED_BY_CIK_METRIC_PERIOD_AND_LATEST_AVAILABLE_AT",
+        "split_adjustment": "NOT_APPLIED_TO_SEC_EPS; P/E MUST_BE_READ_AS_TRAILING_MEDIAN",
+        "earnings_revisions": null,
+        "earnings_revisions_status": "DATA_UNAVAILABLE",
+        "forward_pe_status": "DATA_UNAVAILABLE",
+        "measurement": "CLASSIFIED_RESEARCH_UNIVERSE",
+        "source": "sec_financials.financial_metrics + public.us_equities + public.us_equities_indicators",
+        "as_of": "2026-11-27"
+      },
+      {
+        "sector": "Consumer Discretionary",
+        "universe_count": 47,
+        "financial_coverage_count": 47,
+        "financial_coverage_pct": 100.0,
+        "pe_coverage_count": 45,
+        "pe_coverage_pct": 95.7,
+        "revenue_growth_median_pct": 6.34,
+        "revenue_growth_aggregate_pct": 7.87,
+        "revenue_growth_weighted_pct": 7.87,
+        "revenue_growth_weighting_basis": "REVENUE_WEIGHTED",
+        "earnings_growth_median_pct": 6.87,
+        "earnings_growth_aggregate_pct": 28.76,
+        "negative_earnings_bases_excluded": 1,
+        "operating_margin_median_pct": 15.92,
+        "operating_margin_aggregate_pct": 11.29,
+        "pe_ttm_median": null,
+        "pe_measurement": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "pe_candidate_coverage_count": 45,
+        "pe_status": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "pe_ttm_1y_median": null,
+        "pe_vs_1y_median_pct": null,
+        "pe_history_status": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "breadth_positive_20d_pct": 63.8,
+        "breadth_coverage_count": 47,
+        "ttm_latest_period_end": "2026-11-01",
+        "ttm_prior_period_end": "2025-11-02",
+        "ttm_alignment": "NOT_CALENDAR_ALIGNED; latest/prior TTM dates differ by issuer",
+        "duplicate_fact_policy": "DEDUPED_BY_CIK_METRIC_PERIOD_AND_LATEST_AVAILABLE_AT",
+        "split_adjustment": "NOT_APPLIED_TO_SEC_EPS; P/E MUST_BE_READ_AS_TRAILING_MEDIAN",
+        "earnings_revisions": null,
+        "earnings_revisions_status": "DATA_UNAVAILABLE",
+        "forward_pe_status": "DATA_UNAVAILABLE",
+        "measurement": "CLASSIFIED_RESEARCH_UNIVERSE",
+        "source": "sec_financials.financial_metrics + public.us_equities + public.us_equities_indicators",
+        "as_of": "2026-11-27"
+      },
+      {
+        "sector": "Consumer Staples",
+        "universe_count": 33,
+        "financial_coverage_count": 31,
+        "financial_coverage_pct": 93.9,
+        "pe_coverage_count": 28,
+        "pe_coverage_pct": 84.8,
+        "revenue_growth_median_pct": 5.08,
+        "revenue_growth_aggregate_pct": 6.63,
+        "revenue_growth_weighted_pct": 6.63,
+        "revenue_growth_weighting_basis": "REVENUE_WEIGHTED",
+        "earnings_growth_median_pct": 11.84,
+        "earnings_growth_aggregate_pct": 7.76,
+        "negative_earnings_bases_excluded": 4,
+        "operating_margin_median_pct": 13.69,
+        "operating_margin_aggregate_pct": 8.61,
+        "pe_ttm_median": null,
+        "pe_measurement": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "pe_candidate_coverage_count": 28,
+        "pe_status": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "pe_ttm_1y_median": null,
+        "pe_vs_1y_median_pct": null,
+        "pe_history_status": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "breadth_positive_20d_pct": 81.2,
+        "breadth_coverage_count": 32,
+        "ttm_latest_period_end": "2026-10-03",
+        "ttm_prior_period_end": "2025-09-30",
+        "ttm_alignment": "NOT_CALENDAR_ALIGNED; latest/prior TTM dates differ by issuer",
+        "duplicate_fact_policy": "DEDUPED_BY_CIK_METRIC_PERIOD_AND_LATEST_AVAILABLE_AT",
+        "split_adjustment": "NOT_APPLIED_TO_SEC_EPS; P/E MUST_BE_READ_AS_TRAILING_MEDIAN",
+        "earnings_revisions": null,
+        "earnings_revisions_status": "DATA_UNAVAILABLE",
+        "forward_pe_status": "DATA_UNAVAILABLE",
+        "measurement": "CLASSIFIED_RESEARCH_UNIVERSE",
+        "source": "sec_financials.financial_metrics + public.us_equities + public.us_equities_indicators",
+        "as_of": "2026-11-27"
+      },
+      {
+        "sector": "Energy",
+        "universe_count": 21,
+        "financial_coverage_count": 20,
+        "financial_coverage_pct": 95.2,
+        "pe_coverage_count": 19,
+        "pe_coverage_pct": 90.5,
+        "revenue_growth_median_pct": 20.75,
+        "revenue_growth_aggregate_pct": 22.19,
+        "revenue_growth_weighted_pct": 22.19,
+        "revenue_growth_weighting_basis": "REVENUE_WEIGHTED",
+        "earnings_growth_median_pct": 41.09,
+        "earnings_growth_aggregate_pct": 100.62,
+        "negative_earnings_bases_excluded": 0,
+        "operating_margin_median_pct": 22.51,
+        "operating_margin_aggregate_pct": 15.81,
+        "pe_ttm_median": null,
+        "pe_measurement": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "pe_candidate_coverage_count": 19,
+        "pe_status": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "pe_ttm_1y_median": null,
+        "pe_vs_1y_median_pct": null,
+        "pe_history_status": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "breadth_positive_20d_pct": 0.0,
+        "breadth_coverage_count": 21,
+        "ttm_latest_period_end": "2026-09-30",
+        "ttm_prior_period_end": "2025-09-30",
+        "ttm_alignment": "NOT_CALENDAR_ALIGNED; latest/prior TTM dates differ by issuer",
+        "duplicate_fact_policy": "DEDUPED_BY_CIK_METRIC_PERIOD_AND_LATEST_AVAILABLE_AT",
+        "split_adjustment": "NOT_APPLIED_TO_SEC_EPS; P/E MUST_BE_READ_AS_TRAILING_MEDIAN",
+        "earnings_revisions": null,
+        "earnings_revisions_status": "DATA_UNAVAILABLE",
+        "forward_pe_status": "DATA_UNAVAILABLE",
+        "measurement": "CLASSIFIED_RESEARCH_UNIVERSE",
+        "source": "sec_financials.financial_metrics + public.us_equities + public.us_equities_indicators",
+        "as_of": "2026-11-27"
+      },
+      {
+        "sector": "Financials",
+        "universe_count": 76,
+        "financial_coverage_count": 76,
+        "financial_coverage_pct": 100.0,
+        "pe_coverage_count": 66,
+        "pe_coverage_pct": 86.8,
+        "revenue_growth_median_pct": 8.39,
+        "revenue_growth_aggregate_pct": 6.67,
+        "revenue_growth_weighted_pct": 6.67,
+        "revenue_growth_weighting_basis": "REVENUE_WEIGHTED",
+        "earnings_growth_median_pct": 15.42,
+        "earnings_growth_aggregate_pct": 13.72,
+        "negative_earnings_bases_excluded": 0,
+        "operating_margin_median_pct": 24.13,
+        "operating_margin_aggregate_pct": 21.4,
+        "pe_ttm_median": null,
+        "pe_measurement": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "pe_candidate_coverage_count": 66,
+        "pe_status": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "pe_ttm_1y_median": null,
+        "pe_vs_1y_median_pct": null,
+        "pe_history_status": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "breadth_positive_20d_pct": 57.3,
+        "breadth_coverage_count": 75,
+        "ttm_latest_period_end": "2026-09-30",
+        "ttm_prior_period_end": "2025-09-30",
+        "ttm_alignment": "NOT_CALENDAR_ALIGNED; latest/prior TTM dates differ by issuer",
+        "duplicate_fact_policy": "DEDUPED_BY_CIK_METRIC_PERIOD_AND_LATEST_AVAILABLE_AT",
+        "split_adjustment": "NOT_APPLIED_TO_SEC_EPS; P/E MUST_BE_READ_AS_TRAILING_MEDIAN",
+        "earnings_revisions": null,
+        "earnings_revisions_status": "DATA_UNAVAILABLE",
+        "forward_pe_status": "DATA_UNAVAILABLE",
+        "measurement": "CLASSIFIED_RESEARCH_UNIVERSE",
+        "source": "sec_financials.financial_metrics + public.us_equities + public.us_equities_indicators",
+        "as_of": "2026-11-27"
+      },
+      {
+        "sector": "Health Care",
+        "universe_count": 60,
+        "financial_coverage_count": 60,
+        "financial_coverage_pct": 100.0,
+        "pe_coverage_count": 56,
+        "pe_coverage_pct": 93.3,
+        "revenue_growth_median_pct": 7.72,
+        "revenue_growth_aggregate_pct": 7.82,
+        "revenue_growth_weighted_pct": 7.82,
+        "revenue_growth_weighting_basis": "REVENUE_WEIGHTED",
+        "earnings_growth_median_pct": 10.8,
+        "earnings_growth_aggregate_pct": -8.32,
+        "negative_earnings_bases_excluded": 4,
+        "operating_margin_median_pct": 14.17,
+        "operating_margin_aggregate_pct": 5.44,
+        "pe_ttm_median": null,
+        "pe_measurement": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "pe_candidate_coverage_count": 56,
+        "pe_status": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "pe_ttm_1y_median": null,
+        "pe_vs_1y_median_pct": null,
+        "pe_history_status": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "breadth_positive_20d_pct": 56.7,
+        "breadth_coverage_count": 60,
+        "ttm_latest_period_end": "2026-10-04",
+        "ttm_prior_period_end": "2025-09-30",
+        "ttm_alignment": "NOT_CALENDAR_ALIGNED; latest/prior TTM dates differ by issuer",
+        "duplicate_fact_policy": "DEDUPED_BY_CIK_METRIC_PERIOD_AND_LATEST_AVAILABLE_AT",
+        "split_adjustment": "NOT_APPLIED_TO_SEC_EPS; P/E MUST_BE_READ_AS_TRAILING_MEDIAN",
+        "earnings_revisions": null,
+        "earnings_revisions_status": "DATA_UNAVAILABLE",
+        "forward_pe_status": "DATA_UNAVAILABLE",
+        "measurement": "CLASSIFIED_RESEARCH_UNIVERSE",
+        "source": "sec_financials.financial_metrics + public.us_equities + public.us_equities_indicators",
+        "as_of": "2026-11-27"
+      },
+      {
+        "sector": "Industrials",
+        "universe_count": 83,
+        "financial_coverage_count": 81,
+        "financial_coverage_pct": 97.6,
+        "pe_coverage_count": 80,
+        "pe_coverage_pct": 96.4,
+        "revenue_growth_median_pct": 7.96,
+        "revenue_growth_aggregate_pct": 10.47,
+        "revenue_growth_weighted_pct": 10.47,
+        "revenue_growth_weighting_basis": "REVENUE_WEIGHTED",
+        "earnings_growth_median_pct": 11.3,
+        "earnings_growth_aggregate_pct": 4.96,
+        "negative_earnings_bases_excluded": 2,
+        "operating_margin_median_pct": 17.34,
+        "operating_margin_aggregate_pct": 14.43,
+        "pe_ttm_median": null,
+        "pe_measurement": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "pe_candidate_coverage_count": 80,
+        "pe_status": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "pe_ttm_1y_median": null,
+        "pe_vs_1y_median_pct": null,
+        "pe_history_status": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "breadth_positive_20d_pct": 55.4,
+        "breadth_coverage_count": 83,
+        "ttm_latest_period_end": "2026-10-04",
+        "ttm_prior_period_end": "2025-10-03",
+        "ttm_alignment": "NOT_CALENDAR_ALIGNED; latest/prior TTM dates differ by issuer",
+        "duplicate_fact_policy": "DEDUPED_BY_CIK_METRIC_PERIOD_AND_LATEST_AVAILABLE_AT",
+        "split_adjustment": "NOT_APPLIED_TO_SEC_EPS; P/E MUST_BE_READ_AS_TRAILING_MEDIAN",
+        "earnings_revisions": null,
+        "earnings_revisions_status": "DATA_UNAVAILABLE",
+        "forward_pe_status": "DATA_UNAVAILABLE",
+        "measurement": "CLASSIFIED_RESEARCH_UNIVERSE",
+        "source": "sec_financials.financial_metrics + public.us_equities + public.us_equities_indicators",
+        "as_of": "2026-11-27"
+      },
+      {
+        "sector": "Information Technology",
+        "universe_count": 76,
+        "financial_coverage_count": 76,
+        "financial_coverage_pct": 100.0,
+        "pe_coverage_count": 71,
+        "pe_coverage_pct": 93.4,
+        "revenue_growth_median_pct": 17.8,
+        "revenue_growth_aggregate_pct": 30.81,
+        "revenue_growth_weighted_pct": 30.81,
+        "revenue_growth_weighting_basis": "REVENUE_WEIGHTED",
+        "earnings_growth_median_pct": 38.36,
+        "earnings_growth_aggregate_pct": 65.94,
+        "negative_earnings_bases_excluded": 4,
+        "operating_margin_median_pct": 21.76,
+        "operating_margin_aggregate_pct": 33.99,
+        "pe_ttm_median": null,
+        "pe_measurement": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "pe_candidate_coverage_count": 71,
+        "pe_status": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "pe_ttm_1y_median": null,
+        "pe_vs_1y_median_pct": null,
+        "pe_history_status": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "breadth_positive_20d_pct": 17.1,
+        "breadth_coverage_count": 76,
+        "ttm_latest_period_end": "2026-10-31",
+        "ttm_prior_period_end": "2025-10-31",
+        "ttm_alignment": "NOT_CALENDAR_ALIGNED; latest/prior TTM dates differ by issuer",
+        "duplicate_fact_policy": "DEDUPED_BY_CIK_METRIC_PERIOD_AND_LATEST_AVAILABLE_AT",
+        "split_adjustment": "NOT_APPLIED_TO_SEC_EPS; P/E MUST_BE_READ_AS_TRAILING_MEDIAN",
+        "earnings_revisions": null,
+        "earnings_revisions_status": "DATA_UNAVAILABLE",
+        "forward_pe_status": "DATA_UNAVAILABLE",
+        "measurement": "CLASSIFIED_RESEARCH_UNIVERSE",
+        "source": "sec_financials.financial_metrics + public.us_equities + public.us_equities_indicators",
+        "as_of": "2026-11-27"
+      },
+      {
+        "sector": "Materials",
+        "universe_count": 24,
+        "financial_coverage_count": 24,
+        "financial_coverage_pct": 100.0,
+        "pe_coverage_count": 21,
+        "pe_coverage_pct": 87.5,
+        "revenue_growth_median_pct": 8.04,
+        "revenue_growth_aggregate_pct": 9.11,
+        "revenue_growth_weighted_pct": 9.11,
+        "revenue_growth_weighting_basis": "REVENUE_WEIGHTED",
+        "earnings_growth_median_pct": 4.34,
+        "earnings_growth_aggregate_pct": 8.6,
+        "negative_earnings_bases_excluded": 5,
+        "operating_margin_median_pct": 11.33,
+        "operating_margin_aggregate_pct": 13.58,
+        "pe_ttm_median": null,
+        "pe_measurement": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "pe_candidate_coverage_count": 21,
+        "pe_status": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "pe_ttm_1y_median": null,
+        "pe_vs_1y_median_pct": null,
+        "pe_history_status": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "breadth_positive_20d_pct": 54.2,
+        "breadth_coverage_count": 24,
+        "ttm_latest_period_end": "2026-10-03",
+        "ttm_prior_period_end": "2025-10-04",
+        "ttm_alignment": "NOT_CALENDAR_ALIGNED; latest/prior TTM dates differ by issuer",
+        "duplicate_fact_policy": "DEDUPED_BY_CIK_METRIC_PERIOD_AND_LATEST_AVAILABLE_AT",
+        "split_adjustment": "NOT_APPLIED_TO_SEC_EPS; P/E MUST_BE_READ_AS_TRAILING_MEDIAN",
+        "earnings_revisions": null,
+        "earnings_revisions_status": "DATA_UNAVAILABLE",
+        "forward_pe_status": "DATA_UNAVAILABLE",
+        "measurement": "CLASSIFIED_RESEARCH_UNIVERSE",
+        "source": "sec_financials.financial_metrics + public.us_equities + public.us_equities_indicators",
+        "as_of": "2026-11-27"
+      },
+      {
+        "sector": "Real Estate",
+        "universe_count": 30,
+        "financial_coverage_count": 30,
+        "financial_coverage_pct": 100.0,
+        "pe_coverage_count": 29,
+        "pe_coverage_pct": 96.7,
+        "revenue_growth_median_pct": 7.24,
+        "revenue_growth_aggregate_pct": 12.86,
+        "revenue_growth_weighted_pct": 12.86,
+        "revenue_growth_weighting_basis": "REVENUE_WEIGHTED",
+        "earnings_growth_median_pct": 18.07,
+        "earnings_growth_aggregate_pct": 28.83,
+        "negative_earnings_bases_excluded": 3,
+        "operating_margin_median_pct": 24.35,
+        "operating_margin_aggregate_pct": 27.68,
+        "pe_ttm_median": null,
+        "pe_measurement": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "pe_candidate_coverage_count": 29,
+        "pe_status": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "pe_ttm_1y_median": null,
+        "pe_vs_1y_median_pct": null,
+        "pe_history_status": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "breadth_positive_20d_pct": 66.7,
+        "breadth_coverage_count": 30,
+        "ttm_latest_period_end": "2026-09-30",
+        "ttm_prior_period_end": "2025-09-30",
+        "ttm_alignment": "NOT_CALENDAR_ALIGNED; latest/prior TTM dates differ by issuer",
+        "duplicate_fact_policy": "DEDUPED_BY_CIK_METRIC_PERIOD_AND_LATEST_AVAILABLE_AT",
+        "split_adjustment": "NOT_APPLIED_TO_SEC_EPS; P/E MUST_BE_READ_AS_TRAILING_MEDIAN",
+        "earnings_revisions": null,
+        "earnings_revisions_status": "DATA_UNAVAILABLE",
+        "forward_pe_status": "DATA_UNAVAILABLE",
+        "measurement": "CLASSIFIED_RESEARCH_UNIVERSE",
+        "source": "sec_financials.financial_metrics + public.us_equities + public.us_equities_indicators",
+        "as_of": "2026-11-27"
+      },
+      {
+        "sector": "Utilities",
+        "universe_count": 31,
+        "financial_coverage_count": 31,
+        "financial_coverage_pct": 100.0,
+        "pe_coverage_count": 31,
+        "pe_coverage_pct": 100.0,
+        "revenue_growth_median_pct": 8.33,
+        "revenue_growth_aggregate_pct": 10.94,
+        "revenue_growth_weighted_pct": 10.94,
+        "revenue_growth_weighting_basis": "REVENUE_WEIGHTED",
+        "earnings_growth_median_pct": 10.87,
+        "earnings_growth_aggregate_pct": 17.9,
+        "negative_earnings_bases_excluded": 0,
+        "operating_margin_median_pct": 23.04,
+        "operating_margin_aggregate_pct": 22.21,
+        "pe_ttm_median": null,
+        "pe_measurement": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "pe_candidate_coverage_count": 31,
+        "pe_status": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "pe_ttm_1y_median": null,
+        "pe_vs_1y_median_pct": null,
+        "pe_history_status": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+        "breadth_positive_20d_pct": 67.7,
+        "breadth_coverage_count": 31,
+        "ttm_latest_period_end": "2026-09-30",
+        "ttm_prior_period_end": "2025-09-30",
+        "ttm_alignment": "NOT_CALENDAR_ALIGNED; latest/prior TTM dates differ by issuer",
+        "duplicate_fact_policy": "DEDUPED_BY_CIK_METRIC_PERIOD_AND_LATEST_AVAILABLE_AT",
+        "split_adjustment": "NOT_APPLIED_TO_SEC_EPS; P/E MUST_BE_READ_AS_TRAILING_MEDIAN",
+        "earnings_revisions": null,
+        "earnings_revisions_status": "DATA_UNAVAILABLE",
+        "forward_pe_status": "DATA_UNAVAILABLE",
+        "measurement": "CLASSIFIED_RESEARCH_UNIVERSE",
+        "source": "sec_financials.financial_metrics + public.us_equities + public.us_equities_indicators",
+        "as_of": "2026-11-27"
+      }
+    ],
+    "growth_value": {
+      "status": "WITHHELD_SPLIT_ADJUSTMENT_UNVERIFIED",
+      "observations": 464,
+      "reason": "Trailing P/E candidate values use SEC EPS without a verified split-adjustment lineage."
+    }
+  },
+  "universe_definitions": {
+    "full_equity_universe_historical_tickers": 15350,
+    "latest_priced_equity_universe": 12880,
+    "screening_eligible_universe": 9053,
+    "classified_research_universe": 503,
+    "financial_data_covered_universe": 495,
+    "sector_etf_proxies": [
+      "XLV",
+      "XLP",
+      "XLY",
+      "XLRE",
+      "XLF",
+      "XLU",
+      "XLB",
+      "XLI",
+      "XLC",
+      "XLK",
+      "XLE"
+    ],
+    "sector_etf_note": "Sector ETF proxies are used for relative performance only; they are not the sector constituent universe.",
+    "not_entire_us_equity_universe": true
+  },
+  "growth_value": [
+    "DATA_UNAVAILABLE: insufficient verified P/E and 60D return observations for a growth/value comparison."
+  ],
+  "flows_breadth": [
+    "Breadth: {\"date\": \"2026-11-27\", \"advance_decline_ratio\": 4.34, \"new_highs\": 0, \"new_lows\": 0}",
+    "ETF flow TLT: 20D z=0.4733164876149296, 60D z=-0.0019424160837421432, state=neutral, price=flat, structure=Structural accumulation",
+    "ETF flow SOXX: 20D z=2.37150804580917, 60D z=2.3673957241005374, state=inflow, price=down, structure=Strong confirmation; Exceptional institutional buying",
+    "ETF flow SMH: 20D z=0.5404114276956691, 60D z=1.3944916077630274, state=neutral, price=down, structure=Structural accumulation",
+    "ETF flow SHY: 20D z=-1.4778325574945075, 60D z=-0.12865188543350295, state=neutral, price=flat, structure=Medium-term deterioration",
+    "ETF flow SGOV: 20D z=-0.45124490659496785, 60D z=-1.181315881542169, state=inflow, price=flat, structure=Medium-term recovery; Strong sponsorship",
+    "ETF flow QUAL: 20D z=3.3451700769461294, 60D z=2.9391684982203303, state=inflow, price=down, structure=Strong confirmation; Exceptional institutional buying",
+    "ETF flow LQD: 20D z=0.8064102764578628, 60D z=0.5658574038409405, state=neutral, price=flat, structure=Structural accumulation",
+    "ETF flow IWM: 20D z=1.2203118959616757, 60D z=1.5965645671317887, state=inflow, price=down, structure=Strong confirmation",
+    "ETF flow IWF: 20D z=1.1582876266680593, 60D z=1.0642567893429395, state=inflow, price=down, structure=Strong confirmation",
+    "ETF flow IWD: 20D z=0.2933767848904273, 60D z=-0.6321152257568191, state=inflow, price=down, structure=Medium-term recovery"
+  ],
+  "positioning": [
+    "限制性利率與仍高物價限制估值擴張，股票更偏向板塊與廣度修復而非全面風險偏好回升。",
+    "信用價差窄且穩定，與加密資產走弱形成分歧，顯示壓力集中在高波動/久期敏感資產而非傳統信用。",
+    "曲線正斜率但缺少完整收益率，債券資金流偏流入只支持避險配置增加，不能解讀為明確降息交易。"
+  ],
+  "catalysts": [
+    {
+      "date": "",
+      "event": "後續CPI/PCE與核心通膨更新，將影響政策利率預期",
+      "why": "macro catalyst"
+    },
+    {
+      "date": "",
+      "event": "就業數據與初請/續請變化，將檢驗成長韌性",
+      "why": "macro catalyst"
+    },
+    {
+      "date": "",
+      "event": "聯邦基金利率與FOMC路徑訊號",
+      "why": "macro catalyst"
+    },
+    {
+      "date": "",
+      "event": "10Y-2Y曲線與信用價差變化",
+      "why": "macro catalyst"
+    }
+  ],
+  "risks": [
+    "通膨水準持續上升可能延長高利率環境",
+    "資料缺少同比通膨、收益率曲線完整期限與股權風險指標，判斷受限",
+    "加密資產下跌可能反映流動性或風險偏好惡化",
+    "股票資料含 provisional yfinance 列，資料品質有警告"
+  ],
+  "ideas": [],
+  "etf_research": {
+    "selected": [
+      {
+        "ticker": "XLP",
+        "rationale": "在溫和成長、通膨仍高且風險情緒中性偏避險的環境下，XLP以必需消費品為核心，持股集中於WMT、COST、PG、KO等日常消費與民生必需品公司，較符合防禦配置需求；信用價差仍窄且穩定，未顯示明顯信用壓力，亦支持偏向現金流穩定性較高的類股。",
+        "source_ids": [
+          "S058",
+          "S064"
+        ],
+        "confidence": "MEDIUM",
+        "holdings": [
+          {
+            "ticker": "WMT",
+            "weight_pct": 11.142489999999999
+          },
+          {
+            "ticker": "COST",
+            "weight_pct": 9.08775
+          },
+          {
+            "ticker": "PG",
+            "weight_pct": 7.602589999999999
+          },
+          {
+            "ticker": "KO",
+            "weight_pct": 7.37478
+          },
+          {
+            "ticker": "PM",
+            "weight_pct": 6.587659599999999
+          },
+          {
+            "ticker": "MO",
+            "weight_pct": 4.6964597
+          },
+          {
+            "ticker": "CL",
+            "weight_pct": 4.422829999999999
+          },
+          {
+            "ticker": "MDLZ",
+            "weight_pct": 4.2511202
+          },
+          {
+            "ticker": "PEP",
+            "weight_pct": 4.10559
+          },
+          {
+            "ticker": "TGT",
+            "weight_pct": 4.0047
+          }
+        ],
+        "holdings_coverage_pct": 63.275969499999995,
+        "candidate": {
+          "ticker": "XLP",
+          "name": "Consumer Staples sector ETF",
+          "sector": "Consumer Staples",
+          "close": 92.68,
+          "date": "2026-11-27",
+          "source_ids": [
+            "S058",
+            "S064"
+          ],
+          "holdings": [
+            {
+              "ticker": "WMT",
+              "weight_pct": 11.142489999999999
+            },
+            {
+              "ticker": "COST",
+              "weight_pct": 9.08775
+            },
+            {
+              "ticker": "PG",
+              "weight_pct": 7.602589999999999
+            },
+            {
+              "ticker": "KO",
+              "weight_pct": 7.37478
+            },
+            {
+              "ticker": "PM",
+              "weight_pct": 6.587659599999999
+            },
+            {
+              "ticker": "MO",
+              "weight_pct": 4.6964597
+            },
+            {
+              "ticker": "CL",
+              "weight_pct": 4.422829999999999
+            },
+            {
+              "ticker": "MDLZ",
+              "weight_pct": 4.2511202
+            },
+            {
+              "ticker": "PEP",
+              "weight_pct": 4.10559
+            },
+            {
+              "ticker": "TGT",
+              "weight_pct": 4.0047
+            }
+          ],
+          "holdings_coverage_pct": 63.275969499999995
+        }
+      },
+      {
+        "ticker": "XLV",
+        "rationale": "XLV涵蓋LLY、JNJ、ABBV、MRK、UNH等大型醫療保健公司，具備防禦屬性，適合在通膨仍高、成長未加速且市場情緒偏避險的環境中作為穩健類股配置；惟持股集中度較高，且缺乏估值與動能資料佐證，信心中等。",
+        "source_ids": [
+          "S053",
+          "S055"
+        ],
+        "confidence": "MEDIUM",
+        "holdings": [
+          {
+            "ticker": "LLY",
+            "weight_pct": 16.880961
+          },
+          {
+            "ticker": "JNJ",
+            "weight_pct": 9.79879
+          },
+          {
+            "ticker": "ABBV",
+            "weight_pct": 7.755660000000001
+          },
+          {
+            "ticker": "MRK",
+            "weight_pct": 5.49029
+          },
+          {
+            "ticker": "UNH",
+            "weight_pct": 5.43673
+          },
+          {
+            "ticker": "TMO",
+            "weight_pct": 3.8356099999999995
+          },
+          {
+            "ticker": "AMGN",
+            "weight_pct": 3.74966
+          },
+          {
+            "ticker": "GILD",
+            "weight_pct": 3.1498
+          },
+          {
+            "ticker": "ABT",
+            "weight_pct": 2.7350198
+          },
+          {
+            "ticker": "PFE",
+            "weight_pct": 2.58899
+          }
+        ],
+        "holdings_coverage_pct": 61.4215108,
+        "candidate": {
+          "ticker": "XLV",
+          "name": "Health Care sector ETF",
+          "sector": "Health Care",
+          "close": 184.2,
+          "date": "2026-11-27",
+          "source_ids": [
+            "S053",
+            "S055"
+          ],
+          "holdings": [
+            {
+              "ticker": "LLY",
+              "weight_pct": 16.880961
+            },
+            {
+              "ticker": "JNJ",
+              "weight_pct": 9.79879
+            },
+            {
+              "ticker": "ABBV",
+              "weight_pct": 7.755660000000001
+            },
+            {
+              "ticker": "MRK",
+              "weight_pct": 5.49029
+            },
+            {
+              "ticker": "UNH",
+              "weight_pct": 5.43673
+            },
+            {
+              "ticker": "TMO",
+              "weight_pct": 3.8356099999999995
+            },
+            {
+              "ticker": "AMGN",
+              "weight_pct": 3.74966
+            },
+            {
+              "ticker": "GILD",
+              "weight_pct": 3.1498
+            },
+            {
+              "ticker": "ABT",
+              "weight_pct": 2.7350198
+            },
+            {
+              "ticker": "PFE",
+              "weight_pct": 2.58899
+            }
+          ],
+          "holdings_coverage_pct": 61.4215108
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "ticker": "XLP",
+        "reason": "ETF_VALUATION_METHOD_UNAVAILABLE",
+        "detail": "Numeric return assumptions were withheld; no defensible ETF valuation method was supplied."
+      },
+      {
+        "ticker": "XLV",
+        "reason": "ETF_VALUATION_METHOD_UNAVAILABLE",
+        "detail": "Numeric return assumptions were withheld; no defensible ETF valuation method was supplied."
+      }
+    ],
+    "no_qualifying_reason": null
+  },
+  "scenarios": {
+    "status": "UNAVAILABLE",
+    "reason": "Fundamental market scenarios require explicit economic assumptions (growth, inflation, rates, earnings and probability basis). No validated assumption set was supplied; risk-only volatility is not converted into directional return forecasts.",
+    "risk_bands": {
+      "basis": "RISK_ONLY_ANNUALIZED_VOLATILITY",
+      "annualized_volatility_pct": 22.14,
+      "five_session_one_sigma_pct": 3.12,
+      "twelve_month_one_sigma_pct": 22.14,
+      "unit": "percent price range under a one-sigma volatility assumption",
+      "not_a_directional_forecast": true
+    }
+  },
+  "snapshot_id": "aegis-staged-aegis-staged-20261129T085533Z",
+  "sources": [
+    {
+      "id": "S001",
+      "kind": "macro",
+      "ticker": null,
+      "published_at": "2026-11-26",
+      "status": "ok",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF&cosd=2026-01-01",
+      "source_domain": "fred.stlouisfed.org",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S002",
+      "kind": "macro",
+      "ticker": null,
+      "published_at": "2026-11-26",
+      "status": "ok",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2026-01-01",
+      "source_domain": "fred.stlouisfed.org",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S003",
+      "kind": "macro",
+      "ticker": null,
+      "published_at": "2026-11-26",
+      "status": "ok",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A0CM&cosd=2026-01-01",
+      "source_domain": "fred.stlouisfed.org",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S004",
+      "kind": "macro",
+      "ticker": null,
+      "published_at": "2026-10-01",
+      "status": "ok",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL&cosd=2026-01-01",
+      "source_domain": "fred.stlouisfed.org",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S005",
+      "kind": "macro",
+      "ticker": null,
+      "published_at": "2026-10-01",
+      "status": "ok",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE&cosd=2026-01-01",
+      "source_domain": "fred.stlouisfed.org",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S006",
+      "kind": "macro",
+      "ticker": null,
+      "published_at": "2026-10-01",
+      "status": "ok",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PAYEMS&cosd=2026-01-01",
+      "source_domain": "fred.stlouisfed.org",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S007",
+      "kind": "macro",
+      "ticker": null,
+      "published_at": "2026-11-27",
+      "status": "ok",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y2Y&cosd=2026-01-01",
+      "source_domain": "fred.stlouisfed.org",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S008",
+      "kind": "filing",
+      "ticker": "AAPL",
+      "published_at": "2026-11-09",
+      "status": "ok",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000320193&type=10-Q&dateb=&owner=include&count=10",
+      "source_domain": "sec.gov",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S009",
+      "kind": "filing",
+      "ticker": "A",
+      "published_at": "2026-11-23",
+      "status": "ok",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001090872&type=10-Q&dateb=&owner=include&count=10",
+      "source_domain": "sec.gov",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S010",
+      "kind": "news",
+      "ticker": "A",
+      "published_at": "Fri, 27 Nov 2026 22:45:21 GMT",
+      "status": "ok",
+      "url": "https://news.google.com/rss/search?q=A+Agilent+Technologies+stock&hl=en-US&gl=US&ceid=US:en",
+      "source_domain": "benzinga.com",
+      "publisher": "Benzinga",
+      "publisher_domain": "benzinga.com"
+    },
+    {
+      "id": "S011",
+      "kind": "filing",
+      "ticker": "ABBV",
+      "published_at": "2026-11-03",
+      "status": "ok",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001551152&type=10-Q&dateb=&owner=include&count=10",
+      "source_domain": "sec.gov",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S012",
+      "kind": "news",
+      "ticker": "AAPL",
+      "published_at": "Fri, 27 Nov 2026 15:46:05 GMT",
+      "status": "ok",
+      "url": "https://news.google.com/rss/search?q=AAPL+Apple+Inc.+stock&hl=en-US&gl=US&ceid=US:en",
+      "source_domain": "benzinga.com",
+      "publisher": "Benzinga",
+      "publisher_domain": "benzinga.com"
+    },
+    {
+      "id": "S013",
+      "kind": "filing",
+      "ticker": "AAPL",
+      "published_at": "2026-11-03",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+      "source_domain": "data.sec.gov",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S014",
+      "kind": "news",
+      "ticker": "ABBV",
+      "published_at": "Sat, 28 Nov 2026 04:09:00 GMT",
+      "status": "ok",
+      "url": "https://news.google.com/rss/search?q=ABBV+AbbVie+stock&hl=en-US&gl=US&ceid=US:en",
+      "source_domain": "finance.yahoo.com",
+      "publisher": "Yahoo Finance",
+      "publisher_domain": "finance.yahoo.com"
+    },
+    {
+      "id": "S015",
+      "kind": "stock",
+      "ticker": "AAPL",
+      "published_at": null,
+      "status": "ok",
+      "url": "https://finance.yahoo.com/quote/AAPL",
+      "source_domain": "finance.yahoo.com",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S016",
+      "kind": "stock",
+      "ticker": "A",
+      "published_at": null,
+      "status": "ok",
+      "url": "https://finance.yahoo.com/quote/A",
+      "source_domain": "finance.yahoo.com",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S017",
+      "kind": "filing",
+      "ticker": "ABNB",
+      "published_at": "2026-11-05",
+      "status": "ok",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001559720&type=10-Q&dateb=&owner=include&count=10",
+      "source_domain": "sec.gov",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S018",
+      "kind": "stock",
+      "ticker": "ABBV",
+      "published_at": null,
+      "status": "ok",
+      "url": "https://finance.yahoo.com/quote/ABBV",
+      "source_domain": "finance.yahoo.com",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S019",
+      "kind": "filing",
+      "ticker": "ABT",
+      "published_at": "2026-11-16",
+      "status": "ok",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000001800&type=10-Q&dateb=&owner=include&count=10",
+      "source_domain": "sec.gov",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S020",
+      "kind": "filing",
+      "ticker": "A",
+      "published_at": "2026-09-01",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001090872.json",
+      "source_domain": "data.sec.gov",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S021",
+      "kind": "filing",
+      "ticker": "ABBV",
+      "published_at": "2026-11-03",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001551152.json",
+      "source_domain": "data.sec.gov",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S022",
+      "kind": "news",
+      "ticker": "ABNB",
+      "published_at": "Sat, 28 Nov 2026 18:40:02 GMT",
+      "status": "ok",
+      "url": "https://news.google.com/rss/search?q=ABNB+Airbnb+stock&hl=en-US&gl=US&ceid=US:en",
+      "source_domain": "fool.com",
+      "publisher": "The Motley Fool",
+      "publisher_domain": "fool.com"
+    },
+    {
+      "id": "S023",
+      "kind": "stock",
+      "ticker": "ABNB",
+      "published_at": null,
+      "status": "ok",
+      "url": "https://finance.yahoo.com/quote/ABNB",
+      "source_domain": "finance.yahoo.com",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S024",
+      "kind": "stock",
+      "ticker": "ABT",
+      "published_at": null,
+      "status": "ok",
+      "url": "https://finance.yahoo.com/quote/ABT",
+      "source_domain": "finance.yahoo.com",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S026",
+      "kind": "news",
+      "ticker": "ABT",
+      "published_at": "Wed, 25 Nov 2026 13:00:02 GMT",
+      "status": "ok",
+      "url": "https://news.google.com/rss/search?q=ABT+Abbott+Laboratories+stock&hl=en-US&gl=US&ceid=US:en",
+      "source_domain": "finance.yahoo.com",
+      "publisher": "Yahoo Finance",
+      "publisher_domain": "finance.yahoo.com"
+    },
+    {
+      "id": "S027",
+      "kind": "filing",
+      "ticker": "ACGL",
+      "published_at": "2026-11-05",
+      "status": "ok",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000947484&type=10-Q&dateb=&owner=include&count=10",
+      "source_domain": "sec.gov",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S028",
+      "kind": "filing",
+      "ticker": "ABT",
+      "published_at": "2026-11-04",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000001800.json",
+      "source_domain": "data.sec.gov",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S029",
+      "kind": "filing",
+      "ticker": "ACN",
+      "published_at": "2026-10-16",
+      "status": "ok",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001467373&type=10-Q&dateb=&owner=include&count=10",
+      "source_domain": "sec.gov",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S030",
+      "kind": "filing",
+      "ticker": "ADBE",
+      "published_at": "2026-09-22",
+      "status": "ok",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000796343&type=10-Q&dateb=&owner=include&count=10",
+      "source_domain": "sec.gov",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S031",
+      "kind": "news",
+      "ticker": "ACGL",
+      "published_at": "Tue, 24 Nov 2026 15:58:39 GMT",
+      "status": "ok",
+      "url": "https://news.google.com/rss/search?q=ACGL+Arch+Capital+Group+stock&hl=en-US&gl=US&ceid=US:en",
+      "source_domain": "finance.yahoo.com",
+      "publisher": "Yahoo Finance",
+      "publisher_domain": "finance.yahoo.com"
+    },
+    {
+      "id": "S032",
+      "kind": "stock",
+      "ticker": "ACN",
+      "published_at": null,
+      "status": "ok",
+      "url": "https://finance.yahoo.com/quote/ACN",
+      "source_domain": "finance.yahoo.com",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S033",
+      "kind": "stock",
+      "ticker": "ACGL",
+      "published_at": null,
+      "status": "ok",
+      "url": "https://finance.yahoo.com/quote/ACGL",
+      "source_domain": "finance.yahoo.com",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S034",
+      "kind": "filing",
+      "ticker": "ACGL",
+      "published_at": "2026-11-04",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000947484.json",
+      "source_domain": "data.sec.gov",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S035",
+      "kind": "filing",
+      "ticker": "ADI",
+      "published_at": "2026-11-24",
+      "status": "ok",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000006281&type=10-Q&dateb=&owner=include&count=10",
+      "source_domain": "sec.gov",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S036",
+      "kind": "news",
+      "ticker": "ACN",
+      "published_at": "Sat, 28 Nov 2026 07:09:54 GMT",
+      "status": "ok",
+      "url": "https://news.google.com/rss/search?q=ACN+Accenture+stock&hl=en-US&gl=US&ceid=US:en",
+      "source_domain": "trefis.com",
+      "publisher": "Trefis",
+      "publisher_domain": "trefis.com"
+    },
+    {
+      "id": "S037",
+      "kind": "news",
+      "ticker": "ADBE",
+      "published_at": "Wed, 25 Nov 2026 13:00:05 GMT",
+      "status": "ok",
+      "url": "https://news.google.com/rss/search?q=ADBE+Adobe+Inc.+stock&hl=en-US&gl=US&ceid=US:en",
+      "source_domain": "finance.yahoo.com",
+      "publisher": "Yahoo Finance",
+      "publisher_domain": "finance.yahoo.com"
+    },
+    {
+      "id": "S038",
+      "kind": "filing",
+      "ticker": "ACN",
+      "published_at": "2026-10-16",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001467373.json",
+      "source_domain": "data.sec.gov",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S039",
+      "kind": "stock",
+      "ticker": "ADBE",
+      "published_at": null,
+      "status": "ok",
+      "url": "https://finance.yahoo.com/quote/ADBE",
+      "source_domain": "finance.yahoo.com",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S040",
+      "kind": "filing",
+      "ticker": "ADBE",
+      "published_at": "2026-09-22",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000796343.json",
+      "source_domain": "data.sec.gov",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S041",
+      "kind": "stock",
+      "ticker": "ADI",
+      "published_at": null,
+      "status": "ok",
+      "url": "https://finance.yahoo.com/quote/ADI",
+      "source_domain": "finance.yahoo.com",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S042",
+      "kind": "filing",
+      "ticker": "ADM",
+      "published_at": "2026-11-03",
+      "status": "ok",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000007084&type=10-Q&dateb=&owner=include&count=10",
+      "source_domain": "sec.gov",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S043",
+      "kind": "news",
+      "ticker": "ADI",
+      "published_at": "Tue, 24 Nov 2026 13:48:02 GMT",
+      "status": "ok",
+      "url": "https://news.google.com/rss/search?q=ADI+Analog+Devices+stock&hl=en-US&gl=US&ceid=US:en",
+      "source_domain": "finance.yahoo.com",
+      "publisher": "Yahoo Finance",
+      "publisher_domain": "finance.yahoo.com"
+    },
+    {
+      "id": "S044",
+      "kind": "stock",
+      "ticker": "ADP",
+      "published_at": null,
+      "status": "ok",
+      "url": "https://finance.yahoo.com/quote/ADP",
+      "source_domain": "finance.yahoo.com",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S045",
+      "kind": "filing",
+      "ticker": "ADP",
+      "published_at": "2026-11-19",
+      "status": "ok",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000008670&type=10-Q&dateb=&owner=include&count=10",
+      "source_domain": "sec.gov",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S046",
+      "kind": "news",
+      "ticker": "ADM",
+      "published_at": "Fri, 27 Nov 2026 02:54:50 GMT",
+      "status": "ok",
+      "url": "https://news.google.com/rss/search?q=ADM+Archer+Daniels+Midland+stock&hl=en-US&gl=US&ceid=US:en",
+      "source_domain": "ca.finance.yahoo.com",
+      "publisher": "Yahoo! Finance Canada",
+      "publisher_domain": "ca.finance.yahoo.com"
+    },
+    {
+      "id": "S047",
+      "kind": "stock",
+      "ticker": "ADM",
+      "published_at": null,
+      "status": "ok",
+      "url": "https://finance.yahoo.com/quote/ADM",
+      "source_domain": "finance.yahoo.com",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S048",
+      "kind": "news",
+      "ticker": "ADP",
+      "published_at": "Wed, 25 Nov 2026 11:08:09 GMT",
+      "status": "ok",
+      "url": "https://news.google.com/rss/search?q=ADP+Automatic+Data+Processing+stock&hl=en-US&gl=US&ceid=US:en",
+      "source_domain": "finance.yahoo.com",
+      "publisher": "Yahoo Finance",
+      "publisher_domain": "finance.yahoo.com"
+    },
+    {
+      "id": "S049",
+      "kind": "filing",
+      "ticker": "ADSK",
+      "published_at": "2026-11-25",
+      "status": "ok",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000769397&type=10-Q&dateb=&owner=include&count=10",
+      "source_domain": "sec.gov",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S050",
+      "kind": "stock",
+      "ticker": "ADSK",
+      "published_at": null,
+      "status": "ok",
+      "url": "https://finance.yahoo.com/quote/ADSK",
+      "source_domain": "finance.yahoo.com",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S051",
+      "kind": "filing",
+      "ticker": "ADI",
+      "published_at": "2026-11-24",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000006281.json",
+      "source_domain": "data.sec.gov",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S052",
+      "kind": "filing",
+      "ticker": "ADM",
+      "published_at": "2026-11-03",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000007084.json",
+      "source_domain": "data.sec.gov",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S053",
+      "kind": "news",
+      "ticker": "XLV",
+      "published_at": "Wed, 25 Nov 2026 15:50:14 GMT",
+      "status": "ok",
+      "url": "https://news.google.com/rss/search?q=XLV+Health+Care+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en",
+      "source_domain": "seekingalpha.com",
+      "publisher": "Seeking Alpha",
+      "publisher_domain": "seekingalpha.com"
+    },
+    {
+      "id": "S054",
+      "kind": "filing",
+      "ticker": "ADP",
+      "published_at": "2026-10-30",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000008670.json",
+      "source_domain": "data.sec.gov",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S055",
+      "kind": "etf",
+      "ticker": "XLV",
+      "published_at": null,
+      "status": "ok",
+      "url": "https://finance.yahoo.com/quote/XLV",
+      "source_domain": "finance.yahoo.com",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S056",
+      "kind": "news",
+      "ticker": "ADSK",
+      "published_at": "Wed, 25 Nov 2026 23:19:57 GMT",
+      "status": "ok",
+      "url": "https://news.google.com/rss/search?q=ADSK+Autodesk+stock&hl=en-US&gl=US&ceid=US:en",
+      "source_domain": "finance.yahoo.com",
+      "publisher": "Yahoo Finance",
+      "publisher_domain": "finance.yahoo.com"
+    },
+    {
+      "id": "S057",
+      "kind": "filing",
+      "ticker": "ADSK",
+      "published_at": "2026-11-25",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000769397.json",
+      "source_domain": "data.sec.gov",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S058",
+      "kind": "etf",
+      "ticker": "XLP",
+      "published_at": null,
+      "status": "ok",
+      "url": "https://finance.yahoo.com/quote/XLP",
+      "source_domain": "finance.yahoo.com",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S059",
+      "kind": "news",
+      "ticker": "XLY",
+      "published_at": "Thu, 26 Nov 2026 23:14:00 GMT",
+      "status": "ok",
+      "url": "https://news.google.com/rss/search?q=XLY+Consumer+Discretionary+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en",
+      "source_domain": "sg.finance.yahoo.com",
+      "publisher": "Yahoo Finance Singapore",
+      "publisher_domain": "sg.finance.yahoo.com"
+    },
+    {
+      "id": "S060",
+      "kind": "etf",
+      "ticker": "XLRE",
+      "published_at": null,
+      "status": "ok",
+      "url": "https://finance.yahoo.com/quote/XLRE",
+      "source_domain": "finance.yahoo.com",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S061",
+      "kind": "etf",
+      "ticker": "XLF",
+      "published_at": null,
+      "status": "ok",
+      "url": "https://finance.yahoo.com/quote/XLF",
+      "source_domain": "finance.yahoo.com",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S062",
+      "kind": "etf",
+      "ticker": "XLY",
+      "published_at": null,
+      "status": "ok",
+      "url": "https://finance.yahoo.com/quote/XLY",
+      "source_domain": "finance.yahoo.com",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S063",
+      "kind": "etf",
+      "ticker": "XLU",
+      "published_at": null,
+      "status": "ok",
+      "url": "https://finance.yahoo.com/quote/XLU",
+      "source_domain": "finance.yahoo.com",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S064",
+      "kind": "news",
+      "ticker": "XLP",
+      "published_at": "Wed, 25 Nov 2026 10:20:03 GMT",
+      "status": "ok",
+      "url": "https://news.google.com/rss/search?q=XLP+Consumer+Staples+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en",
+      "source_domain": "finance.yahoo.com",
+      "publisher": "Yahoo Finance",
+      "publisher_domain": "finance.yahoo.com"
+    },
+    {
+      "id": "S065",
+      "kind": "news",
+      "ticker": "XLRE",
+      "published_at": "Sat, 28 Nov 2026 17:00:59 GMT",
+      "status": "ok",
+      "url": "https://news.google.com/rss/search?q=XLRE+Real+Estate+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en",
+      "source_domain": "seekingalpha.com",
+      "publisher": "Seeking Alpha",
+      "publisher_domain": "seekingalpha.com"
+    },
+    {
+      "id": "S066",
+      "kind": "news",
+      "ticker": "XLF",
+      "published_at": "Wed, 25 Nov 2026 10:20:02 GMT",
+      "status": "ok",
+      "url": "https://news.google.com/rss/search?q=XLF+Financials+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en",
+      "source_domain": "finance.yahoo.com",
+      "publisher": "Yahoo Finance",
+      "publisher_domain": "finance.yahoo.com"
+    },
+    {
+      "id": "S067",
+      "kind": "news",
+      "ticker": "XLU",
+      "published_at": "Fri, 27 Nov 2026 02:21:18 GMT",
+      "status": "ok",
+      "url": "https://news.google.com/rss/search?q=XLU+Utilities+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en",
+      "source_domain": "uk.finance.yahoo.com",
+      "publisher": "Yahoo Finance UK",
+      "publisher_domain": "uk.finance.yahoo.com"
+    },
+    {
+      "id": "S068",
+      "kind": "etf",
+      "ticker": "XLB",
+      "published_at": null,
+      "status": "ok",
+      "url": "https://finance.yahoo.com/quote/XLB",
+      "source_domain": "finance.yahoo.com",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S069",
+      "kind": "etf",
+      "ticker": "XLI",
+      "published_at": null,
+      "status": "ok",
+      "url": "https://finance.yahoo.com/quote/XLI",
+      "source_domain": "finance.yahoo.com",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S070",
+      "kind": "news",
+      "ticker": "XLI",
+      "published_at": "Fri, 27 Nov 2026 03:22:37 GMT",
+      "status": "ok",
+      "url": "https://news.google.com/rss/search?q=XLI+Industrials+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en",
+      "source_domain": "ca.finance.yahoo.com",
+      "publisher": "Yahoo! Finance Canada",
+      "publisher_domain": "ca.finance.yahoo.com"
+    },
+    {
+      "id": "S071",
+      "kind": "etf",
+      "ticker": "XLC",
+      "published_at": null,
+      "status": "ok",
+      "url": "https://finance.yahoo.com/quote/XLC",
+      "source_domain": "finance.yahoo.com",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S072",
+      "kind": "news",
+      "ticker": "XLC",
+      "published_at": "Sat, 28 Nov 2026 02:56:20 GMT",
+      "status": "ok",
+      "url": "https://news.google.com/rss/search?q=XLC+Communication+Services+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en",
+      "source_domain": "ca.finance.yahoo.com",
+      "publisher": "Yahoo! Finance Canada",
+      "publisher_domain": "ca.finance.yahoo.com"
+    },
+    {
+      "id": "S073",
+      "kind": "news",
+      "ticker": "XLB",
+      "published_at": "Fri, 27 Nov 2026 22:12:00 GMT",
+      "status": "ok",
+      "url": "https://news.google.com/rss/search?q=XLB+Materials+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en",
+      "source_domain": "ca.finance.yahoo.com",
+      "publisher": "Yahoo! Finance Canada",
+      "publisher_domain": "ca.finance.yahoo.com"
+    },
+    {
+      "id": "S074",
+      "kind": "news",
+      "ticker": "XLE",
+      "published_at": "Wed, 18 Nov 2026 08:00:00 GMT",
+      "status": "ok",
+      "url": "https://news.google.com/rss/search?q=XLE+Energy+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en",
+      "source_domain": "kiplinger.com",
+      "publisher": "Kiplinger",
+      "publisher_domain": "kiplinger.com"
+    },
+    {
+      "id": "S075",
+      "kind": "etf",
+      "ticker": "XLE",
+      "published_at": null,
+      "status": "ok",
+      "url": "https://finance.yahoo.com/quote/XLE",
+      "source_domain": "finance.yahoo.com",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S076",
+      "kind": "news",
+      "ticker": "XLK",
+      "published_at": "Sat, 21 Nov 2026 08:00:00 GMT",
+      "status": "ok",
+      "url": "https://news.google.com/rss/search?q=XLK+Information+Technology+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en",
+      "source_domain": "etfdb.com",
+      "publisher": "ETF Database",
+      "publisher_domain": "etfdb.com"
+    },
+    {
+      "id": "S077",
+      "kind": "etf",
+      "ticker": "XLK",
+      "published_at": null,
+      "status": "ok",
+      "url": "https://finance.yahoo.com/quote/XLK",
+      "source_domain": "finance.yahoo.com",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S078",
+      "kind": "etf",
+      "ticker": "ACWI",
+      "published_at": null,
+      "status": "ok",
+      "url": "https://finance.yahoo.com/quote/ACWI",
+      "source_domain": "finance.yahoo.com",
+      "publisher": null,
+      "publisher_domain": null
+    },
+    {
+      "id": "S079",
+      "kind": "news",
+      "ticker": "ACWI",
+      "published_at": "Mon, 23 Nov 2026 21:04:00 GMT",
+      "status": "ok",
+      "url": "https://news.google.com/rss/search?q=ACWI+ACWI+stock&hl=en-US&gl=US&ceid=US:en",
+      "source_domain": "247wallst.com",
+      "publisher": "24/7 Wall St.",
+      "publisher_domain": "247wallst.com"
+    }
+  ],
+  "risk_bands": {
+    "basis": "RISK_ONLY_ANNUALIZED_VOLATILITY",
+    "annualized_volatility_pct": 22.14,
+    "five_session_one_sigma_pct": 3.12,
+    "twelve_month_one_sigma_pct": 22.14,
+    "unit": "percent price range under a one-sigma volatility assumption",
+    "not_a_directional_forecast": true
+  }
+}

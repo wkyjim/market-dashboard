@@ -1,0 +1,23 @@
+{
+  "release_id": "release-20261129T085725203727Z",
+  "report_run_id": "aegis-staged-20261129T085533Z",
+  "created_at": "2026-11-29T08:57:25.203970+00:00",
+  "run_dir": "C:\\Users\\User\\OneDrive\\Coding\\Hermes_PM\\DB_builder\\outputs\\market_intelligence\\aegis-staged-20261129T085533Z",
+  "source_timestamps": {
+    "equity": "2026-11-27",
+    "macro": "2026-11-28",
+    "breadth": "2026-11-27",
+    "flows": "2026-11-27"
+  },
+  "qc_status": "PASS",
+  "files": {
+    "latest-report.md": {
+      "sha256": "0343051077225ac383226dc54ad359c91dcf848b3e1bfc22f8ce0de97b6ceac6"
+    },
+    "report-data.json": {
+      "sha256": "baacbbc6b036f4ded4a6e402955089d8ea5efc5b8ce7c299d8557b9a9b1dd93c"
+    }
+  },
+  "status": "STAGED",
+  "schema": "aegis-release-manifest-v1"
+}
