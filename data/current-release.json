@@ -1,10 +1,10 @@
 {
   "schema": "aegis-release-pointer-v1",
-  "release_id": "release-20261129T085725203727Z",
-  "report_run_id": "aegis-staged-20261129T085533Z",
-  "manifest": "releases/release-20261129T085725203727Z/release_manifest.json",
-  "report": "releases/release-20261129T085725203727Z/latest-report.md",
-  "data": "releases/release-20261129T085725203727Z/report-data.json",
-  "published_at": "2026-11-29T09:16:15.853280+00:00",
+  "release_id": "release-20261205T102756238058Z",
+  "report_run_id": "aegis-staged-20261205T102604Z",
+  "manifest": "releases/release-20261205T102756238058Z/release_manifest.json",
+  "report": "releases/release-20261205T102756238058Z/latest-report.md",
+  "data": "releases/release-20261205T102756238058Z/report-data.json",
+  "published_at": "2026-12-05T10:34:18.015685+00:00",
   "status": "CURRENT"
 }
