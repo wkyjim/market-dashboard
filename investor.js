@@ -24,6 +24,7 @@ const state = { group: "", symbol: "^GSPC", chartPeriod: "90", sectorPeriod: "20
   window: "week", eventType: "", importance: "", symbolFilter: "", sort: {} };
 let payload;
 let loaded = false;
+const publicMarkdown = "data/public-market-report.md";
 
 function localDay(instant, zone) {
   const parts = new Intl.DateTimeFormat("en", { timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit" })
@@ -174,6 +175,10 @@ function ideaCards(rows) {
 
 function fullResearch(data) {
   return `<div class="panel"><h2>Full daily research</h2>
+    <details data-public-report><summary>Read the public market report</summary>
+      <div role="status"></div>
+      <p><a href="${publicMarkdown}">Open the Markdown report</a></p>
+    </details>
     ${details("Macro analysis", list(data.macro))}
     ${details("Cross-asset outlook", list(data.outlook))}
     ${details("Risks and monitoring", list(data.risks))}
@@ -379,8 +384,40 @@ function archivePage(data) {
     <p class="fine">Market data as of ${text(row.asOf)}</p>
     ${details("Investment brief", list(row.brief))}${details("Macro analysis", list(row.macro))}
     ${details("Cross-asset outlook", list(row.outlook))}${details("Risks", list(row.risks))}
-    ${index === 0 ? '<a href="#report">Current daily research →</a>' : ""}</article>`).join("");
+    ${index === 0 ? '<a href="#report">Current daily research →</a>' :
+      /^data\/public-market-report-\d{8}\.md$/.test(row.reportPath ?? "") ?
+        `<a href="${escape(row.reportPath)}">Open archived public report →</a>` : ""}</article>`).join("");
 }
+
+document.addEventListener("toggle", async event => {
+  const panel = event.target;
+  if (!panel.matches?.("[data-public-report]") || !panel.open || panel.dataset.loaded) return;
+  const target = panel.querySelector("[role=status]");
+  const edition = payload?.current.reportDate;
+  panel.dataset.loaded = "loading";
+  target.innerHTML = empty("Loading the public market report…");
+  try {
+    const response = await fetch(publicMarkdown, { cache: "no-cache", signal: AbortSignal.timeout(8000) });
+    if (!response.ok) throw new Error("Unavailable");
+    const blocks = (await response.text()).trim().split(/\r?\n\s*\r?\n/);
+    if (!edition || blocks[0] !== "# AEGIS Public Market Report" || blocks[1] !== "Research edition: " + edition) {
+      throw new Error("Edition unavailable");
+    }
+    const display = value => escape(value.replace(/\\([\\`*_\[\]<>!#|&])/g, "$1"));
+    target.innerHTML = blocks.slice(2).map(block => {
+      if (block.startsWith("## ")) return `<h3>${display(block.slice(3))}</h3>`;
+      const lines = block.split(/\r?\n/);
+      if (lines.every(line => line.startsWith("- "))) {
+        return `<ul class="text-list">${lines.map(line => `<li>${display(line.slice(2))}</li>`).join("")}</ul>`;
+      }
+      return `<p>${display(block)}</p>`;
+    }).join("");
+    panel.dataset.loaded = "ready";
+  } catch {
+    target.innerHTML = empty("The readable report for this edition is unavailable. Refresh the dashboard to try again.");
+    delete panel.dataset.loaded;
+  }
+}, true);
 
 const pages = { overview, news: newsPage, markets: marketsPage, sectors: sectorPage, opportunities: opportunitiesPage,
   risk: riskPage, calendar: calendarPage, equity: equityPage, archive: archivePage };
@@ -512,7 +549,7 @@ $(".skip").addEventListener("click", event => {
   $("#main").scrollIntoView();
 });
 try {
-  const response = await fetch("investor-data.json", { cache: "no-cache", signal: AbortSignal.timeout(8000) });
+  const response = await fetch("data/public-market-report.json", { cache: "no-cache", signal: AbortSignal.timeout(8000) });
   if (!response.ok) throw new Error("Unavailable");
   const data = await response.json();
   if (data.version !== 1 || !data.current || !Array.isArray(data.archive)) throw new Error("Unsupported edition");

@@ -17,6 +17,30 @@ dashboard identifies ETF returns as performance proxies.
 
 ## Historical URL compatibility matrix
 
+**Transition update.** Keep the production `/data/latest-report.md` URL and
+response unchanged. The isolated exporter adds `data/public-market-report.md`,
+`data/public-market-report.json` and daily public Markdown archives. The
+historical audit below records earlier proposed dispositions. It does not
+authorize any URL change.
+
+### Naming transition checks
+
+| Consumer | Result |
+| --- | --- |
+| Investor dashboard | Chrome loaded the named JSON and Markdown, opened archived editions through their public links, and withheld Markdown when its edition timestamp disagreed with the JSON. |
+| Hosted Telegram | The unchanged live URL was read and parsed by the existing bot. A subsequent read reused its report cache. No messages were sent. |
+| Local Telegram | The unchanged internal Markdown was read through the existing local reader. |
+| Dedicated and recurring publishers | Their existing read-only checks verified the live pointer, versioned report and structured data, and legacy Markdown checksum. |
+| Local readiness and scheduled readers | Readiness accepted a fresh checkout with Windows `core.autocrlf=true` after sealed paths were marked `-text`. The exporter hashes exact Git blob bytes from one pinned commit. Existing internal files were left untouched and no scheduled jobs were run. |
+| Neon-backed market API | The existing market history request rendered a chart in Chrome from the staged dashboard. No API code changed. |
+
+Final rehearsal checked 17 legacy URLs against production and pinned Git bytes.
+A local compatibility overlay served those exact legacy responses beside the
+new artifact. The standalone 15-file artifact excludes those legacy assets,
+some of which contain internal diagnostics. The overlay was a loopback test,
+and the existing production routes must continue to serve those responses
+before this artifact can replace Pages.
+
 GitHub recorded successful Pages deployment of `569baaf545a3a40806b7b2a0d2b2642e80bae186`.
 The audit probed the union of the deployed Git tree, local Git path history,
 the Pages root and generated runtime configuration. Of 80 canonical paths
@@ -29,7 +53,8 @@ query strings, fragments and unindexed external links are outside that count.
 | Site root, `index.html`, `config.js`, original AEGIS PNGs and `.nojekyll` | Dashboard shell, runtime build, Telegram dashboard link and public GitHub README | **PRESERVE**. The artifact retains each file path. The root serves the index. |
 | Existing `#overview`, `#cross-asset`, `#short-positioning`, `#report` and `#explorer` | Dashboard navigation, bookmarks and documentation | **PRESERVE**. Existing anchors resolve in the candidate. |
 | `legacy/reports/market-intelligence-report-2026-11-08.html` | Archived research report | **REDIRECT** to a reviewed replacement for the same edition. The current archive feed does not include that edition. |
-| `data/latest-report.md`, `data/latest-rule-report.md` and historical report Markdown | Telegram default `TG_REPORT_URL`, Report Agent publishers, dashboard release navigation and external documentation | **RETIRE** only after machine consumers move to an approved compatible feed and human links move to the daily report or archive. A browser redirect cannot satisfy a Markdown parser. |
+| `data/latest-report.md` | Telegram default `TG_REPORT_URL`, Report Agent publishers and external documentation | **PRESERVE** during transition. Keep the existing Markdown response byte-for-byte. |
+| `data/latest-rule-report.md` and historical report Markdown | Report Agent publishers and historical dashboard navigation | Existing paths remain unchanged. Reassess with the affected consumers before any proposal. |
 | `data/current-release.json` and versioned `report-data.json` / `release_manifest.json` | The live dashboard, release documentation and production publisher post-push verification | **RETIRE** only after the publisher verifies the allowlisted artifact through an approved replacement. The old publisher checks raw URLs and expected hashes. |
 | Legacy `app.js`, `styles.css`, repository-only files, templates, snapshots and risk-layer files | Old page shell, repository documentation and authoring tooling | **RETIRE** after consumer migration and the final cache-window check. Retain repository history. |
 | Historical candidates returning 404 | No live resource observed in this audit | **RETIRE** in the inventory only. No deployment change is proposed for these paths. |
@@ -60,8 +85,8 @@ revision during review. Its archive was not downloaded or restored.
 
 1. Approve and configure the private native-feed handoff. Verify the actual
    endpoint in a non-production build.
-2. Migrate Telegram and both publication verification paths. Show that the
-   replacements preserve report retrieval and release verification.
+2. Verify that the production handoff retains Telegram's Markdown URL and
+   both publishers' verification responses during the transition.
 3. Approve historical URL changes and the replacement for the legacy HTML
    edition. Validate the approved destinations under the Pages project prefix.
 4. Confirm availability of the previous deployed Pages artifact or a tested

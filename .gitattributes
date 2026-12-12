@@ -1,0 +1,4 @@
+# These bytes are pinned by the release manifest and legacy HTTP consumers.
+data/current-release.json -text
+data/latest-report.md -text
+data/releases/** -text

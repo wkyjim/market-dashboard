@@ -2,14 +2,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
-import { buildData, mergeNative } from "./investor-data.mjs";
+import { buildData, committedReleaseSource, mergeNative } from "./investor-data.mjs";
+import { publicReportFiles } from "./public-report.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 if (![3, 4].includes(process.argv.length)) {
   throw new Error("Usage: node scripts/build-investor-preview.mjs NEW_OUTPUT_DIRECTORY [NATIVE_INPUT_JSON]");
 }
 const output = path.resolve(process.argv[2]);
-const data = buildData(path.join(root, "data"));
+const data = buildData(path.join(root, "data"), committedReleaseSource(root));
 const nativeUrl = process.env.INVESTOR_NATIVE_DATA_URL;
 if (process.argv[3] && nativeUrl) throw new Error("Choose one native data source");
 let native;
@@ -45,6 +46,7 @@ if (configuredApi) {
   }
   api = url.href.replace(/\/+$/, "");
 }
+const reports = publicReportFiles(data);
 // A new directory guarantees there are no raw assets left over from an earlier build.
 fs.mkdirSync(output);
 const assets = [
@@ -68,10 +70,11 @@ fs.writeFileSync(path.join(output, "index.html"), index.replaceAll(
   /(["'])(investor\.css|config\.js|investor\.js|assets\/images\/aegis\/investor-avatar\.webp)\1/g,
   (_, quote, asset) => `${quote}${asset}?v=${assetVersion}${quote}`
 ));
-fs.writeFileSync(path.join(output, "investor-data.json"), JSON.stringify(data) + "\n");
+fs.mkdirSync(path.join(output, "data"));
+for (const [file, contents] of reports) fs.writeFileSync(path.join(output, file), contents, { flag: "wx" });
 fs.writeFileSync(path.join(output, "config.js"), config);
 fs.writeFileSync(path.join(output, ".nojekyll"), "");
-const expected = [...assets, ".nojekyll", "config.js", "investor-data.json"].sort();
+const expected = [...assets, ".nojekyll", "config.js", ...reports.keys()].sort();
 const actual = fs.readdirSync(output, { recursive: true, withFileTypes: true }).filter(item => item.isFile())
   .map(item => path.relative(output, path.join(item.parentPath, item.name)).replaceAll(path.sep, "/")).sort();
 if (JSON.stringify(expected) !== JSON.stringify(actual)) throw new Error("Unexpected public asset inventory");

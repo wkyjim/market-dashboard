@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 
 // Only investor-facing fields are projected. Narrative is authored by the Report Agent.
 const internal = /\b(?:snapshot[_ -]id|run[_ -]id|sha[_ -]?256|manifest|debug|token[_ -]usage|(?:prompt|completion|total)[_ -]tokens|(?:cost|elapsed)[_ -](?:usd|s)|kanban|qc (?:log|fail|gate)|validation log|model routing|provider diagnostics|connection string|api[_ -]key|password|data audit|report-data\.json|research_funnel|sql query)\b|[a-z]:[\\/]|\/(?:workspace|home|tmp|mnt)\/|\b[\da-f]{32,}\b|release-\d{8}T\d+Z|(?:https?|postgres(?:ql)?):\/\//i;
@@ -249,31 +250,47 @@ export function releasePath(value) {
   return typeof value === "string" && /^releases\/release-\d{8}T\d{6,12}Z\/report-data\.json$/.test(value) ? value : "";
 }
 
-export function buildData(dataDir) {
-  const read = name => JSON.parse(fs.readFileSync(path.join(dataDir, name), "utf8"));
+export function committedReleaseSource(repo) {
+  const git = (...args) => execFileSync("git", args, { cwd: repo, windowsHide: true });
+  const revision = git("rev-parse", "HEAD").toString("ascii").trim();
+  const files = git("ls-tree", "-r", "--name-only", "-z", revision, "--", "data/")
+    .toString("utf8").split("\0").filter(Boolean).map(name => name.slice("data/".length));
+  return { files, read: name => git("cat-file", "blob", `${revision}:data/${name}`) };
+}
+
+export function buildData(dataDir, source) {
+  const readBytes = source?.read ?? (name => fs.readFileSync(path.join(dataDir, name)));
+  const read = name => JSON.parse(readBytes(name));
   const pointer = read("current-release.json");
   const selected = pointer.schema === "aegis-release-pointer-v1" && releasePath(pointer.data);
-  if (!selected) throw new Error("No supported canonical release pointer");
+  if (!selected || pointer.report !== selected.replace(/report-data\.json$/, "latest-report.md") ||
+      pointer.manifest !== selected.replace(/report-data\.json$/, "release_manifest.json")) {
+    throw new Error("No supported canonical release pointer");
+  }
   function readPublished(file) {
-    const manifest = file.replace(/report-data\.json$/, "release_manifest.json");
+    const directory = path.posix.dirname(file);
+    const manifest = `${directory}/release_manifest.json`;
     const release = read(manifest);
     if (release.status !== "PUBLISHED" || release.qc_status !== "PASS") throw new Error("Invalid published research manifest");
-    const report = fs.readFileSync(path.join(dataDir, file));
     const hash = content => createHash("sha256").update(content).digest("hex");
-    const expected = release.files?.["report-data.json"]?.sha256;
-    // Git for Windows can check out a signed LF artifact with CRLF line endings.
-    const normalized = process.platform === "win32" ? report.toString("utf8").replace(/\r\n/g, "\n") : report;
-    if (hash(report) !== expected && hash(normalized) !== expected) throw new Error("Canonical report integrity check failed");
-    return { report: JSON.parse(report), release };
+    function verifiedAsset(name) {
+      const content = readBytes(`${directory}/${name}`);
+      const expected = release.files?.[name]?.sha256;
+      if (hash(content) !== expected) throw new Error("Canonical report integrity check failed");
+      return content;
+    }
+    verifiedAsset("latest-report.md");
+    return { report: JSON.parse(verifiedAsset("report-data.json")), release };
   }
   const selectedRelease = readPublished(selected);
   const current = project(selectedRelease.report, { ...selectedRelease.release, ...pointer });
-  const files = fs.readdirSync(path.join(dataDir, "releases")).sort().reverse();
-  const archive = files.flatMap(folder => {
-    const file = releasePath(`releases/${folder}/report-data.json`);
-    if (!file || file === selected || !fs.existsSync(path.join(dataDir, file))) return [];
+  const files = source?.files ?? fs.readdirSync(path.join(dataDir, "releases"), { recursive: true })
+    .map(name => "releases/" + name.split(path.sep).join("/"));
+  const available = new Set(files);
+  const archive = files.filter(releasePath).flatMap(file => {
+    if (file === selected) return [];
     const manifest = file.replace(/report-data\.json$/, "release_manifest.json");
-    if (!fs.existsSync(path.join(dataDir, manifest))) return [];
+    if (!available.has(manifest)) return [];
     const { report: content, release } = readPublished(file);
     const report = project(content, release);
     return report.reportDate ? [{ date: report.reportDate, asOf: report.asOf, regime: report.regime,

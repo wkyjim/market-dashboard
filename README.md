@@ -46,9 +46,21 @@ The compatibility anchors `#cross-asset`, `#short-positioning`, `#report` and
 
 ### Release and rollback
 
-The Dedicated Report Agent remains the source of research. The builder reads its
-pointer, checks the released data against the approved manifest, and writes a
-separate allowlisted presentation artifact.
+The Dedicated Report Agent remains the source of research. The builder pins
+the source to the current commit and checks the exact Git blob bytes of the
+finalized internal `latest-report.md` and structured data against the same
+approved release manifest. It generates the public Markdown from allowlisted
+structured fields in that release. It also emits the structured public report
+and a daily Markdown archive using Hong Kong publication dates. It does not
+copy internal Markdown into the candidate. Git attributes preserve the sealed
+bytes in fresh checkouts, including on Windows.
+
+| Path | Role |
+| --- | --- |
+| `data/public-market-report.json` | Dashboard structured feed |
+| `data/public-market-report.md` | Public readable report and source for the `#report` view |
+| `data/public-market-report-YYYYMMDD.md` | Latest approved edition per Hong Kong publication day |
+| `data/latest-report.md` | Existing production compatibility URL for Telegram and publisher checks. Its content and URL remain unchanged during transition. |
 It includes an explicit static file inventory and does not copy the release tree.
 
 The branch prepares an artifact-only Pages workflow. It packages only the verified
@@ -59,15 +71,12 @@ The token is used only by the build process and stays out of the Pages artifact.
 The local exporter stays on the database host. Provisioning that handoff and
 scheduling its refresh require separate approval.
 
-The rollout migrates `/legacy/reports/*.html` to `/#archive` and raw
-`/data/latest-report.md` and historical release report URLs to `/#report` or
-`/#archive`. GitHub Pages cannot redirect removed raw JSON and Markdown paths
-using the application router. Before cutover, replace links to those paths and
-approve either reviewed static HTML redirects where supported or their retirement.
-Raw manifests, snapshot JSON and old report data are deliberately excluded from
-the new artifact. This branch leaves the current production URLs untouched.
-The Pages workflow requires the `INVESTOR_PAGES_CUTOVER_APPROVED` variable to be
-set to `1` after those migrations are approved and verified. See the
+The isolated artifact intentionally excludes the internal report, raw manifests
+and snapshots. Uploading it over the current Pages root would remove legacy
+machine-readable URLs. Keep it in preview during the transition. Approval to
+operate the public exporter does not authorize changing Telegram, the publisher
+or those URLs. Keep `INVESTOR_PAGES_CUTOVER_APPROVED` unset until a separately
+approved production handoff retains the existing legacy responses. See the
 [release acceptance record](docs/release-acceptance.md) for active consumers and
 rollback criteria.
 

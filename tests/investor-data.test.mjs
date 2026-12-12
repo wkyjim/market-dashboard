@@ -1,7 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
-import { buildData, date, mergeNative, project, releasePath } from "../scripts/investor-data.mjs";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { createHash } from "node:crypto";
+import { buildData, committedReleaseSource, date, mergeNative, project, releasePath } from "../scripts/investor-data.mjs";
+import { publicReportFiles } from "../scripts/public-report.mjs";
 
 test("rejects invalid calendar dates and unsafe pointer paths", () => {
   assert.equal(date("2026-02-30"), "");
@@ -80,7 +85,8 @@ test("actionable ideas require the authoritative record and consistent published
 });
 
 test("builds an investor edition from the actual selected release and published history", () => {
-  const bundle = buildData(fileURLToPath(new URL("../data", import.meta.url)));
+  const repo = fileURLToPath(new URL("../", import.meta.url));
+  const bundle = buildData(path.join(repo, "data"), committedReleaseSource(repo));
   assert.equal(bundle.version, 1);
   assert.equal(bundle.current.sectors.length, 11);
   assert.equal(new Set(bundle.current.sectors.map(row => row.name)).size, 11);
@@ -146,4 +152,63 @@ test("a research BUY is explicitly separate from published ideas and not-researc
     ["BUY", 8, 13, 17, "2026-12-11"], ["", null, null, null, undefined]
   ]);
   assert.equal(bundle.research.records[0].upside, null);
+});
+
+test("names both public formats from the same approved edition and archives by Hong Kong publication date", () => {
+  const current = project({ ai_meta: { generated_at: "2026-12-11T17:00:00Z",
+      source_dates: { latest_equity_date: "2026-12-11" } },
+    executive_summary: ["Public rates outlook", "Snapshot ID confidential", "<script>alert(1)</script>"],
+    investment_records: { INTERNAL: { source: "/workspace/private" } } });
+  const archive = [
+    { date: "2026-12-11T16:00:00.000Z", brief: ["Same Hong Kong day, earlier release"] },
+    { date: "2026-12-05T10:00:00.000Z", brief: ["Earlier published day"], asOf: "2026-12-04" }
+  ];
+  const files = publicReportFiles({ version: 1, current, archive });
+  const json = JSON.parse(files.get("data/public-market-report.json"));
+  const markdown = files.get("data/public-market-report.md");
+  assert.equal(json.current.reportPath, "data/public-market-report.md");
+  assert.ok(markdown.includes("Research edition: " + json.current.reportDate));
+  assert.ok(markdown.includes("Market data as of: " + json.current.asOf));
+  assert.ok(markdown.includes("Public rates outlook"));
+  assert.doesNotMatch(markdown, /<script>|confidential|\/workspace\/private|Same Hong Kong day/);
+  assert.doesNotMatch(files.get("data/public-market-report.json"), /confidential|\/workspace\/private/);
+  assert.equal(files.get("data/public-market-report-20261212.md"), markdown);
+  assert.equal(json.archive[0].reportPath, "");
+  assert.equal(json.archive[1].reportPath, "data/public-market-report-20261205.md");
+  assert.ok(!files.has("data/latest-report.md"));
+  assert.ok(!files.has("investor-data.json"));
+});
+
+test("a changed finalized internal Markdown or conflicting pointer blocks public export", t => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "aegis-report-test-"));
+  const release = "releases/release-20261212T115028Z";
+  const target = path.join(directory, release);
+  fs.mkdirSync(target, { recursive: true });
+  const pointer = path.join(directory, "current-release.json");
+  const body = '{ "ai_meta": { "generated_at": "2026-12-12T01:00:00Z" } }';
+  const approved = "# Finalized report\n";
+  const sha = value => createHash("sha256").update(value).digest("hex");
+  const assets = new Map([["latest-report.md", approved], ["report-data.json", body]]);
+  const canonical = { schema: "aegis-release-pointer-v1", data: release + "/report-data.json",
+    report: release + "/latest-report.md", manifest: release + "/release_manifest.json" };
+  function writePointer(value) { fs.writeFileSync(pointer, JSON.stringify(value)); }
+  for (const [name, value] of assets) fs.writeFileSync(path.join(target, name), value);
+  fs.writeFileSync(path.join(target, "release_manifest.json"), JSON.stringify({
+    status: "PUBLISHED", qc_status: "PASS", files: Object.fromEntries([...assets].map(([name, value]) => [name, { sha256: sha(value) }]))
+  }));
+  t.after(() => {
+    for (const name of [...assets.keys(), "release_manifest.json"]) fs.unlinkSync(path.join(target, name));
+    fs.unlinkSync(pointer);
+    fs.rmdirSync(target);
+    fs.rmdirSync(path.dirname(target));
+    fs.rmdirSync(directory);
+  });
+  writePointer(canonical);
+  assert.ok(buildData(directory).current.reportDate);
+  fs.writeFileSync(path.join(target, "latest-report.md"), approved.replaceAll("\n", "\r\n"));
+  assert.throws(() => buildData(directory), /integrity check failed/);
+  fs.writeFileSync(path.join(target, "latest-report.md"), "# Different snapshot\n");
+  assert.throws(() => buildData(directory), /integrity check failed/);
+  writePointer({ ...canonical, report: "latest-report.md" });
+  assert.throws(() => buildData(directory), /No supported canonical release pointer/);
 });
