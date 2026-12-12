@@ -1,0 +1,36 @@
+{
+  "schema": "aegis-public-seed-sha256-v1",
+  "commit": "f8aa9fea0e856a7a9a8b3fa9ad2c9e1e24d7ba5d",
+  "branch": "redesign/investor-intelligence (built from a clean clone)",
+  "market_api_base_url": "https://api.138.2.69.165.sslip.io",
+  "investor_require_native": "1",
+  "file_count": 17,
+  "native_input": {
+    "path": "outputs/dashboard-preview/native-data-integrated.json",
+    "sha256": "bb877d3e92b6c6c85cf161a08c389cc56e92838f51c68b7c29670cd203e0c682",
+    "as_of": "2026-12-12T13:10:26.894870+00:00",
+    "native_valid_until": "2026-12-14T13:10:26.894870Z"
+  },
+  "files": {
+    ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app.js": "00e6ea31d257531414a0650d2463ea7888e282539996304bd14cae75bc181019",
+    "assets/images/aegis/aegis-avatar.png": "9f9613f488f210213d7610cc8b15558b9dd02557c1e2f1791983b02734c280b8",
+    "assets/images/aegis/aegis-hero-mobile.png": "539e3bd5b8d59d801faa2c200b92961ea457d9ebb839ed6eff6c70331cfc8483",
+    "assets/images/aegis/aegis-hero.png": "a30d68e63247d7b315dbafe83f1e589b8c6789ae0c815fd9211ced1bea8d882a",
+    "assets/images/aegis/investor-avatar.webp": "d3bb006fd58a9c7d072e6532f36a6ce71ce7952e1480a316864f81f6bc522482",
+    "assets/images/aegis/investor-hero.webp": "27ba15be4c54e64a63569f98ed32d666ce6b4f81631c0a12600a40b522110af1",
+    "config.js": "5dbf98b6e382242f3c5fda60b77b7d5e1a037ef6e074b99d4f64bd68370c40d1",
+    "data/public-market-report-20261129.md": "6b1942c8c7d1dccd7b5a61af4a1543476bcd1e2ce5c3811b0cf10426d101af9f",
+    "data/public-market-report-20261205.md": "4f31ed4ca2ccab71040dc30ba4a9b20142ed69fc24fb3a1fd3287fa9535a2238",
+    "data/public-market-report-20261212.md": "cc568581aabe1e2e120b9049aae19737facc8341529054d63b9cdb5ba61d6427",
+    "data/public-market-report.json": "a48fdb4d946341e944f5f066312ed40854af9d2a60f101b8357dfc19a4f4ed74",
+    "data/public-market-report.md": "cc568581aabe1e2e120b9049aae19737facc8341529054d63b9cdb5ba61d6427",
+    "index.html": "4579fb99e5847cecc8ce959820f23d793e1c01fb0017d10f781b9fe172e72aad",
+    "investor.css": "90b3da0474ddb1c3b3dceb45a35d66547a6009d8a9cf415f335c420a43ccb14c",
+    "investor.js": "6fa86637d31a2e1316d3ba044962f62b391e48a5d7910deb3c89d1f9c7ee1792",
+    "styles.css": "2e7302117a5972c046b389230ae8526d089fe2452f61c6bccc2cddadf5954219"
+  },
+  "bundle_manifest_sha256": "d95e0c2de881913d20cb9f37cf20d57091395e1605cf61d06c47b6e4c6a39416",
+  "generated_utc": "2026-12-12T18:55:29.606499Z",
+  "generated_by": "t_3e8b6143 Phase 3 seed re-pin (clean clone at f8aa9fe)"
+}
