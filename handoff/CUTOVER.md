@@ -1,5 +1,8 @@
 # Daily publication cutover
 
+The [offline acceptance record](PRE-CUTOVER.md) adds the secondary
+recovery location, the publisher disable order and the Telegram comparison.
+
 **Production NO-GO pending approval and a live rehearsal.** Two consecutive
 public-only report updates passed locally. No live settings or jobs changed.
 
