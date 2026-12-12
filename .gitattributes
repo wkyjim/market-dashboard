@@ -2,3 +2,4 @@
 data/current-release.json -text
 data/latest-report.md -text
 data/releases/** -text
+public-site/** -text

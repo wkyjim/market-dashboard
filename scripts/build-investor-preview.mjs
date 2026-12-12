@@ -12,8 +12,10 @@ if (![3, 4].includes(process.argv.length)) {
 const output = path.resolve(process.argv[2]);
 const source = committedReleaseSource(root);
 const privateDataDir = process.env.INVESTOR_CANONICAL_DATA_DIR;
+const stagedDir = process.env.INVESTOR_APPROVED_STAGE_DIR;
+if (stagedDir && !privateDataDir) throw new Error("Staged export requires private canonical data");
 const data = privateDataDir
-  ? buildData(path.resolve(privateDataDir))
+  ? buildData(path.resolve(privateDataDir), undefined, stagedDir ? path.resolve(stagedDir) : undefined)
   : buildData(path.join(root, "data"), source);
 const nativeUrl = process.env.INVESTOR_NATIVE_DATA_URL;
 if (process.argv[3] && nativeUrl) throw new Error("Choose one native data source");

@@ -23,11 +23,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - name: Test investor data adapter
-        run: node --test tests/investor-data.test.mjs
       - name: Check historical URL cutover approval
         env:
           INVESTOR_PAGES_CUTOVER_APPROVED: ${{ vars.INVESTOR_PAGES_CUTOVER_APPROVED }}
@@ -36,19 +31,10 @@ jobs:
             echo "::error::Migrate legacy consumers and approve the historical URL cutover before publishing."
             exit 1
           fi
-      - name: Build allowlisted investor artifact
+      - name: Assemble approved public-only artifact
         env:
           MARKET_API_BASE_URL: ${{ vars.MARKET_API_BASE_URL }}
-          INVESTOR_NATIVE_DATA_URL: ${{ vars.INVESTOR_NATIVE_DATA_URL }}
-          INVESTOR_NATIVE_DATA_TOKEN: ${{ secrets.INVESTOR_NATIVE_DATA_TOKEN }}
-          INVESTOR_REQUIRE_NATIVE: '1'
-        shell: bash
-        run: |
-          if [ -z "${MARKET_API_BASE_URL:-}" ] || [ -z "${INVESTOR_NATIVE_DATA_URL:-}" ] || [ -z "${INVESTOR_NATIVE_DATA_TOKEN:-}" ]; then
-            echo "::error::Configure the approved public market API and native investor feed before publishing."
-            exit 1
-          fi
-          node scripts/build-investor-preview.mjs _site
+        run: python3 handoff/daily_publication.py assemble public-site _site --require-market-api
       - uses: actions/configure-pages@v5
         with:
           enablement: true

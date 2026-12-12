@@ -2,6 +2,8 @@
 
 See the [final production handoff](PRODUCTION.md) for the exact consumer
 settings, current production recovery evidence, and remaining approval gates.
+The [daily cutover runbook](CUTOVER.md) supersedes its earlier Pages assembly
+proposal and adds the public-only publication stage and rollback escrow.
 
 The minimum-compatibility candidate adds `app.js` and `styles.css` from the
 pinned Git commit. The other 15 candidate files match the approved artifact

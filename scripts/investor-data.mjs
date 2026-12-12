@@ -259,7 +259,7 @@ export function committedReleaseSource(repo) {
   return { files, readPath, read: name => readPath(`data/${name}`) };
 }
 
-export function buildData(dataDir, source) {
+export function buildData(dataDir, source, stagedDir) {
   const readBytes = source?.read ?? (name => fs.readFileSync(path.join(dataDir, name)));
   const read = name => JSON.parse(readBytes(name));
   const pointer = read("current-release.json");
@@ -268,14 +268,14 @@ export function buildData(dataDir, source) {
       pointer.manifest !== selected.replace(/report-data\.json$/, "release_manifest.json")) {
     throw new Error("No supported canonical release pointer");
   }
-  function readPublished(file) {
+  function readRelease(file, reader = readBytes, status = "PUBLISHED") {
     const directory = path.posix.dirname(file);
     const manifest = `${directory}/release_manifest.json`;
-    const release = read(manifest);
-    if (release.status !== "PUBLISHED" || release.qc_status !== "PASS") throw new Error("Invalid published research manifest");
+    const release = JSON.parse(reader(manifest));
+    if (release.status !== status || release.qc_status !== "PASS") throw new Error("Invalid approved research manifest");
     const hash = content => createHash("sha256").update(content).digest("hex");
     function verifiedAsset(name) {
-      const content = readBytes(`${directory}/${name}`);
+      const content = reader(`${directory}/${name}`);
       const expected = release.files?.[name]?.sha256;
       if (hash(content) !== expected) throw new Error("Canonical report integrity check failed");
       return content;
@@ -283,16 +283,21 @@ export function buildData(dataDir, source) {
     verifiedAsset("latest-report.md");
     return { report: JSON.parse(verifiedAsset("report-data.json")), release };
   }
-  const selectedRelease = readPublished(selected);
-  const current = project(selectedRelease.report, { ...selectedRelease.release, ...pointer });
+  const selectedRelease = readRelease(selected);
+  const next = stagedDir ? readRelease("stage/report-data.json",
+    name => fs.readFileSync(path.join(stagedDir, path.posix.basename(name))), "STAGED") : selectedRelease;
+  if (stagedDir && next.release.release_id !== path.basename(stagedDir)) throw new Error("Staged release ID mismatch");
+  const current = project(next.report, stagedDir
+    ? { ...next.release, published_at: next.release.created_at }
+    : { ...next.release, ...pointer });
   const files = source?.files ?? fs.readdirSync(path.join(dataDir, "releases"), { recursive: true })
     .map(name => "releases/" + name.split(path.sep).join("/"));
   const available = new Set(files);
   const archive = files.filter(releasePath).flatMap(file => {
-    if (file === selected) return [];
+    if (!stagedDir && file === selected) return [];
     const manifest = file.replace(/report-data\.json$/, "release_manifest.json");
     if (!available.has(manifest)) return [];
-    const { report: content, release } = readPublished(file);
+    const { report: content, release } = readRelease(file);
     const report = project(content, release);
     return report.reportDate ? [{ date: report.reportDate, asOf: report.asOf, regime: report.regime,
       brief: report.brief, macro: report.macro, outlook: report.outlook, risks: report.risks }] : [];
