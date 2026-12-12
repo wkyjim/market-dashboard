@@ -48,6 +48,13 @@ tested, 68 returned HTTP 200 and 12 returned 404. For the live paths the propose
 dispositions are 7 preserve, 1 redirect and 60 retire after approval. Arbitrary
 query strings, fragments and unindexed external links are outside that count.
 
+> **SUPERSEDED — documentation only, no URL action.** This 80-canonical-path audit (7 preserve / 1
+> redirect / 60 retire of live paths; 68 x 200 / 12 x 404) is superseded by the single machine-readable
+> inventory `handoff/historical-url-disposition-17.csv` (**2 `PRESERVE_PUBLIC`, 4
+> `MIGRATE_CONSUMER_FIRST`, 11 `RETIRE_AFTER_APPROVAL` = 17 rows**), with rules and evidence in
+> `handoff/PHASE2_PUBLICATION_RULES.md`. Retained as history; it authorises nothing. No URL was retired,
+> redirected or added.
+
 | URL or family | Known consumers and references | Proposed disposition |
 | --- | --- | --- |
 | Site root, `index.html`, `config.js`, original AEGIS PNGs and `.nojekyll` | Dashboard shell, runtime build, Telegram dashboard link and public GitHub README | **PRESERVE**. The artifact retains each file path. The root serves the index. |

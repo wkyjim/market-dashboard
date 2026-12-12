@@ -12,7 +12,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from public_report_verifier import (
-    MARKDOWN, STRUCTURED, read_trusted_seal, reconcile_public_report, seal_public_artifact, verify_public_assets,
+    MARKDOWN, STRUCTURED, assert_archive_identity, assert_publication_advances, order_archive,
+    read_trusted_seal, reconcile_public_report, seal_public_artifact, verify_public_assets,
 )
 
 DASHBOARD = Path(__file__).resolve().parents[1]
@@ -20,9 +21,15 @@ STATIC = frozenset(name for name in json.loads(
     (DASHBOARD / "handoff/public-candidate-sha256.json").read_bytes()
 ) if not name.startswith("data/"))
 ARCHIVE = re.compile(r"data/public-market-report-\d{8}\.md")
+# D4: internal QC diagnostics, model telemetry and raw manifests never reach the public
+# tree. Vendor provenance inside a material data-quality caveat is deliberately NOT
+# matched here: D6 accepts it as an investor disclosure (forward-only wording).
 PRIVATE = re.compile(
-    r"(?i)snapshot[_ -]id|release_manifest|raw_payload|stage_records|(?:prompt|completion|total)[_ -]tokens"
-    r"|DB_BUILDER_AUDIT_MODE|INVESTOR_NATIVE_DATA_TOKEN|api[_ -]key|/workspace/DB_builder|\b[a-z]:[\\/]"
+    r"(?i)snapshot[_ -]?id|snapshot[_ -]?binding|section[_ -]?snapshot[_ -]?ids|release[_ -]?manifest"
+    r"|release[_ -]?id|run[_ -]?dir|raw[_ -]?payload|stage[_ -]?records|lineage|research[_ -]?funnel"
+    r"|source[_ -]?timestamps|qc[_ -]?status|PASS_WITH_WARNINGS|(?:prompt|completion|total)[_ -]tokens"
+    r"|model[_ -]?routing|provider[_ -]?diagnostics"
+    r"|DB_BUILDER_AUDIT_MODE|INVESTOR_NATIVE_DATA_TOKEN|api[_ -]?key|/workspace/DB_builder|\b[a-z]:[\\/]"
 )
 
 
@@ -48,6 +55,9 @@ def check_reports(files):
         raise ValueError("Incomplete public dashboard tree")
     current = reconcile_public_report(files[STRUCTURED].decode("utf-8"), files[MARKDOWN].decode("utf-8"))
     archive = json.loads(files[STRUCTURED])["archive"]
+    assert_archive_identity(archive, current["reportDate"])
+    if archive != order_archive(archive):
+        raise ValueError("Public archive is not ordered by publication instant")
     for item in archive:
         link = item.get("reportPath")
         if link and (not ARCHIVE.fullmatch(link) or link not in files
@@ -94,6 +104,7 @@ def prepare(args):
         exported, current = read_site(output)
     if current["reportDate"] <= prior["reportDate"]:
         raise ValueError("The approved edition must advance the public report")
+    assert_publication_advances(current, prior)
     updated = {**previous, MARKDOWN: exported[MARKDOWN], STRUCTURED: exported[STRUCTURED]}
     for name, body in exported.items():
         if not ARCHIVE.fullmatch(name):
@@ -104,15 +115,19 @@ def prepare(args):
     earlier = json.loads(previous[STRUCTURED])["archive"]
     prior_summary = {key: prior[key] for key in ("asOf", "regime", "brief", "macro", "outlook", "risks")}
     prior_summary["date"] = prior["reportDate"]
-    history = {item["date"]: item for item in [*projected["archive"], *earlier, prior_summary]}
+    # The publication instant is carried forward when the deployed edition has one.
+    prior_summary["publishedAt"] = prior.get("publishedAt")
+    # The fresh export is authoritative for every edition it re-reads from private data;
+    # an earlier public entry survives only when its release is no longer exported.
+    history = {item["date"]: item for item in [prior_summary, *earlier, *projected["archive"]]}
     links = {}
     for name, body in updated.items():
         if ARCHIVE.fullmatch(name):
             parts = body.decode("utf-8").split("\n\n", 2)
             if len(parts) >= 2 and parts[1].startswith("Research edition: "):
                 links[parts[1].removeprefix("Research edition: ")] = name
-    projected["archive"] = [{**history[edition], "reportPath": links.get(edition, "")}
-                            for edition in sorted(history, reverse=True) if edition != current["reportDate"]]
+    projected["archive"] = order_archive([{**history[edition], "reportPath": links.get(edition, "")}
+                                          for edition in history if edition != current["reportDate"]])
     updated[STRUCTURED] = (json.dumps(projected, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
     check_reports(updated)
     args.output.mkdir()

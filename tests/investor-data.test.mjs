@@ -5,7 +5,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { createHash } from "node:crypto";
-import { buildData, committedReleaseSource, date, mergeNative, project, releasePath } from "../scripts/investor-data.mjs";
+import { assertPublicBundle, buildData, byEdition, committedReleaseSource, date, editionKey,
+  mergeNative, project, PUBLIC_ARCHIVE_FIELDS, PUBLIC_CURRENT_FIELDS, releasePath } from "../scripts/investor-data.mjs";
 import { publicReportFiles } from "../scripts/public-report.mjs";
 
 test("rejects invalid calendar dates and unsafe pointer paths", () => {
@@ -212,3 +213,125 @@ test("a changed finalized internal Markdown or conflicting pointer blocks public
   writePointer({ ...canonical, report: "latest-report.md" });
   assert.throws(() => buildData(directory), /No supported canonical release pointer/);
 });
+
+test("D3 keeps the publication instant separate from the edition identity and never back-fills it", () => {
+  const publication = { published_at: "2026-12-12T11:50:50.828636+00:00" };
+  const data = { ai_meta: { generated_at: "2026-12-12T10:54:11.221760+00:00",
+    source_dates: { latest_equity_date: "2026-12-11" } } };
+
+  const current = project(data, publication);
+  assert.equal(current.reportDate, "2026-12-12T10:54:11.221Z");
+  assert.equal(current.publishedAt, "2026-12-12T11:50:50.828Z");
+  assert.equal(current.asOf, "2026-12-11");
+  assert.ok(Date.parse(current.publishedAt) > Date.parse(current.reportDate));
+
+  // The legacy identity fallback is preserved: an edition without ai_meta still keys on
+  // its publication instant, while the two clocks stay separately addressable.
+  const legacy = project({ ai_meta: {} }, publication);
+  assert.equal(legacy.reportDate, "2026-12-12T11:50:50.828Z");
+  assert.equal(legacy.publishedAt, "2026-12-12T11:50:50.828Z");
+
+  // Unknown instants are null: never derived from the edition identity, never empty text.
+  assert.equal(project(data).publishedAt, null);
+  assert.equal(project(data, { published_at: "not-an-instant" }).publishedAt, null);
+  assert.equal(project({}).publishedAt, null);
+
+  // A staged release has not been published yet.
+  const staged = project(data, { ...publication, staged: true });
+  assert.equal(staged.publishedAt, null);
+  assert.equal(staged.reportDate, "2026-12-12T10:54:11.221Z");
+});
+
+test("D3 orders editions by publication instant and suppresses duplicate archive links", () => {
+  assert.equal(editionKey({ reportDate: "2026-12-12T10:54:11.221Z",
+    publishedAt: "2026-12-12T11:50:50.828Z" }), "2026-12-12T11:50:50.828Z");
+  assert.equal(editionKey({ date: "2026-12-05T10:34:18.015Z" }), "2026-12-05T10:34:18.015Z");
+  assert.equal(editionKey({ publishedAt: "garbage", date: "2026-12-05T10:34:18.015Z" }),
+    "2026-12-05T10:34:18.015Z");
+  const older = { date: "2026-12-11T18:00:00.000Z", publishedAt: "2026-12-11T16:00:00.000Z" };
+  const newer = { reportDate: "2026-12-11T16:00:00.000Z", publishedAt: "2026-12-11T17:00:00.000Z" };
+  assert.ok(byEdition(older, newer) > 0);
+  assert.ok(byEdition(newer, older) < 0);
+
+  const current = project({ ai_meta: { generated_at: "2026-12-11T16:00:00Z",
+    source_dates: { latest_equity_date: "2026-12-11" } }, market_view: "Current edition" },
+  { published_at: "2026-12-11T17:00:00Z" });
+  const archive = [{ date: "2026-12-11T18:00:00.000Z", publishedAt: "2026-12-11T16:00:00.000Z",
+    asOf: "2026-12-11", regime: "Later generation, earlier publication", risks: ["keep this"] }];
+  const files = publicReportFiles({ version: 1, current, archive });
+  const json = JSON.parse(files.get("data/public-market-report.json"));
+  const sameDay = files.get("data/public-market-report-20261212.md");
+  assert.equal(json.current.reportPath, "data/public-market-report.md");
+  assert.ok(sameDay.includes("Current edition"));
+  assert.ok(!sameDay.includes("Later generation"));
+  assert.equal(json.archive[0].reportPath, "");
+  assert.equal(json.archive[0].date, archive[0].date);
+  assert.equal(json.archive[0].publishedAt, archive[0].publishedAt);
+  assert.equal(new Set(json.archive.map(row => row.date)).size, json.archive.length);
+  assert.ok(!json.archive.some(row => row.date === json.current.reportDate));
+});
+
+test("D3 carries a real publication instant on the current and every archived edition", () => {
+  const repo = fileURLToPath(new URL("../", import.meta.url));
+  const bundle = buildData(path.join(repo, "data"), committedReleaseSource(repo));
+  assert.equal(bundle.current.reportDate, "2026-12-12T10:54:11.221Z");
+  assert.equal(bundle.current.publishedAt, "2026-12-12T11:50:50.828Z");
+  assert.ok(Date.parse(bundle.current.publishedAt) > Date.parse(bundle.current.reportDate));
+  const known = ["2026-12-05T10:34:18.015Z", "2026-11-29T09:16:15.853Z", "2026-11-28T22:45:31.806Z"];
+  const dates = bundle.archive.map(row => row.date);
+  assert.ok(dates.length >= known.length);
+  for (const date of known) assert.ok(dates.includes(date), "missing historical edition " + date);
+  for (const row of bundle.archive) {
+    assert.match(row.asOf, /^\d{4}-\d{2}-\d{2}$/);
+    if (known.includes(row.date)) assert.equal(row.publishedAt, row.date, "legacy identity fell back to the same instant");
+    else assert.ok(!row.publishedAt || Number.isFinite(Date.parse(row.publishedAt)));
+  }
+  assert.equal(new Set(dates).size, dates.length);
+  assert.ok(!dates.includes(bundle.current.reportDate));
+  // Identity is not rewritten by the separate clock.
+  assert.notEqual(bundle.current.reportDate, bundle.current.publishedAt);
+});
+
+test("D4 publishes exactly the investor field allowlist and refuses anything else", () => {
+  const allowed = new Set(PUBLIC_CURRENT_FIELDS);
+  const allowedArchive = new Set(PUBLIC_ARCHIVE_FIELDS);
+  assert.equal(allowed.size, PUBLIC_CURRENT_FIELDS.length);
+  assert.equal(allowedArchive.size, PUBLIC_ARCHIVE_FIELDS.length);
+  const repo = fileURLToPath(new URL("../", import.meta.url));
+  const bundle = buildData(path.join(repo, "data"), committedReleaseSource(repo));
+  const projected = Object.keys(bundle.current).filter(key => key !== "reportPath");
+  assert.deepEqual(projected.sort(), [...allowed].filter(key => key !== "reportPath").sort());
+  for (const row of bundle.archive) {
+    for (const key of Object.keys(row)) assert.ok(allowedArchive.has(key), "archive field " + key);
+  }
+  const current = { ...bundle.current, snapshot_binding: "private" };
+  const archive = { ...bundle.archive[0], run_dir: "C:\\private\\run" };
+  assert.throws(() => assertPublicBundle({ ...bundle, current }), /Unexpected public current field: snapshot_binding/);
+  assert.throws(() => assertPublicBundle({ ...bundle, archive: [archive] }), /Unexpected public archive field: run_dir/);
+  assert.throws(() => publicReportFiles({ version: 1, current, archive: bundle.archive }),
+    /Unexpected public current field/);
+  const output = JSON.stringify({ current: bundle.current, archive: bundle.archive });
+  assert.doesNotMatch(output,
+    /"(?:snapshot_id|snapshot_binding|section_snapshot_ids|stage_records|lineage|research_funnel|ai_meta|macro_quality|qc_status|release_id|run_dir|pointer|source_timestamps)"|PASS_WITH_WARNINGS/i);
+  assert.ok(!/\/workspace\//.test(output));
+  assert.ok(!/[a-z]:\\/i.test(output));
+});
+
+test("D6 preserves historical data-quality caveats and withholds no edition", () => {
+  const repo = fileURLToPath(new URL("../", import.meta.url));
+  const bundle = buildData(path.join(repo, "data"), committedReleaseSource(repo));
+  const byDate = new Map(bundle.archive.map(row => [row.date, row]));
+  const nov29 = byDate.get("2026-11-29T09:16:15.853Z");
+  const dec05 = byDate.get("2026-12-05T10:34:18.015Z");
+  const nov28 = byDate.get("2026-11-28T22:45:31.806Z");
+  assert.ok(nov29.risks.some(line => line.includes("provisional yfinance")));
+  assert.ok(dec05.risks.some(line => line.includes("provisional/canonical equity data")));
+  assert.ok(nov28.risks.some(line => line.includes("provisional yfinance")));
+  // D6 R1: the three historical editions stay public, verbatim, with their material caveat.
+  assert.ok(bundle.archive.length >= 3);
+  assert.doesNotMatch(JSON.stringify(bundle.current), /yfinance|provisional|canonical/i);
+  // clean() must not scrub a material data-quality disclosure.
+  assert.deepEqual(project({ risks: [nov29.risks.find(line => line.includes("provisional yfinance"))] }).risks,
+    [nov29.risks.find(line => line.includes("provisional yfinance"))]);
+});
+

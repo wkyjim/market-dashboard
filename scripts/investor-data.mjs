@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 
 // Only investor-facing fields are projected. Narrative is authored by the Report Agent.
-const internal = /\b(?:snapshot[_ -]id|run[_ -]id|sha[_ -]?256|manifest|debug|token[_ -]usage|(?:prompt|completion|total)[_ -]tokens|(?:cost|elapsed)[_ -](?:usd|s)|kanban|qc (?:log|fail|gate)|validation log|model routing|provider diagnostics|connection string|api[_ -]key|password|data audit|report-data\.json|research_funnel|sql query)\b|[a-z]:[\\/]|\/(?:workspace|home|tmp|mnt)\/|\b[\da-f]{32,}\b|release-\d{8}T\d+Z|(?:https?|postgres(?:ql)?):\/\//i;
+const internal = /\b(?:snapshot[_ -]id|snapshot[_ -]binding|run[_ -]id|run[_ -]dir|release[_ -]id|sha[_ -]?256|manifest|debug|token[_ -]usage|(?:prompt|completion|total)[_ -]tokens|(?:cost|elapsed)[_ -](?:usd|s)|kanban|qc[_ -]?status|qc (?:log|fail|gate)|validation log|model routing|provider diagnostics|connection string|api[_ -]key|password|data audit|report-data\.json|research_funnel|sql query)\b|[a-z]:[\\/]|\/(?:workspace|home|tmp|mnt)\/|\b[\da-f]{32,}\b|release-\d{8}T\d+Z|(?:https?|postgres(?:ql)?):\/\//i;
 const clean = value => typeof value === "string" && !internal.test(value) ? value.trim().slice(0, 1800) : "";
 const list = value => Array.isArray(value) ? value : [];
 const strings = value => list(value).map(clean).filter(Boolean);
@@ -18,6 +18,44 @@ const time = value => typeof value === "string" && date(value.slice(0, 10)) &&
   /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})$/.test(value) &&
   Number.isFinite(Date.parse(value)) ? new Date(value).toISOString() : "";
 const ticker = value => typeof value === "string" && /^[A-Z][A-Z0-9.-]{0,11}$/.test(value) ? value : "";
+
+// Public export allowlists. Every published field is enumerated: a key that is not
+// listed here cannot reach the public bundle, whatever the internal payload holds.
+// The Python consumer contract (handoff/public_report_verifier.py) mirrors these.
+export const PUBLIC_CURRENT_FIELDS = Object.freeze([
+  "reportDate", "publishedAt", "asOf", "stale", "session", "flowsDate", "breadthDate",
+  "regime", "brief", "macro", "outlook", "markets", "sectors", "flows", "positioning",
+  "news", "ideas", "research", "nativeAsOf", "earningsAvailable", "watchlist", "risks",
+  "riskBands", "events", "scenarioReason", "scenarios", "sources", "reportPath"
+]);
+export const PUBLIC_ARCHIVE_FIELDS = Object.freeze([
+  "date", "publishedAt", "asOf", "regime", "brief", "macro", "outlook", "risks", "reportPath"
+]);
+
+export function assertPublicFields(kind, value, allowed) {
+  const unexpected = Object.keys(value ?? {}).filter(key => !allowed.includes(key));
+  if (unexpected.length) throw new Error(`Unexpected public ${kind}: ${unexpected.join(", ")}`);
+}
+
+export function assertPublicBundle(bundle) {
+  assertPublicFields("current field", bundle?.current, PUBLIC_CURRENT_FIELDS);
+  for (const row of list(bundle?.archive)) assertPublicFields("archive field", row, PUBLIC_ARCHIVE_FIELDS);
+  return bundle;
+}
+
+// D3 ordering: editions are ranked by the publication instant where it is known and
+// fall back to the edition identity only for editions that carry no publication time.
+export function editionKey(report) {
+  return time(report?.publishedAt) || time(report?.reportDate) || time(report?.date);
+}
+
+export function byEdition(left, right) {
+  const a = Date.parse(editionKey(left));
+  const b = Date.parse(editionKey(right));
+  return (Number.isFinite(b) ? b : 0) - (Number.isFinite(a) ? a : 0) ||
+    String(right?.date ?? right?.reportDate ?? "").localeCompare(String(left?.date ?? left?.reportDate ?? ""));
+}
+
 function link(value) {
   try {
     const url = new URL(value);
@@ -226,10 +264,14 @@ export function project(data, publication = {}) {
   const dates = data.ai_meta?.source_dates ?? {};
   const asOf = date(dates.latest_equity_date) || date(dates.as_of) || date(publication.source_timestamps?.equity);
   const reportDate = time(data.ai_meta?.generated_at) || time(publication.published_at);
+  // D3: the publication instant is a separate clock. It is never the edition identity,
+  // it is never back-filled from reportDate, and a staged (not yet published) release
+  // emits null because no publication instant exists yet.
+  const publishedAt = publication.staged === true ? null : time(publication.published_at) || null;
   const risks = data.risk_bands ?? {};
   const sources = new Map(list(data.sources).filter(row => row?.status === "ok" && link(row.url))
     .map(row => [row.id ?? row.url, { url: link(row.url), name: clean(row.publisher) || new URL(link(row.url)).hostname }]));
-  return { reportDate, asOf, stale: /STALE|ROLLBACK|ROLLED_BACK/i.test(publication.status ?? "") || Boolean(publication.stale),
+  return { reportDate, publishedAt, asOf, stale: /STALE|ROLLBACK|ROLLED_BACK/i.test(publication.status ?? "") || Boolean(publication.stale),
     session: clean(dates.market_session), flowsDate: date(dates.flows_date), breadthDate: date(dates.breadth_date),
     regime: clean(data.market_view), brief: strings(data.executive_summary),
     macro: strings(data.macro_analysis), outlook: strings(data.multi_asset),
@@ -288,7 +330,7 @@ export function buildData(dataDir, source, stagedDir) {
     name => fs.readFileSync(path.join(stagedDir, path.posix.basename(name))), "STAGED") : selectedRelease;
   if (stagedDir && next.release.release_id !== path.basename(stagedDir)) throw new Error("Staged release ID mismatch");
   const current = project(next.report, stagedDir
-    ? { ...next.release, published_at: next.release.created_at }
+    ? { ...next.release, published_at: next.release.created_at, staged: true }
     : { ...next.release, ...pointer });
   const files = source?.files ?? fs.readdirSync(path.join(dataDir, "releases"), { recursive: true })
     .map(name => "releases/" + name.split(path.sep).join("/"));
@@ -299,8 +341,9 @@ export function buildData(dataDir, source, stagedDir) {
     if (!available.has(manifest)) return [];
     const { report: content, release } = readRelease(file);
     const report = project(content, release);
-    return report.reportDate ? [{ date: report.reportDate, asOf: report.asOf, regime: report.regime,
-      brief: report.brief, macro: report.macro, outlook: report.outlook, risks: report.risks }] : [];
-  }).sort((a,b) => b.date.localeCompare(a.date));
+    return report.reportDate ? [{ date: report.reportDate, publishedAt: report.publishedAt, asOf: report.asOf,
+      regime: report.regime, brief: report.brief, macro: report.macro, outlook: report.outlook, risks: report.risks }] : [];
+  }).sort(byEdition);
+  assertPublicBundle({ version: 1, current, archive });
   return { version: 1, current, archive };
 }

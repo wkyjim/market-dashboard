@@ -3,10 +3,76 @@
 import hashlib
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 
 MARKDOWN = "data/public-market-report.md"
 STRUCTURED = "data/public-market-report.json"
+
+# Public field allowlists. These mirror scripts/investor-data.mjs
+# (PUBLIC_CURRENT_FIELDS / PUBLIC_ARCHIVE_FIELDS); drift fails the gate closed.
+CURRENT_FIELDS = frozenset({
+    "reportDate", "publishedAt", "asOf", "stale", "session", "flowsDate", "breadthDate",
+    "regime", "brief", "macro", "outlook", "markets", "sectors", "flows", "positioning",
+    "news", "ideas", "research", "nativeAsOf", "earningsAvailable", "watchlist", "risks",
+    "riskBands", "events", "scenarioReason", "scenarios", "sources", "reportPath",
+})
+ARCHIVE_FIELDS = frozenset({
+    "date", "publishedAt", "asOf", "regime", "brief", "macro", "outlook", "risks", "reportPath",
+})
+
+
+def parse_instant(value, field="publishedAt"):
+    """Return an aware UTC instant, or None when the instant is genuinely unknown."""
+    if value in (None, ""):
+        return None
+    if not isinstance(value, str):
+        raise ValueError("Invalid public " + field)
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        raise ValueError("Invalid public " + field) from None
+    if parsed.tzinfo is None:
+        raise ValueError("Invalid public " + field)
+    return parsed.astimezone(timezone.utc)
+
+
+def edition_sort_key(item):
+    """D3/R3: rank by the publication instant, falling back to the edition identity."""
+    instant = parse_instant(item.get("publishedAt")) or parse_instant(item.get("date"))
+    return (instant is not None, instant or datetime.min.replace(tzinfo=timezone.utc),
+            item.get("date") or "")
+
+
+def order_archive(items):
+    """Newest publication first; editions without an instant keep their identity order."""
+    return sorted(items, key=edition_sort_key, reverse=True)
+
+
+def assert_publication_advances(current, prior):
+    """D3/R2: a new edition must advance the publication instant when both carry one."""
+    now = parse_instant(current.get("publishedAt"))
+    before = parse_instant(prior.get("publishedAt"))
+    if now is not None and before is not None and now <= before:
+        raise ValueError("The approved edition must advance the publication instant")
+
+
+def assert_archive_identity(archive, current_report_date):
+    """D3/R1/R5: one entry per edition identity, never a duplicate of the current edition."""
+    seen = set()
+    for item in archive:
+        edition = item.get("date")
+        if not edition or edition in seen:
+            raise ValueError("Duplicate or missing public archive identity")
+        if edition == current_report_date:
+            raise ValueError("Public archive duplicates the current edition")
+        seen.add(edition)
+
+
+def assert_public_fields(kind, value, allowed):
+    unexpected = sorted(set(value) - set(allowed))
+    if unexpected:
+        raise ValueError("Unexpected public " + kind + ": " + ", ".join(unexpected))
 
 
 def reconcile_public_report(structured: str, markdown: str) -> dict:
@@ -18,6 +84,16 @@ def reconcile_public_report(structured: str, markdown: str) -> dict:
         raise ValueError("Unsupported public report")
     if report.get("reportPath") != MARKDOWN or not report.get("reportDate"):
         raise ValueError("Missing public report identity")
+    assert_public_fields("current field", report, CURRENT_FIELDS)
+    parse_instant(report.get("publishedAt"))
+    archive = bundle.get("archive") or []
+    if not isinstance(archive, list):
+        raise ValueError("Unsupported public report")
+    for item in archive:
+        if not isinstance(item, dict):
+            raise ValueError("Unsupported public report")
+        assert_public_fields("archive field", item, ARCHIVE_FIELDS)
+        parse_instant(item.get("publishedAt"))
     header = markdown.replace("\r\n", "\n").rstrip("\n").split("\n\n", 3)
     cutoff = report.get("asOf") or "Unavailable"
     if header[:3] != ["# AEGIS Public Market Report",

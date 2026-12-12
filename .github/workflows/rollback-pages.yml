@@ -1,0 +1,175 @@
+name: aegis-pages-rollback
+
+# Dispatch-only restore of the GitHub Pages site from a verified escrow archive.
+# This job never checks out the repository and never uploads the repository root:
+# the only payload it can deploy is the restored, verified artifact tree.
+#
+# Requirements before dispatch:
+#   1. Repository variable INVESTOR_PAGES_CUTOVER_APPROVED must be 0 or unset,
+#      so the normal pages.yml deployment cannot overwrite the restore.
+#   2. The archive must live in approved independent storage (off-host) and be
+#      reachable over HTTPS with the ROLLBACK_ARCHIVE_TOKEN bearer secret.
+#   3. The dispatch inputs must carry the archive SHA-256 and file count.
+
+on:
+  workflow_dispatch:
+    inputs:
+      archive_url:
+        description: "HTTPS URL of the verified pages-rollback-569baaf.zip in approved independent storage"
+        required: true
+        type: string
+      archive_sha256:
+        description: "Expected SHA-256 of that archive (64 lowercase hex characters)"
+        required: true
+        type: string
+      expected_files:
+        description: "Expected number of regular files in the restored Pages root"
+        required: true
+        default: "67"
+        type: string
+      confirm:
+        description: "Type ROLLBACK-569baaf to confirm an intentional production restore"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  restore:
+    name: verify archive, restore payload, deploy Pages
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Refuse unless the rollback preconditions hold
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+          ARCHIVE_URL: ${{ inputs.archive_url }}
+          ARCHIVE_SHA256: ${{ inputs.archive_sha256 }}
+          EXPECTED_FILES: ${{ inputs.expected_files }}
+          CUTOVER_GATE: ${{ vars.INVESTOR_PAGES_CUTOVER_APPROVED }}
+          ARCHIVE_TOKEN: ${{ secrets.ROLLBACK_ARCHIVE_TOKEN }}
+        run: |
+          set -euo pipefail
+          test "$CONFIRM" = "ROLLBACK-569baaf" || { echo "::error::confirmation input missing or wrong"; exit 1; }
+          printf '%s' "$ARCHIVE_SHA256" | grep -Eq '^[0-9a-f]{64}$' || { echo "::error::archive_sha256 must be 64 lowercase hex characters"; exit 1; }
+          printf '%s' "$EXPECTED_FILES" | grep -Eq '^[0-9]+$' || { echo "::error::expected_files must be an integer"; exit 1; }
+          case "$ARCHIVE_URL" in
+            https://*) ;;
+            *) echo "::error::archive_url must be an https URL"; exit 1 ;;
+          esac
+          test -n "$ARCHIVE_TOKEN" || { echo "::error::ROLLBACK_ARCHIVE_TOKEN secret is empty"; exit 1; }
+          if [ -n "$CUTOVER_GATE" ] && [ "$CUTOVER_GATE" != "0" ]; then
+            echo "::error::INVESTOR_PAGES_CUTOVER_APPROVED is '$CUTOVER_GATE'; disable the cutover gate before restoring"
+            exit 1
+          fi
+
+      - name: Download the archive to the runner temp directory
+        env:
+          ARCHIVE_URL: ${{ inputs.archive_url }}
+          ARCHIVE_SHA256: ${{ inputs.archive_sha256 }}
+          ARCHIVE_TOKEN: ${{ secrets.ROLLBACK_ARCHIVE_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/rollback"
+          curl --fail --silent --show-error --location \
+            --proto '=https' --tlsv1.2 --retry 3 --max-time 300 \
+            --header "Authorization: Bearer $ARCHIVE_TOKEN" \
+            --output "$RUNNER_TEMP/rollback/archive.zip" "$ARCHIVE_URL"
+          printf '%s  %s\n' "$ARCHIVE_SHA256" "$RUNNER_TEMP/rollback/archive.zip" | sha256sum --check --strict -
+
+      - name: Extract only the verified artifact payload
+        env:
+          EXPECTED_FILES: ${{ inputs.expected_files }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          import pathlib
+          import tarfile
+          import zipfile
+
+          work = pathlib.Path(os.environ["RUNNER_TEMP"]) / "rollback"
+          zip_path = work / "archive.zip"
+          payload = pathlib.Path(os.environ["RUNNER_TEMP"]) / "payload"
+          expected = int(os.environ["EXPECTED_FILES"])
+
+          with zipfile.ZipFile(zip_path) as archive:
+              members = archive.namelist()
+          if members != ["artifact.tar"]:
+              raise SystemExit(f"unexpected escrow zip members: {members}")
+          with zipfile.ZipFile(zip_path) as archive:
+              archive.extract("artifact.tar", path=work)
+
+          with tarfile.open(work / "artifact.tar", "r:") as tar:
+              members = tar.getmembers()
+              unsafe = [
+                  m.name for m in members
+                  if m.name.startswith("/")
+                  or ".." in pathlib.PurePosixPath(m.name).parts
+                  or not (m.isreg() or m.isdir())
+              ]
+              if unsafe:
+                  raise SystemExit(f"refusing unsafe tar members: {unsafe}")
+              regular = [m for m in members if m.isreg()]
+              if len(regular) != expected:
+                  raise SystemExit(f"archive holds {len(regular)} files, expected {expected}")
+              if payload.exists():
+                  raise SystemExit("payload directory must not pre-exist")
+              payload.mkdir(parents=True)
+              tar.extractall(payload, members=members, filter="data")
+          print(f"extracted {len(regular)} files into {payload}")
+          PY
+
+      - name: Verify the restored payload before it can be deployed
+        env:
+          EXPECTED_FILES: ${{ inputs.expected_files }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          import pathlib
+
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "payload"
+          expected = int(os.environ["EXPECTED_FILES"])
+          resolved = root.resolve()
+          files = sorted(p for p in resolved.rglob("*") if p.is_file())
+          links = [str(p) for p in resolved.rglob("*") if p.is_symlink()]
+          if links:
+              raise SystemExit(f"symlinks are not allowed in the payload: {links}")
+          if any(not p.resolve().is_relative_to(resolved) for p in files):
+              raise SystemExit("payload file escaped the restored root")
+          names = {p.relative_to(resolved).as_posix() for p in files}
+          if len(files) != expected:
+              raise SystemExit(f"restored {len(files)} files, expected {expected}")
+          required = {".nojekyll", "index.html", "config.js", "app.js", "styles.css"}
+          if not required <= names:
+              raise SystemExit(f"missing required public files: {sorted(required - names)}")
+          config = (resolved / "config.js").read_text(encoding="utf-8")
+          expected_config = 'window.MARKET_DASHBOARD_CONFIG = Object.freeze({ marketApiBaseUrl: "https://api.138.2.69.165.sslip.io" });\n'
+          if config != expected_config:
+              raise SystemExit("config.js does not carry the production market API base")
+          print(f"verified {len(files)} files for deployment")
+          PY
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the restored payload only
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/payload
+
+      - name: Deploy the restored payload
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,3 +1,5 @@
+import { assertPublicBundle, byEdition } from "./investor-data.mjs";
+
 const latestMarkdown = "data/public-market-report.md";
 const latestJson = "data/public-market-report.json";
 
@@ -32,11 +34,12 @@ function markdown(report) {
 }
 
 export function publicReportFiles(bundle) {
+  assertPublicBundle(bundle);
   const { current, archive } = bundle;
   if (!current.reportDate) throw new Error("The approved research edition has no timestamp");
   const daily = new Map();
-  const dated = [...archive.map(row => ({ ...row, reportDate: row.date })), current]
-    .sort((a, b) => b.reportDate.localeCompare(a.reportDate));
+  // D3/R3: rank by publication instant, falling back to the edition identity.
+  const dated = [...archive.map(row => ({ ...row, reportDate: row.date })), current].sort(byEdition);
   const archiveDate = new Intl.DateTimeFormat("en", { timeZone: "Asia/Hong_Kong", year: "numeric",
     month: "2-digit", day: "2-digit" });
   for (const report of dated) {
