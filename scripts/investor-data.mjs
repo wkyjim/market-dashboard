@@ -255,7 +255,8 @@ export function committedReleaseSource(repo) {
   const revision = git("rev-parse", "HEAD").toString("ascii").trim();
   const files = git("ls-tree", "-r", "--name-only", "-z", revision, "--", "data/")
     .toString("utf8").split("\0").filter(Boolean).map(name => name.slice("data/".length));
-  return { files, read: name => git("cat-file", "blob", `${revision}:data/${name}`) };
+  const readPath = name => git("cat-file", "blob", `${revision}:${name}`);
+  return { files, readPath, read: name => readPath(`data/${name}`) };
 }
 
 export function buildData(dataDir, source) {

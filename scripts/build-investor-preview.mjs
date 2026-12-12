@@ -10,7 +10,11 @@ if (![3, 4].includes(process.argv.length)) {
   throw new Error("Usage: node scripts/build-investor-preview.mjs NEW_OUTPUT_DIRECTORY [NATIVE_INPUT_JSON]");
 }
 const output = path.resolve(process.argv[2]);
-const data = buildData(path.join(root, "data"), committedReleaseSource(root));
+const source = committedReleaseSource(root);
+const privateDataDir = process.env.INVESTOR_CANONICAL_DATA_DIR;
+const data = privateDataDir
+  ? buildData(path.resolve(privateDataDir))
+  : buildData(path.join(root, "data"), source);
 const nativeUrl = process.env.INVESTOR_NATIVE_DATA_URL;
 if (process.argv[3] && nativeUrl) throw new Error("Choose one native data source");
 let native;
@@ -74,7 +78,10 @@ fs.mkdirSync(path.join(output, "data"));
 for (const [file, contents] of reports) fs.writeFileSync(path.join(output, file), contents, { flag: "wx" });
 fs.writeFileSync(path.join(output, "config.js"), config);
 fs.writeFileSync(path.join(output, ".nojekyll"), "");
-const expected = [...assets, ".nojekyll", "config.js", ...reports.keys()].sort();
+// Retain the existing static shell URLs for cached pages. No legacy report data is included.
+const legacyStatic = ["app.js", "styles.css"];
+for (const file of legacyStatic) fs.writeFileSync(path.join(output, file), source.readPath(file), { flag: "wx" });
+const expected = [...assets, ...legacyStatic, ".nojekyll", "config.js", ...reports.keys()].sort();
 const actual = fs.readdirSync(output, { recursive: true, withFileTypes: true }).filter(item => item.isFile())
   .map(item => path.relative(output, path.join(item.parentPath, item.name)).replaceAll(path.sep, "/")).sort();
 if (JSON.stringify(expected) !== JSON.stringify(actual)) throw new Error("Unexpected public asset inventory");

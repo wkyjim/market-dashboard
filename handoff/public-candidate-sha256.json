@@ -1,0 +1,19 @@
+{
+  ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "app.js": "00e6ea31d257531414a0650d2463ea7888e282539996304bd14cae75bc181019",
+  "assets/images/aegis/aegis-avatar.png": "9f9613f488f210213d7610cc8b15558b9dd02557c1e2f1791983b02734c280b8",
+  "assets/images/aegis/aegis-hero-mobile.png": "539e3bd5b8d59d801faa2c200b92961ea457d9ebb839ed6eff6c70331cfc8483",
+  "assets/images/aegis/aegis-hero.png": "a30d68e63247d7b315dbafe83f1e589b8c6789ae0c815fd9211ced1bea8d882a",
+  "assets/images/aegis/investor-avatar.webp": "d3bb006fd58a9c7d072e6532f36a6ce71ce7952e1480a316864f81f6bc522482",
+  "assets/images/aegis/investor-hero.webp": "27ba15be4c54e64a63569f98ed32d666ce6b4f81631c0a12600a40b522110af1",
+  "config.js": "fa88eaef63b38cda0912a7509eded6a361217a48ace2142c1d57a2ee2f155e46",
+  "data/public-market-report-20261129.md": "6b1942c8c7d1dccd7b5a61af4a1543476bcd1e2ce5c3811b0cf10426d101af9f",
+  "data/public-market-report-20261205.md": "4f31ed4ca2ccab71040dc30ba4a9b20142ed69fc24fb3a1fd3287fa9535a2238",
+  "data/public-market-report-20261212.md": "cc568581aabe1e2e120b9049aae19737facc8341529054d63b9cdb5ba61d6427",
+  "data/public-market-report.json": "87dad4b8fda3311bb2e279a65050c031b3766d6530e7498517445f9e46341cde",
+  "data/public-market-report.md": "cc568581aabe1e2e120b9049aae19737facc8341529054d63b9cdb5ba61d6427",
+  "index.html": "9936aed6fe50b52000f6bbf1e7781892eb5d16d74e21228a2aab63a3d93ebfb9",
+  "investor.css": "90b3da0474ddb1c3b3dceb45a35d66547a6009d8a9cf415f335c420a43ccb14c",
+  "investor.js": "6fa86637d31a2e1316d3ba044962f62b391e48a5d7910deb3c89d1f9c7ee1792",
+  "styles.css": "2e7302117a5972c046b389230ae8526d089fe2452f61c6bccc2cddadf5954219"
+}
