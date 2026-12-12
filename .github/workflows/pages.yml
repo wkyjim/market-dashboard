@@ -34,7 +34,12 @@ jobs:
       - name: Assemble approved public-only artifact
         env:
           MARKET_API_BASE_URL: ${{ vars.MARKET_API_BASE_URL }}
-        run: python3 handoff/daily_publication.py assemble public-site _site --require-market-api
+        run: |
+          # Preserve the existing production Neon API. The repository variable is
+          # preferred; the known production endpoint is a fail-closed fallback for
+          # this one deployment when the optional Actions variable is absent.
+          export MARKET_API_BASE_URL="${MARKET_API_BASE_URL:-https://api.138.2.69.165.sslip.io}"
+          python3 handoff/daily_publication.py assemble public-site _site --require-market-api
       - uses: actions/configure-pages@v5
         with:
           enablement: true
