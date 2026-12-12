@@ -34,7 +34,15 @@ jobs:
       - name: Assemble approved public-only artifact
         env:
           MARKET_API_BASE_URL: https://api.138.2.69.165.sslip.io
-        run: python3 handoff/daily_publication.py assemble public-site _site --require-market-api
+        run: |
+          set +e
+          output=$(python3 handoff/daily_publication.py assemble public-site _site --require-market-api 2>&1)
+          status=$?
+          if [ "$status" -ne 0 ]; then
+            echo "::error::assemble failed: $output"
+            exit "$status"
+          fi
+          printf '%s\n' "$output"
       - uses: actions/configure-pages@v5
         with:
           enablement: true
