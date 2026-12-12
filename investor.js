@@ -1,0 +1,457 @@
+const escape = value => String(value ?? "").replace(/[&<>"']/g, char =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+const text = (value, fallback = "Unavailable") => escape(value || fallback);
+const fmt = (value, digits = 2) => Number.isFinite(value)
+  ? new Intl.NumberFormat("en-US", { maximumFractionDigits: digits }).format(value) : "—";
+const direction = n => n > 0 ? "pos" : n < 0 ? "neg" : "";
+const move = (n, unit = "%") => Number.isFinite(n)
+  ? `<span class="${direction(n)}">${n > 0 ? "+" : ""}${fmt(n)}${unit === "%" ? unit : " " + escape(unit)}</span>` : "—";
+const list = rows => rows?.length ? `<ul class="text-list">${rows.map(row => `<li>${escape(row)}</li>`).join("")}</ul>` : empty();
+const empty = (message = "No published data available.") => `<p class="empty">${escape(message)}</p>`;
+const section = (title, contents, extra = "") => `<section class="section"><div class="section-head"><h2>${escape(title)}</h2>${extra}</div>${contents}</section>`;
+const details = (title, contents, id = "") => `<details${id ? ' id="' + id + '"' : ""}><summary>${escape(title)}</summary>${contents}</details>`;
+const head = (title, description) => `<h1>${escape(title)}</h1><p class="muted">${escape(description)}</p>`;
+const safeHref = value => typeof value === "string" && /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(?:\/|$)/i.test(value) ? escape(value) : "";
+const link = (url, label) => safeHref(url) ? `<a href="${safeHref(url)}" rel="noreferrer">${escape(label)}</a>` : escape(label);
+const option = (value, label = value, selected = "") => `<option value="${escape(value)}"${String(value) === String(selected) ? " selected" : ""}>${escape(label)}</option>`;
+const $ = selector => document.querySelector(selector);
+const nav = { overview: "Overview", news: "News & Catalysts", markets: "Global Markets",
+  sectors: "Sectors & Flows", opportunities: "Opportunities", risk: "Risk Monitor",
+  calendar: "Calendar", equity: "Equity Research", archive: "Research Archive" };
+const aliases = { "cross-asset": "markets", "short-positioning": "risk", report: "overview", explorer: "equity" };
+const state = { group: "", symbol: "^GSPC", chartPeriod: "90", sectorPeriod: "20", sector: "",
+  ideaFilter: "", newsFilter: "", timezone: "Asia/Hong_Kong", window: "week", symbolFilter: "", sort: {} };
+let payload;
+let loaded = false;
+
+function localDay(instant, zone) {
+  const parts = new Intl.DateTimeFormat("en", { timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit" })
+    .formatToParts(instant);
+  const value = type => parts.find(part => part.type === type).value;
+  return `${value("year")}-${value("month")}-${value("day")}`;
+}
+
+function shiftDay(day, delta) {
+  const instant = new Date(day + "T00:00:00Z");
+  instant.setUTCDate(instant.getUTCDate() + delta);
+  return instant.toISOString().slice(0, 10);
+}
+
+function calendarBounds(today, range) {
+  const fromMonday = (new Date(today + "T00:00:00Z").getUTCDay() + 6) % 7;
+  if (range === "today") return [today, today];
+  if (range === "tomorrow") return [shiftDay(today, 1), shiftDay(today, 1)];
+  if (range === "week") return [shiftDay(today, -fromMonday), shiftDay(today, 6 - fromMonday)];
+  if (range === "next") return [shiftDay(today, 7 - fromMonday), shiftDay(today, 13 - fromMonday)];
+  return [today, shiftDay(today, 29)];
+}
+
+function dateTime(value, zone = "Asia/Hong_Kong") {
+  return value ? new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: zone })
+    .format(new Date(value)) : "Unavailable";
+}
+
+function sortable(id, caption, headings, rows) {
+  const ordering = state.sort[id];
+  const sorted = ordering ? [...rows].sort((a, b) => {
+    const left = a[ordering.index][0], right = b[ordering.index][0];
+    if (left == null || right == null) return left == null ? (right == null ? 0 : 1) : -1;
+    return ordering.direction * (typeof left === "number" && typeof right === "number"
+      ? left - right : String(left).localeCompare(String(right)));
+  }) : rows;
+  return `<div class="table-scroll" tabindex="0" role="region" aria-label="${escape(caption)}"><table>
+    <caption>${escape(caption)}</caption><thead><tr>${headings.map((heading, index) =>
+      `<th scope="col"${ordering?.index === index ? ` aria-sort="${ordering.direction === 1 ? "ascending" : "descending"}"` : ""}><button type="button" data-sort="${id}:${index}">${escape(heading)} ↕</button></th>`).join("")}</tr></thead>
+    <tbody>${sorted.map(row => `<tr>${row.map(([value, html]) => `<td${typeof value === "number" ? ' class="numeric"' : ""}>${html ?? escape(value ?? "—")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+
+function chart(row, period, compact = false) {
+  if (!row?.points?.length || row.points.length < 2) return compact ? "" : empty("A price history is not available in this edition.");
+  const cutoff = shiftDay(row.points.at(-1)[0], -Number(period));
+  const points = row.points.filter(([date]) => date >= cutoff);
+  if (points.length < 2) return compact ? "" : empty("This range has fewer than two dated observations.");
+  const levels = points.map(([, value]) => value);
+  const min = Math.min(...levels), max = Math.max(...levels);
+  const first = Date.parse(points[0][0]), timeSpan = Date.parse(points.at(-1)[0]) - first;
+  const line = points.map(([date, level]) => {
+    const x = 8 + 624 * ((Date.parse(date) - first) / timeSpan);
+    const y = max === min ? 90 : 168 - 156 * ((level - min) / (max - min));
+    return `${x.toFixed(2)},${y.toFixed(2)}`;
+  }).join(" ");
+  const label = `${row.name}, ${points.length} observations, from ${points[0][0]} to ${points.at(-1)[0]}. Low ${fmt(min)}, high ${fmt(max)} ${row.unit}.`;
+  if (compact) return `<svg class="sparkline ${direction(row.change)}" viewBox="0 0 640 180" role="img" aria-label="${escape(label)}">
+    <polyline class="chart-line" points="${line}"/></svg>`;
+  return `<svg class="chart" viewBox="0 0 640 180" role="img" aria-label="${escape(label)}">
+    <path class="chart-grid" d="M8 12H632 M8 90H632 M8 168H632"/><polyline class="chart-line" points="${line}"/></svg>
+    <div class="chart-labels"><span>${escape(points[0][0])}</span><span>${fmt(min)}–${fmt(max)} ${escape(row.unit)}</span><span>${escape(points.at(-1)[0])}</span></div>`;
+}
+
+function quote(row, asOf) {
+  return `<article class="quote"><span>${escape(row.name)}</span>
+    <strong>${fmt(row.value)} <small>${escape(row.unit)}</small></strong>
+    <small>${move(row.change, row.changeUnit)}</small>
+    ${chart(row, 30, true)}
+    <time${row.date ? ` datetime="${escape(row.date)}"` : ""}>${text(row.date, "No observation")}${row.date && row.date < asOf ? " · Earlier observation" : ""}</time></article>`;
+}
+
+function sectorHeat(items, period, interactive) {
+  return `<div class="heatmap">${items.map(row => {
+    const value = row.intervals[period].relative;
+    const contents = `<span>${escape(row.name)}</span><strong>${move(value, "pp")}</strong>`;
+    return interactive ? `<button type="button" class="tile ${direction(value)}" data-sector="${escape(row.name)}" aria-pressed="${String(row.name === state.sector)}">${contents}</button>`
+      : `<a class="button tile ${direction(value)}" href="#sectors">${contents}</a>`;
+  }).join("")}</div>`;
+}
+
+function eventRows(rows) {
+  if (!rows.length) return empty("No dated events in this window.");
+  return sortable("events", "Event times in the selected timezone. Date-only events retain the published date.", [
+    "Date / time", "Event", "Country", "Importance", "Status", "Actual", "Consensus", "Previous"
+  ], rows.map(row => [
+    [row.time || row.day, escape(row.time ? dateTime(row.time, state.timezone) : row.day + " · Time unavailable")],
+    [row.name, `${link(row.url, row.name)}<div class="fine">${escape([row.type, row.ticker, row.timing].filter(Boolean).join(" · "))}</div>
+    ${row.implication ? `<div class="fine">${escape(row.implication)}</div>` : ""}
+    ${row.eps != null || row.revenue != null ? `<div class="fine">EPS consensus ${fmt(row.eps)} · Revenue consensus ${fmt(row.revenue)}</div>` : ""}`],
+    [row.country || null], [row.importance || null], [row.status || null, text(row.status, "Unconfirmed")],
+    ...[row.actual, row.consensus, row.previous].map(value => [value, value == null ? "—" : fmt(value) + " " + escape(row.unit)])
+  ]));
+}
+
+function watchlist(rows) {
+  return rows.length ? `<ul class="text-list">${rows.map(row => `<li>${escape(row.name)}${row.implication ? ` <span class="fine">· ${escape(row.implication)}</span>` : ""}</li>`).join("")}</ul>` : empty();
+}
+
+function pickEvents(rows, start, end) {
+  return rows.filter(row => {
+    const day = row.time ? localDay(new Date(row.time), state.timezone) : row.day;
+    return day && day >= start && day <= end;
+  }).sort((a, b) => (a.time || a.day).localeCompare(b.time || b.day));
+}
+
+function newsCards(rows) {
+  return rows.length ? `<div class="cards">${rows.map(row =>
+    `<article class="panel"><p class="kicker">${text(row.category, "Market news")}</p>
+    <h3>${link(row.url, row.title)}</h3><p class="fine">${escape(row.source)} · ${escape(dateTime(row.timestamp))} HKT</p>
+    ${row.summary ? `<p>${escape(row.summary)}</p>` : ""}
+    ${row.implication ? `<p class="fine">Research implication · ${escape(row.implication)}</p>` : ""}
+    ${row.assets.length ? `<p class="fine">${escape(row.assets.join(" · "))}</p>` : ""}</article>`).join("")}</div>`
+    : empty("No verified headline feed was included in this research edition.");
+}
+
+function ideaCards(rows) {
+  return rows.length ? `<div class="cards">${rows.map(row => `<article class="panel">
+    <p class="kicker">${escape(row.symbol)} · ${escape(row.kind)}</p><h3>${text(row.name, row.symbol)}</h3>
+    <p><span class="badge">${escape(row.stance)}</span></p><p>${text(row.thesis, "No published thesis.")}</p>
+    ${row.actionable ? `<p>Reference ${fmt(row.price)} · Target ${fmt(row.target)} ${escape(row.currency)} · ${move(row.upside)}
+      <span class="fine">${escape([row.priceDate, row.horizon, row.valuation, row.fiscalYear].filter(Boolean).join(" · "))}</span></p>
+      <p class="fine">Bear ${fmt(row.bear)} · Bull ${fmt(row.bull)}</p>` : ""}
+    ${[[row.catalyst,"Catalyst"],[row.risk,"Key risk"],[row.invalidation,"Thesis invalidation"]].map(([value, label]) =>
+      value ? `<p class="fine">${label} · ${escape(value)}</p>` : "").join("")}
+    ${row.sources.length ? `<p class="fine">Sources · ${row.sources.map(source => link(source.url, source.name)).join(" · ")}</p>` : ""}</article>`).join("")}</div>`
+    : empty("No investment-ready ideas were published in this edition.");
+}
+
+function fullResearch(data) {
+  return `<div class="panel"><h2>Full daily research</h2>
+    ${details("Macro analysis", list(data.macro))}
+    ${details("Cross-asset outlook", list(data.outlook))}
+    ${details("Risks and monitoring", list(data.risks))}
+    ${details("Research sources", data.sources.length ? `<ul class="text-list">${data.sources.map(source =>
+      `<li>${link(source.url, source.name)}</li>`).join("")}</ul>` : empty())}
+    <p class="fine">The investor edition includes the available published research sections.</p></div>`;
+}
+
+function overview(data) {
+  const featured = ["^GSPC", "^IXIC", "^VIX", "US10YT_CMT", "CL=F", "BTC-USD"].map(symbol =>
+    data.markets.find(row => row.symbol === symbol)).filter(Boolean);
+  const now = new Date(), today = localDay(now, state.timezone);
+  const sevenDays = pickEvents(data.events, today, shiftDay(today, 6));
+  const nextDay = sevenDays.filter(row => row.time && Date.parse(row.time) >= +now && Date.parse(row.time) <= +now + 86400000);
+  const edition = Date.parse(data.asOf + "T00:00:00Z");
+  const old = Number.isFinite(edition) && +now - edition > 4 * 86400000;
+  return `<section class="hero" aria-labelledby="hero-title"><div class="hero-content">
+    <p class="kicker">Investor dashboard</p><h1 id="hero-title">AEGIS Market Intelligence</h1>
+    <p>Intelligence. Conviction. Opportunity.</p>
+    <div class="hero-actions"><a class="button primary" href="#report">Read daily research <span aria-hidden="true">↗</span></a>
+    <a href="#markets">Explore global markets</a></div></div></section>
+    ${data.stale || old ? `<p class="callout section">Historical edition · Market data as of ${text(data.asOf)}.</p>` : ""}
+    ${section("Global market tape", `<div class="strip">${featured.map(row => quote(row, data.asOf)).join("")}</div>
+    ${details("More market observations", `<div class="strip">${data.markets.filter(row => !featured.includes(row)).map(row => quote(row, data.asOf)).join("")}</div>`)}`, '<a href="#markets">All markets →</a>')}
+    <div class="grid section"><article class="panel"><p class="kicker">Daily research</p><h2>Investment brief</h2>
+    ${data.brief.length ? `<p>${escape(data.brief[0])}</p>` + (data.brief.length > 1 ? details("Read the full brief", list(data.brief.slice(1))) : "") : empty()}
+    </article><article class="panel"><p class="kicker">Research outlook</p><h2>Market regime</h2>
+    <p>${text(data.regime, "No published market regime.")}</p>${data.riskBands?.annual != null ? `<p class="fine">Annualized volatility ${fmt(data.riskBands.annual)}% · Risk estimate</p>` : ""}
+    <a href="#risk">Open risk monitor →</a></article></div>
+    ${section("Sectors & flows", `<p class="fine">20-session performance relative to SPY, in percentage points ${data.asOf ? "· " + escape(data.asOf) : ""}</p>${sectorHeat(data.sectors, "20", false)}`, '<a href="#sectors">Sector drill-down →</a>')}
+    <div class="grid section"><article class="panel"><h2>Investment opportunities</h2>${ideaCards(data.ideas.filter(row => row.actionable).slice(0, 3))}<a href="#opportunities">View opportunities and watchlist →</a></article>
+    <article class="panel"><h2>Key risks</h2>${list(data.risks.slice(0, 3))}</article></div>
+    ${section("Latest headlines", newsCards(data.news.slice(0, 8)), '<a href="#news">News &amp; catalysts →</a>')}
+    <div class="grid section"><article class="panel"><h2>Upcoming catalysts</h2><h3>Next 24 hours</h3>${watchlist(nextDay)}
+    <h3>Next seven days</h3>${watchlist(sevenDays)}<a href="#calendar">Open calendar →</a></article>
+    <article class="panel"><h2>Cross-asset outlook</h2>${list(data.outlook)}</article></div>
+    ${section("Market scenarios", scenarioSection(data))}
+    <div class="section" id="daily-research">${fullResearch(data)}</div>`;
+}
+
+function scenarioSection(data) {
+  return data.scenarios.length ? `<div class="cards">${data.scenarios.map(row => `<article class="panel">
+    <h3>${escape(row.name.toUpperCase())}</h3>${list(row.assumptions)}${details("Scenario risks", list(row.risks))}</article>`).join("")}</div>`
+    : `<div class="panel">${empty(data.scenarioReason || "No validated directional scenarios were published.")}</div>`;
+}
+
+function marketsPage(data) {
+  const groups = [...new Set(data.markets.map(row => row.group))];
+  const rows = data.markets.filter(row => !state.group || row.group === state.group);
+  const active = rows.find(row => row.symbol === state.symbol) ?? rows[0];
+  return head("Global Markets", "Latest published observations across equities, rates, credit, FX, commodities and digital assets.") +
+    `<div class="toolbar"><label>Asset class<select data-state="group">${option("", "All asset classes", state.group)}
+    ${groups.map(group => option(group, group, state.group)).join("")}</select></label>
+    <label>Instrument<select data-state="symbol">${rows.map(row => option(row.symbol, row.name, active?.symbol)).join("")}</select></label>
+    <label>History window<select data-state="chartPeriod">${[7, 30, 90].map(days => option(days, days + " calendar days", state.chartPeriod)).join("")}</select></label></div>
+    <div class="panel"><h2>${text(active?.name, "Instrument history")}</h2>${chart(active, state.chartPeriod)}
+    ${active?.source ? `<p class="fine">Source · ${link(active.source.url, active.source.name)}</p>` : ""}
+    ${active?.date && globalThis.MARKET_DASHBOARD_CONFIG?.marketApiBaseUrl ? '<button type="button" data-history>Load market history</button><div role="status"></div>' : ""}</div>` +
+    section("Market observations", `<div class="panel">${sortable("markets", "Change is from the prior available observation. Rates and spreads change in basis points.", ["Instrument","Asset class","Level","Change","Observed"],
+      rows.map(row => [[row.name], [row.group], [row.value, fmt(row.value) + " " + escape(row.unit)],
+        [row.change, move(row.change, row.changeUnit)], [row.date || null]]))}</div>`) +
+    section("Cross-asset research", `<div class="panel">${list(data.outlook)}</div>`);
+}
+
+function sectorPage(data) {
+  const active = data.sectors.find(row => row.name === state.sector) ?? data.sectors[0];
+  if (active) state.sector = active.name;
+  const period = state.sectorPeriod;
+  return head("Sectors & Flows", "Compare GICS sectors with SPY and explore the drivers behind relative performance.") +
+    `<div class="toolbar"><label>Return window<select data-state="sectorPeriod">${[1, 5, 20, 60].map(days =>
+      option(days, days + (days === 1 ? " session" : " sessions"), period)).join("")}</select></label></div>
+    <div class="panel"><h2>Sector rotation</h2><p class="fine">Returns relative to SPY, in percentage points.</p>
+    ${data.sectors.length ? sectorHeat(data.sectors, period, true) : empty()}</div>` +
+    (active ? section(active.name, `<div class="grid"><article class="panel">
+      <p class="kicker">${text(active.etf, "Sector research")}</p><h3>${text(active.stance || active.relativePosition, active.name)}</h3>
+      ${active.outlook ? `<p>${escape(active.outlook)}</p>` : ""}
+      <dl><dt>Forward valuation</dt><dd>${text(active.valuation)}</dd><dt>Earnings revisions</dt><dd>${text(active.revisions)}</dd></dl>
+      ${details("Valuation context", active.valuationContext ? `<p>${escape(active.valuationContext)}</p>` : empty())}
+      </article><article class="panel"><h3>Drivers, catalysts and risks</h3>${list(active.drivers)}
+      ${details("Catalysts", list(active.catalysts))}${details("Risks", list(active.risks))}</article></div>`) : "") +
+    section("Sector comparison", `<div class="panel">${sortable("sectors", "Absolute and relative returns use the selected session window.", [
+      "Sector","ETF","Absolute","vs SPY","Revenue growth","Earnings growth","Operating margin"
+    ], data.sectors.map(row => [[row.name], [row.etf || null], [row.intervals[period].absolute, move(row.intervals[period].absolute)],
+      [row.intervals[period].relative, move(row.intervals[period].relative, "pp")],
+      ...[row.revenueGrowth, row.earningsGrowth, row.operatingMargin].map(n => [n, n == null ? "—" : fmt(n) + "%"])
+    ]))}</div>`) +
+    section("ETF flows and breadth", `<div class="panel"><p class="fine">Flows ${text(data.flowsDate)} · Breadth ${text(data.breadthDate)}. ETF flows describe fund activity. Breadth describes participation across stocks.</p>${list(data.flows)}</div>`);
+}
+
+function opportunitiesPage(data) {
+  const choices = ["Actionable", "Research watch", "Equity", "ETF"];
+  const rows = data.ideas.filter(row => !state.ideaFilter || row.kind === state.ideaFilter ||
+    (row.actionable ? "Actionable" : "Research watch") === state.ideaFilter);
+  return head("Opportunities", "Investment ideas from the current research edition, with actionable records separated from research watch entries.") +
+    `<div class="toolbar"><label>Show<select data-state="ideaFilter">${option("", "All ideas", state.ideaFilter)}
+    ${choices.map(value => option(value, value, state.ideaFilter)).join("")}</select></label></div>` +
+    ideaCards(rows) + (rows.length ? section("Compare ideas", `<div class="panel">${sortable("ideas", "Approved records supply reference prices and targets.", [
+      "Ticker","Company","Stance","Price","Target","Expected return"
+    ], rows.map(row => [[row.symbol], [row.name], [row.stance], [row.price], [row.target], [row.upside, move(row.upside)]]))}</div>`) : "") +
+    section("Research watchlist", `<div class="panel">${list(data.watchlist)}</div>`);
+}
+
+function riskPage(data) {
+  const risk = data.riskBands;
+  return head("Risk Monitor", "Published downside risks, volatility estimates and positioning evidence.") +
+    `<div class="grid"><section class="panel"><h2>Risks to the outlook</h2>${list(data.risks)}</section>
+    <section class="panel"><h2>Volatility outlook</h2>${risk ? `<p>Annualized volatility <strong>${fmt(risk.annual)}%</strong></p>
+      <p>Five-session one-sigma range <strong>${fmt(risk.fiveDay)}%</strong></p>
+      <p class="fine">Volatility describes the magnitude of market moves. It does not forecast their direction.</p>` : empty()}</section></div>` +
+    section("Short positioning", `<div class="panel">${list(data.positioning)}
+    <p class="fine">Daily short volume measures trading activity. Published short interest measures outstanding positions.</p>
+    ${lookup("short", "Short interest lookup")}</div>`) + section("Market scenarios", scenarioSection(data));
+}
+
+function newsPage(data) {
+  const categories = ["Macro", "Central banks", "Geopolitics", "Corporate developments", "AI and technology",
+    "Cybersecurity", "Credit markets", "Energy"];
+  const rows = data.news.filter(row => !state.newsFilter || row.category.toLowerCase() === state.newsFilter.toLowerCase());
+  return head("News & Catalysts", "Published headlines with original sources and research implications where available.") +
+    `<div class="toolbar"><label>Topic<select data-state="newsFilter">${option("", "All topics", state.newsFilter)}${categories.map(value =>
+      option(value, value, state.newsFilter)).join("")}</select></label></div>` + newsCards(rows) +
+    section("Catalyst watchlist", `<div class="panel">${watchlist(data.events.filter(row => !row.time && !row.day))}<a href="#calendar">View dated events →</a></div>`);
+}
+
+function calendarPage(data) {
+  const today = localDay(new Date(), state.timezone);
+  const [start, end] = calendarBounds(today, state.window);
+  return head("Calendar", "Economic releases, earnings and other market events. Dates without a published time retain their original calendar date.") +
+    `<div class="toolbar"><label>Date window<select data-state="window">
+    ${[["today","Today"],["tomorrow","Tomorrow"],["week","This week"],["next","Next week"],["month","Next 30 days"]]
+      .map(([key, value]) => option(key, value, state.window)).join("")}</select></label>
+    <label>Timezone<select data-state="timezone">${[["Asia/Hong_Kong","Hong Kong"],["America/New_York","New York"],["UTC","UTC"]]
+      .map(([key, value]) => option(key, value, state.timezone)).join("")}</select></label></div>
+    <div class="panel"><h2>${escape(start)}${end !== start ? " – " + escape(end) : ""}</h2>
+    ${eventRows(pickEvents(data.events, start, end))}</div>` +
+    section("Undated catalyst watchlist", `<div class="panel">${watchlist(data.events.filter(row => !row.time && !row.day))}</div>`);
+}
+
+function lookup(kind, label) {
+  return `<form class="toolbar" data-lookup="${kind}"><label>${escape(label)}<input name="ticker" maxlength="12" pattern="[A-Za-z][A-Za-z0-9.\\-]{0,11}" placeholder="Ticker" required autocapitalize="characters"></label>
+    <button type="submit">Look up</button></form><div class="lookup-result" role="status"></div>`;
+}
+
+function equityPage(data) {
+  const symbol = state.symbolFilter.toUpperCase();
+  const items = data.ideas.filter(row => row.kind === "Equity" &&
+    (!symbol || row.symbol.includes(symbol) || row.name.toUpperCase().includes(symbol)));
+  return head("Equity Research", "Company theses and valuation records from published research, with historical market data where available.") +
+    `<div class="panel"><h2>Company market history</h2>${lookup("equity", "Company ticker")}</div>
+    <div class="toolbar"><label>Filter published research<input data-state="symbolFilter" value="${escape(state.symbolFilter)}" placeholder="Company or ticker"></label></div>
+    ${ideaCards(items)}` + section("Research watchlist", `<div class="panel">${list(data.watchlist.filter(row => !symbol || row.includes(symbol)))}</div>`);
+}
+
+function archivePage(data) {
+  const editions = [{ date: data.reportDate, ...data }, ...payload.archive];
+  return head("Research Archive", "Browse available research editions by their publication date.") +
+    editions.filter(row => row.date).map((row, index) => `<article class="panel">
+    <p class="kicker">${escape(dateTime(row.date))} HKT</p><h2>${text(row.regime, "Market research edition")}</h2>
+    <p class="fine">Market data as of ${text(row.asOf)}</p>
+    ${details("Investment brief", list(row.brief))}${details("Macro analysis", list(row.macro))}
+    ${details("Cross-asset outlook", list(row.outlook))}${details("Risks", list(row.risks))}
+    ${index === 0 ? '<a href="#report">Current daily research →</a>' : ""}</article>`).join("");
+}
+
+const pages = { overview, news: newsPage, markets: marketsPage, sectors: sectorPage, opportunities: opportunitiesPage,
+  risk: riskPage, calendar: calendarPage, equity: equityPage, archive: archivePage };
+
+function render(navigate = false) {
+  if (!loaded) return;
+  const hash = location.hash.slice(1);
+  const page = Object.hasOwn(aliases, hash) ? aliases[hash] : Object.hasOwn(pages, hash) ? hash : "overview";
+  document.title = (page === "overview" ? "" : nav[page] + " · ") + "AEGIS Market Intelligence";
+  document.querySelectorAll(".nav a").forEach(anchor => {
+    if (anchor.hash === "#" + page) anchor.setAttribute("aria-current", "page");
+    else anchor.removeAttribute("aria-current");
+  });
+  $("#main").innerHTML = payload ? pages[page](payload.current) :
+    head(nav[page], "The investor data feed is currently unavailable.") + empty("Try again when a research edition is available.");
+  if (hash === "report") {
+    const report = $("#daily-research");
+    if (report) {
+      report.querySelectorAll("details").forEach((item, index) => { item.open = index === 0; });
+      if (navigate) report.scrollIntoView();
+    }
+  } else if (navigate && hash !== "main") {
+    window.scrollTo(0, 0);
+    $("#main").focus({ preventScroll: true });
+  }
+}
+
+document.addEventListener("click", async event => {
+  const history = event.target.closest("[data-history]");
+  if (history) {
+    const symbol = $("[data-state=symbol]").value;
+    const row = payload.current.markets.find(item => item.symbol === symbol);
+    const result = history.nextElementSibling;
+    try {
+      history.disabled = true;
+      result.innerHTML = empty("Loading historical observations…");
+      const start = shiftDay(row.date, -Number(state.chartPeriod));
+      const path = "/macro/history/" + encodeURIComponent(row.symbol) + "?start_date=" + start + "&end_date=" + row.date + "&limit=100";
+      const points = historyPoints(await marketData(path)).filter(([day]) => day >= start && day <= row.date);
+      result.innerHTML = chart({ ...row, points }, state.chartPeriod) +
+        (points.length >= 2 ? '<p class="fine">Source · AEGIS market history API</p>' : "");
+    } catch {
+      result.innerHTML = empty("Market history is unavailable for this instrument.");
+    } finally { history.disabled = false; }
+    return;
+  }
+  const action = event.target.closest("[data-sort],[data-sector]");
+  if (!action) return;
+  if (action.dataset.sort) {
+    const [id, raw] = action.dataset.sort.split(":");
+    const index = Number(raw), previous = state.sort[id];
+    state.sort[id] = { index, direction: previous?.index === index ? -previous.direction : 1 };
+  } else state.sector = action.dataset.sector;
+  const attribute = action.dataset.sort ? "data-sort" : "data-sector";
+  const value = action.getAttribute(attribute);
+  render();
+  document.querySelectorAll(`[${attribute}]`).forEach(element => {
+    if (element.getAttribute(attribute) === value) element.focus({ preventScroll: true });
+  });
+});
+
+document.addEventListener("change", event => {
+  const key = event.target.dataset.state;
+  if (!Object.hasOwn(state, key)) return;
+  state[key] = event.target.value;
+  render();
+  $(`[data-state="${key}"]`)?.focus({ preventScroll: true });
+});
+
+async function marketData(path) {
+  const base = globalThis.MARKET_DASHBOARD_CONFIG?.marketApiBaseUrl;
+  const response = await fetch(base.replace(/\/+$/, "") + path, { signal: AbortSignal.timeout(8000) });
+  if (!response.ok) throw new Error("Unavailable");
+  return (await response.json()).data;
+}
+
+function historyPoints(rows) {
+  const ordered = new Map();
+  for (const row of Array.isArray(rows) ? rows : []) {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(row.date) && Number.isFinite(row.close) && Number.isFinite(Date.parse(row.date))) {
+      ordered.set(row.date, row.close);
+    }
+  }
+  return [...ordered].sort(([a], [b]) => a.localeCompare(b));
+}
+
+document.addEventListener("submit", async event => {
+  const kind = event.target.dataset.lookup;
+  if (!kind) return;
+  event.preventDefault();
+  const result = event.target.nextElementSibling;
+  const symbol = String(new FormData(event.target).get("ticker")).trim().toUpperCase();
+  const base = globalThis.MARKET_DASHBOARD_CONFIG?.marketApiBaseUrl;
+  if (!/^[A-Z][A-Z0-9.-]{0,11}$/.test(symbol) || typeof base !== "string" || !base) {
+    result.innerHTML = empty("Market data lookup is unavailable in this edition.");
+    return;
+  }
+  result.innerHTML = empty("Loading market observations…");
+  try {
+    const path = kind === "short" ? "/short-analytics/latest/" + encodeURIComponent(symbol) :
+      "/equities/history/" + encodeURIComponent(symbol) + "?limit=90";
+    const data = await marketData(path);
+    if (kind === "short") {
+      if (!data || data.ticker !== symbol) throw new Error("Unavailable");
+      result.innerHTML = `<h3>${escape(symbol)} · Published short positioning</h3>
+        <p>Short interest ${fmt(data.short_interest, 0)} · Days to cover ${fmt(data.days_to_cover)}
+        · Short interest change ${move(data.si_change_pct_latest)}</p>
+        <p class="fine">Settlement ${text(data.latest_si_settlement_date)} · Publication ${text(data.latest_si_publication_date)}</p>`;
+    } else {
+      const points = historyPoints(data);
+      result.innerHTML = `<h3>${escape(symbol)} · Historical closes</h3>${chart({ name: symbol, points, unit: "" }, 90)}`;
+    }
+  } catch {
+    result.innerHTML = empty("No observations are available for that ticker.");
+  }
+});
+
+window.addEventListener("hashchange", () => render(true));
+$(".skip").addEventListener("click", event => {
+  event.preventDefault();
+  $("#main").focus();
+  $("#main").scrollIntoView();
+});
+try {
+  const response = await fetch("investor-data.json", { cache: "no-cache", signal: AbortSignal.timeout(8000) });
+  if (!response.ok) throw new Error("Unavailable");
+  const data = await response.json();
+  if (data.version !== 1 || !data.current || !Array.isArray(data.archive)) throw new Error("Unsupported edition");
+  payload = data;
+} catch {
+  payload = null;
+}
+loaded = true;
+$("#main").setAttribute("aria-busy", "false");
+const current = payload?.current;
+$("#vintage").innerHTML = current ? `<span>Latest research<b>${escape(dateTime(current.reportDate))} HKT</b></span>
+  <span>Market data as of<b>${text(current.asOf)}</b></span><span>Market session<b>${text(current.session, "Published observations")}</b></span>`
+  : "<span>Research dates unavailable</span>";
+render(location.hash === "#report");

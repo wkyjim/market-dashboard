@@ -3,183 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AEGIS is an AI-first market intelligence dashboard with sourced research, macro tape, frozen risk models and Neon market data.">
-  <meta name="theme-color" content="#06101d">
-  <meta property="og:title" content="Market Intelligence Dashboard">
-  <meta property="og:description" content="See clearly. Decide precisely. Act with discipline.">
-  <meta property="og:image" content="assets/images/aegis/aegis-hero.png">
-  <title>Market Intelligence | Aegis Dashboard</title>
-  <link rel="icon" href="assets/images/aegis/aegis-avatar.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/images/aegis/aegis-hero.png">
-  <link rel="stylesheet" href="styles.css?v=20260814-short-3">
+  <meta name="description" content="Global markets, sector rotation, investment research and risk from AEGIS Market Intelligence.">
+  <meta name="color-scheme" content="dark">
+  <title>AEGIS Market Intelligence</title>
+  <link rel="icon" href="assets/images/aegis/investor-avatar.webp">
+  <link rel="stylesheet" href="investor.css">
+  <script src="config.js" defer></script>
+  <script src="investor.js" type="module"></script>
 </head>
 <body>
-  <a class="skip-link" href="#overview">Skip to dashboard</a>
-  <header class="topbar">
-    <a class="brand" href="#overview" aria-label="Market Intelligence home">
-      <img src="assets/images/aegis/aegis-avatar.png" alt="" class="brand-avatar" width="1254" height="1254" aria-hidden="true">
-      <span><strong>Market Intelligence</strong><small>Institutional Analytics</small></span>
-    </a>
-    <nav class="topnav" aria-label="Primary navigation">
-      <a class="active" href="#overview">Overview</a>
-      <a href="#cross-asset">Cross Asset</a>
-      <a href="#short-positioning">Short Positioning</a>
-      <a href="#report">Market Update</a>
-      <a href="#explorer">Single Stock</a>
-    </nav>
-    <div class="topbar-meta" aria-label="Data status">
-      <span id="api-status" class="status"><i></i><b>LIVE DATA</b><small>Connecting</small></span>
-      <span id="as-of" class="as-of">As of unavailable</span>
-      <button id="refresh" class="icon-button" title="Refresh dashboard" aria-label="Refresh dashboard">Refresh</button>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="brand" href="#overview" aria-label="AEGIS Market Intelligence overview">
+        <img src="assets/images/aegis/investor-avatar.webp" alt="" width="42" height="42">
+        <span><strong>AEGIS</strong><small>MARKET INTELLIGENCE</small></span>
+      </a>
+      <div class="vintage" id="vintage"><span>Loading research dates…</span></div>
     </div>
-  </header>
-
-  <div class="shell">
-    <nav class="sidebar" aria-label="Section navigation">
-      <a class="active" href="#overview">Overview</a>
-      <a href="#cross-asset">Cross Asset</a>
-      <a href="#short-positioning">Short Positioning</a>
-      <a href="#report">Market Update</a>
-      <a href="#explorer">Single Stock</a>
-      <div class="sidebar-foot">
-        <img src="assets/images/aegis/aegis-avatar.png" alt="" width="1254" height="1254" loading="lazy" aria-hidden="true">
-        <span>AEGIS</span>
-        <strong>AI Research Sentinel</strong>
-        <small>Evidence before narrative</small>
-      </div>
+    <nav class="nav" aria-label="Investor dashboard">
+      <a href="#overview">Overview</a><a href="#news">News &amp; Catalysts</a><a href="#markets">Global Markets</a>
+      <a href="#sectors">Sectors &amp; Flows</a><a href="#opportunities">Opportunities</a><a href="#risk">Risk Monitor</a>
+      <a href="#calendar">Calendar</a><a href="#equity">Equity Research</a><a href="#archive">Research Archive</a>
     </nav>
-
-    <main>
-      <section id="overview" class="section overview-section">
-        <div class="hero-panel">
-          <div class="hero-copy">
-            <p class="eyebrow">Market Intelligence</p>
-            <h1>Daily Market State</h1>
-            <p class="hero-message">See clearly. Decide precisely. Act with discipline.</p>
-            <p id="hero-summary" class="hero-summary">Aegis is retrieving the latest market state.</p>
-            <div class="hero-meta" aria-label="Latest report state">
-              <span id="hero-view">AI market view unavailable</span>
-              <span id="report-time">Report loading</span>
-            </div>
-            <div class="hero-actions">
-              <a class="button primary" href="#report">View Full Report</a>
-              <button id="hero-refresh" class="button secondary" type="button">Refresh Data</button>
-            </div>
-          </div>
-          <picture class="hero-media">
-            <source media="(max-width: 768px)" srcset="assets/images/aegis/aegis-hero-mobile.png">
-            <img src="assets/images/aegis/aegis-hero.png" alt="Aegis, the Market Intelligence Sentinel" width="1672" height="941">
-          </picture>
-        </div>
-
-        <div class="metric-grid" aria-label="Executive Dashboard metrics">
-          <article class="metric"><span>AI Market View</span><strong id="market-view">--</strong><em id="market-view-label">Research judgment</em><small>Sourced research judgment</small></article>
-          <article class="metric"><span>Data Cutoff</span><strong id="data-cutoff">--</strong><em>Cash close</em><small>Observation date, not report time</small></article>
-          <article class="metric"><span>5D Vol Forecast</span><strong id="risk-vol">--</strong><em>Model vol5_ols_v1</em><small>Annualized; risk only</small></article>
-          <article class="metric"><span>Spike Probability</span><strong id="risk-spike">--</strong><em>≥18.4956% 5D vol</em><small>spike_logit_v1; not directional</small></article>
-        </div>
-
-        <div class="panel-grid">
-          <article class="panel wide macro-panel">
-            <div class="panel-heading">
-              <div><p class="eyebrow">Live / Latest Close</p><h2>Macro Tape</h2></div>
-              <span class="legend"><i class="live-dot"></i>Live snapshots supersede latest close when available</span>
-            </div>
-            <div id="macro-tape" class="tape-grid loading-block"><div class="skeleton">Aegis is retrieving the latest market state.</div></div>
-          </article>
-        </div>
-      </section>
-
-      <section id="cross-asset" class="section">
-        <div class="section-heading">
-          <div><p class="eyebrow">Cross-Asset Monitor</p><h2>Price History</h2></div>
-          <div class="inline-controls" role="group" aria-label="Price history controls">
-            <label>Asset class<select id="chart-asset" aria-label="Chart asset type"><option value="macro">Macro</option><option value="equities">Equity / ETF</option></select></label>
-            <label>Symbol<input id="chart-symbol" list="chart-symbol-options" value="^GSPC" aria-label="Chart symbol" autocomplete="off"></label>
-            <datalist id="chart-symbol-options"></datalist>
-            <button id="load-chart" class="button secondary" type="button">Load Chart</button>
-          </div>
-        </div>
-        <article class="panel chart-panel">
-          <div id="chart-summary" class="chart-summary">Select a symbol to inspect OHLCV history.</div>
-          <svg id="history-chart" viewBox="0 0 1000 360" role="img" aria-label="Historical OHLCV chart"></svg>
-        </article>
-      </section>
-
-      <section id="short-positioning" class="section">
-        <div class="section-heading">
-          <div><p class="eyebrow">FINRA Positioning Monitor</p><h2>Short Interest &amp; Short Volume</h2></div>
-          <span class="legend">Published short interest confirms positions; daily short volume measures transactions.</span>
-        </div>
-        <article class="panel short-universe-panel">
-          <div class="panel-heading"><div><h3>Latest Cross-Section</h3><p id="short-freshness" class="legend">Loading analytics dates</p></div></div>
-          <form id="short-filter-form" class="short-filter-form">
-            <label>Ticker<input id="short-search" autocomplete="off" placeholder="AMD"></label>
-            <label>Sector<input id="short-sector" autocomplete="off" placeholder="Technology"></label>
-            <label>Industry<input id="short-industry" autocomplete="off"></label>
-            <label>Security type<select id="short-security-type"><option value="common_stock">Common stock</option><option value="adr">ADR</option><option value="etf">ETF</option><option value="all">All types</option></select></label>
-            <label>Regime<select id="short-regime"><option value="">All regimes</option><option value="STRUCTURAL_FUNDING_SHORT">Structural Funding Short</option><option value="NEW_CONVICTION_SHORT">New Conviction Short</option><option value="CROWDED_SHORT">Crowded Short</option><option value="SHORT_PRESSURE_FAILURE">Short Pressure Failure</option><option value="POTENTIAL_FUNDING_SHORT_UNWIND">Potential Unwind</option><option value="CONFIRMED_FUNDING_SHORT_UNWIND">Confirmed Unwind</option><option value="SHORT_COVERING">Short Covering</option><option value="NEUTRAL_INCONCLUSIVE">Neutral</option></select></label>
-            <label>Min funding<input id="short-min-funding" type="number" min="0" max="100" step="5"></label>
-            <label>Min quality<input id="short-min-quality" type="number" min="0" max="100" step="5"></label>
-            <label>Min activity<input id="short-min-activity" type="number" min="0" max="100" step="5"></label>
-            <label>Min unwind<input id="short-min-unwind" type="number" min="0" max="100" step="5"></label>
-            <label>Sort<select id="short-sort-by"><option value="funding_short_score">Funding score</option><option value="funding_short_quality_score">Funding quality</option><option value="short_position_score">Position score</option><option value="short_activity_score">Activity score</option><option value="unwind_risk_score">Unwind risk</option><option value="svr_z20">SVR Z20</option><option value="casv_10d">CASV 10D</option><option value="si_change_pct_latest">SI change</option><option value="days_to_cover">Days to cover</option><option value="rsi14">RSI14</option></select></label>
-            <label>Order<select id="short-sort-order"><option value="desc">Descending</option><option value="asc">Ascending</option></select></label>
-            <button class="button primary" type="submit">Apply</button>
-            <button id="short-reset" class="button secondary" type="button">Reset</button>
-          </form>
-          <div id="short-status" class="query-meta">Loading latest snapshot...</div>
-          <div class="table-scroll"><table id="short-table"><thead></thead><tbody></tbody></table></div>
-          <div id="short-empty" class="empty-state" hidden>No matching short-positioning rows.</div>
-          <div class="pagination"><button id="short-prev" class="button ghost" type="button">Previous</button><span id="short-page">Page 1</span><button id="short-next" class="button ghost" type="button">Next</button></div>
-        </article>
-
-        <article id="explorer" class="panel short-detail-panel">
-          <div class="panel-heading"><div><h3>Single-Stock Analytics</h3><p class="legend">Latest cloud snapshot only; historical analytics remain local.</p></div>
-            <form id="short-detail-form" class="inline-controls"><label>Ticker<input id="short-detail-ticker" value="AMD" autocomplete="off"></label><button class="button secondary" type="submit">Load</button></form>
-          </div>
-          <div id="short-detail" class="short-detail"><div class="skeleton">Loading the latest FINRA analytics.</div></div>
-          <section class="embedded-explorer" aria-labelledby="single-symbol-heading">
-            <div class="embedded-explorer-heading">
-              <div><p class="eyebrow">Neon Data Access</p><h3 id="single-symbol-heading">Price, Technical &amp; Historical Data</h3></div>
-              <span class="legend">Equities are close-only; macro supports live snapshots.</span>
-            </div>
-            <form id="data-form" class="query-form">
-              <label>Asset class<select id="asset-type"><option value="equities">Equity / ETF</option><option value="macro">Macro</option></select></label>
-              <label>Symbol<input id="symbol" value="AMD" required autocomplete="off"></label>
-              <label>Query<select id="query-mode"><option value="latest">Latest available</option><option value="live">Live only</option><option value="date">Custom date</option><option value="history">History</option></select></label>
-              <label id="date-field">Date<input id="query-date" type="date"></label>
-              <label id="limit-field">Rows<input id="query-limit" type="number" min="1" max="2000" value="30"></label>
-              <button class="button primary" type="submit">Run query</button>
-            </form>
-            <div class="query-meta"><span id="query-status">Ready</span><code id="query-endpoint"></code></div>
-            <div id="indicator-panel" class="indicator-panel" hidden></div>
-            <div class="table-scroll"><table id="result-table"><thead></thead><tbody></tbody></table></div>
-            <pre id="result-empty" class="empty-state">Submit a query to inspect Neon data.</pre>
-          </section>
-          <details class="short-definitions"><summary>Definitions and interpretation limits</summary><dl><dt>Short Interest</dt><dd>Outstanding short positions reported on the FINRA schedule.</dd><dt>Short Volume</dt><dd>Daily short-sale transaction activity reported to FINRA facilities; it is not a change in outstanding short interest.</dd><dt>SVR</dt><dd>Short Volume divided by Total FINRA Volume.</dd><dt>CASV</dt><dd>Cumulative abnormal SVR relative to the stock's strictly lagged historical baseline.</dd><dt>Funding Short Score</dt><dd>Inferred likelihood that behavior resembles a persistent funding short.</dd><dt>Funding Short Quality</dt><dd>Liquidity, stability, relative weakness and lower squeeze-risk suitability.</dd><dt>Unwind Risk</dt><dd>Potential reversal based on published SI, relative performance and technical confirmation.</dd></dl></details>
-        </article>
-      </section>
-
-      <section id="report" class="section">
-        <div class="section-heading">
-          <div><p class="eyebrow">AI-First Research</p><h2>Latest AI-First Market Intelligence</h2></div>
-          <button id="toggle-report" class="button secondary" type="button">Expand report</button>
-        </div>
-        <article class="panel report-panel">
-          <div class="report-toolbar"><span id="report-coverage">Coverage loading</span><a href="data/latest-report.md" class="button ghost">Open Markdown</a></div>
-          <div id="report-content" class="report-content loading-block"><div class="skeleton">Aegis is retrieving the latest market state.</div></div>
-        </article>
-      </section>
-
-    </main>
-  </div>
-
-  <footer>Data is informational and generated by deterministic rules. It is not investment advice.</footer>
-  <script src="config.js"></script>
-  <script src="app.js?v=20260913-env-config"></script>
+  </header>
+  <main id="main" tabindex="-1" aria-busy="true">
+    <p class="empty" role="status">Loading the latest research edition…</p>
+    <noscript>This dashboard requires JavaScript to display its research data.</noscript>
+  </main>
+  <footer class="footer">
+    <strong>AEGIS Market Intelligence</strong>
+    <span>Research for information only. Market observations may be delayed. Investments involve risk.</span>
+  </footer>
 </body>
 </html>

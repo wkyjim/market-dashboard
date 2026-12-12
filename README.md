@@ -6,6 +6,61 @@ Live site: https://wkyjim.github.io/market-dashboard/#overview
 Repository: https://github.com/wkyjim/market-dashboard
 Local path: `C:\Users\User\OneDrive\Coding\DB_builder\market-dashboard`
 
+## Investor redesign preview
+
+From the redesign branch, use a fresh destination for each build. Serve the output
+directory only.
+
+```powershell
+node scripts/build-investor-preview.mjs ../outputs/investor-preview
+python -m http.server 8000 --bind 127.0.0.1 --directory ../outputs/investor-preview
+node --test tests/investor-data.test.mjs
+```
+
+Open `http://127.0.0.1:8000/#overview`. Set the existing public
+`MARKET_API_BASE_URL` before the build to enable market history, equity history and short-interest
+lookup against the existing API. The preview functions without this setting,
+with an explicit unavailable state for those lookups. Port 8000 is on the
+existing API's local-origin allowlist.
+
+### Data and presentation
+
+| Investor view | Existing release input | Availability |
+| --- | --- | --- |
+| Overview and detailed research | `executive_summary`, `market_view`, `macro_analysis`, `multi_asset`, `risks`, sourced public links | The current edition supplies investor prose. The page omits internal report sections. |
+| Global Markets | `macro_source_snapshot.series`, public source references | Uses instrument-specific units and dated observations. Changes and chart lines need at least two observations. WTI and Brent are futures. Offshore USD/CNH requires its own series. |
+| Sectors & Flows | `sectors`, `flows_breadth`, source dates | Absolute and SPY-relative data are optional by window. Flows and breadth are shown as published research prose. |
+| Opportunities and Equity Research | `ideas`, `investment_records`, `watchlist` and optional equity history API | A BUY or SELL needs a matching canonical record, a published price and a matching target. Standalone comparison, consensus and statement-history data are still needed for full single-stock research. |
+| Risk Monitor | `risks`, `positioning`, prospective `risk_bands` and optional short-interest API | Volatility is presented separately from directional research. |
+| Calendar and News | `catalysts`, optional dated `headlines` | Undated items remain on the watchlist. Timed observations require a timezone. Upcoming earnings, economic events and linked headlines require a structured upstream feed. |
+| Research Archive | Published release manifests and structured report data | The export keeps investor dates and research prose. Raw manifests and Markdown are excluded. |
+
+The compatibility anchors `#cross-asset`, `#short-positioning`, `#report` and
+`#explorer` route to the corresponding investor views.
+
+### Release and rollback
+
+The Dedicated Report Agent remains the source of research. The builder reads its
+pointer, checks the released data against the approved manifest, and writes a
+separate allowlisted presentation artifact.
+It includes an explicit static file inventory and does not copy the release tree.
+
+The current Pages workflow uploads the checkout root, which includes historical
+manifests, raw report data, raw Markdown and snapshot files. A branch merge using
+that workflow would omit the generated investor feed and would keep those files
+public. Production release requires a separately approved publisher and Pages
+handoff to regenerate the investor artifact after each canonical release, upload
+only that artifact and decide explicitly which historical URLs receive reviewed
+public replacements or redirects. Historical files and existing links remain
+untouched during preview.
+
+After visual approval, verify the deployment artifact inventory, the selected
+research and market dates, legacy links, and empty states on a staging deployment.
+Retain the previous Pages artifact and deployment revision. Roll back the
+presentation by redeploying the previous approved artifact if data, navigation
+or privacy checks fail. Keep research release pointers and immutable artifacts
+under the existing Report Agent recovery procedure.
+
 ## Purpose
 
 Market Intelligence presents deterministic market analytics from the PostgreSQL / Neon-backed market data stack. It combines a cross-asset macro tape, OHLCV price-history charting, an AI-first sourced market report, a frozen volatility-risk layer, and unified single-stock short-positioning, price, technical and historical analytics.
