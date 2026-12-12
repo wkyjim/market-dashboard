@@ -19,6 +19,8 @@
       "sha256": "49e2183a8eb6d766ffbdea0c031276a874c65a115735a22ef32db11e41f3f05c"
     }
   },
-  "status": "STAGED",
-  "schema": "aegis-release-manifest-v1"
+  "status": "PUBLISHED",
+  "schema": "aegis-release-manifest-v1",
+  "pointer": "/workspace/DB_builder/market-dashboard/data/current-release.json",
+  "published_at": "2026-12-12T11:50:50.828636+00:00"
 }

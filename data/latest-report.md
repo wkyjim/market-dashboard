@@ -1,77 +1,161 @@
 # AEGIS AI-First Market Intelligence
 
-> **STALE DATA NOTICE — LAST KNOWN GOOD RELEASE**
-> This page is the rolled-back release `release-20261205T102756238058Z`.
-> Report data cutoff: **2026-12-04 US cash close**. The 12 December preliminary
-> report failed independent QC and is not approved for publication. A corrected
-> release will replace this page only after automated and independent QC PASS.
-
-Research generated at: 05 December 2026, 10:27 UTC
-Database freshness: equity 2026-12-04 (latest row retrieved 2026-12-05 13:07:41.710745+08:00)
-Data cutoff: 2026-12-04 US cash close
-Snapshot ID: aegis-staged-aegis-staged-20261205T102604Z
+Research generated at: 12 December 2026, 10:54 UTC
+Database freshness: equity 2026-12-11 (latest row retrieved 2026-12-12 13:09:45.622573+08:00)
+Data cutoff: 2026-12-11 US cash close
+Snapshot ID: aegis-hourly-20261212T093404Z
 
 ## Executive Summary
 
-- **AI market view: Late-cycle, growth-softening with elevated long-end rates and a risk-off equity tape**
-- Dec 4, 2026 was a risk-off session: Nasdaq -2.59%, S&P 500 -1.47%, KOSPI -5.01%, while VIX rose 17.39% to 21.67.
-- Rates remain restrictive: 10Y 5.013%, 20Y 5.419%, 2Y 4.802%, with a +0.22 10Y-2Y spread; the effective fed funds rate was 3.89%.
-- Inflation and labor data are mixed/sticky: CPI 337.476, core PCE 131.312, unemployment 4.1%, initial claims 203k.
-- Credit is calm: HY OAS 3.60%, IG OAS 0.96%, with HYG and JNK roughly flat.
-- Crypto and high-beta assets sold off sharply (BTC -14.03%, ETH -12.33%), while gold and long Treasuries rallied.
+- **AI market view: research judgment only**
+- The macro regime is late-cycle and high-rate, with a positively sloped curve and contained credit stress.
+- The labor market is cooling modestly: unemployment was 4.0% in Nov 2026 and payrolls were 159,209 thousand, down from 159,293 thousand in Oct 2026.
+- Inflation is anchored near target: CPI was 337.196 in Nov 2026 and 5-year/10-year breakevens were both 2.09% on 2026-12-11.
+- The effective federal funds rate was 4.14% on 2026-12-10; the 2-year was 4.74% and the 10-year 4.88% on 2026-12-11.
+- Risk sentiment is risk-on with caution: equities were firm, VIX was 23.25, high-yield OAS was 3.76% and investment-grade OAS was 0.97%.
 
 ## Data QC
 
 - Status: **PASS_WITH_WARNINGS**
 - Equity session: 0 completed session(s) behind inference date
-- Macro session: 2026-12-04 (0 completed session(s) behind inference date)
-- Equity provenance: 360 provisional / 12656 canonical
+- Macro session: 2026-12-11 (0 completed session(s) behind inference date)
+- Equity provenance: 362 provisional / 12675 canonical
 - Breadth lag: 0 session(s); ETF-flow lag: 0 session(s)
 - Note: Equity session contains a mix of provisional yfinance and canonical Massive rows.
-- External sources: 76 ok / 3 unavailable; retrieved 2026-12-05T10:26:04.823193+00:00
+- External sources: 78 ok / 1 unavailable; retrieved 2026-12-12T10:46:07.484416+00:00
 
 ## Idea Discovery
 
-- Eligible US equities universe: 9509; eligible: 9066; transparent shortlist: 20
+- S&P 500 universe: 503; eligible: 499; transparent shortlist: 20
 - Method: independent momentum/dislocation/PE/liquidity buckets; no composite score
 - Evidence used: latest close, 20d and 60d price returns, 60d drawdown, trailing P/E, earnings yield, sector-relative P/E, dollar volume, GICS sector
 - Not available as verified inputs: verified earnings-revision history for the full universe, FY+2 consensus, structured industry catalyst calendar
-- Eligible but not shortlisted: 9046 (outside the top independent momentum, dislocation, valuation and liquidity buckets)
-- Included: AAPL (liquidity_leader, sec_sourceable); A (sec_sourceable); ABBV (sec_sourceable); ABNB (sec_sourceable); ABT (sec_sourceable); ACGL (sec_sourceable); ACN (sec_sourceable); ADBE (sec_sourceable); ADI (sec_sourceable); ADM (sec_sourceable); ADP (sec_sourceable); ADSK (sec_sourceable); RCT (top_20d_momentum); GOVX (top_20d_momentum); CCTG (top_20d_momentum); LAB (top_20d_momentum); TGL (top_20d_momentum); ARAI (top_20d_momentum); SLQT (top_20d_momentum); SOS (top_20d_momentum)
-- Excluded reasons: {"insufficient_history": 10, "missing_latest_session": 433, "missing_recent_or_latest_price": 443}
+- Eligible but not shortlisted: 479 (outside the top independent momentum, dislocation, valuation and liquidity buckets)
+- Included: PANW (top_20d_momentum); FTNT (top_20d_momentum); CHTR (top_20d_momentum); AXON (top_20d_momentum); AKAM (top_20d_momentum); FFIV (top_20d_momentum); BIIB (top_20d_momentum); CSCO (top_20d_momentum); SNDK (largest_20d_dislocation); AMD (largest_20d_dislocation); WSM (largest_20d_dislocation); LYB (largest_20d_dislocation); COIN (largest_20d_dislocation); NOW (largest_20d_dislocation); CRM (largest_20d_dislocation); ORCL (largest_20d_dislocation); NVDA (liquidity_leader); MU (liquidity_leader); AVGO (liquidity_leader); META (liquidity_leader)
+- Excluded reasons: {"missing_recent_or_latest_price": 4}
 - Valuation-quality rejected: []
 
 ## Market Snapshot
 
 | Asset | Latest | Change | Observation |
 | --- | --- | --- | --- |
-| Health Care | 185.38 | +0.64% | No earnings or revision data supplied; relative strength and defensive exposure are the main evidence. |
-| Consumer Staples | 92.62 | -0.06% | No earnings or revision data supplied; relative strength and defensive characteristics are the main evidence. |
-| Consumer Discretionary | 119.95 | -0.02% | No earnings or revision data supplied; relative strength is the main evidence. |
-| Real Estate | 44.36 | +0.50% | No earnings or revision data supplied; relative strength and valuation are the main evidence. |
-| Financials | 56.45 | -1.24% | No earnings or revision data supplied; relative weakness and valuation are the main evidence. |
-| Utilities | 44.41 | +1.55% | No earnings or revision data supplied; relative strength and below-market trailing valuation are the main evidence. |
-| Materials | 52.59 | +0.84% | No earnings or revision data supplied; relative strength and valuation are the main evidence. |
-| Industrials | 170.65 | +3.07% | No earnings or revision data supplied; relative strength and valuation are the main evidence. |
-| Communication Services | 108.03 | +0.51% | No earnings or revision data supplied; relative strength and below-market trailing valuation are the main evidence. |
-| Information Technology | 160.81 | +0.41% | No earnings or revision data supplied; relative weakness and valuation are the main evidence. |
-| Energy | 62.91 | +2.01% | No earnings or revision data supplied; relative strength and below-market trailing valuation are the main evidence. |
+| Health Care | 179.46 | -3.19% | Revenue growth is solid at a 7.8% median and 7.82% aggregate, operating margins are 13.78% median and 5.43% aggregate, and 20-day breadth is weak at 20.3%; the aggregate earnings decline is a caution. |
+| Consumer Staples | 89.28 | -3.61% | Revenue growth is 5.08% median and 6.63% aggregate, operating margins are 13.69% median and 8.61% aggregate, and 20-day breadth is 34.4%; fundamentals are stable but not exceptional. |
+| Consumer Discretionary | 115.27 | -3.90% | Revenue growth is 6.34% median and 7.87% aggregate, operating margins are 15.92% median and 11.29% aggregate, and 20-day breadth is 29.2%; fundamentals are adequate but not standout. |
+| Real Estate | 43.57 | -1.78% | Revenue growth is 7.24% median and 12.86% aggregate, operating margins are 24.35% median and 27.68% aggregate, and 20-day breadth is 23.3%; fundamentals are strong but breadth is weak. |
+| Financials | 54.31 | -3.79% | Revenue growth is 8.39% median and 6.67% aggregate, operating margins are 24.13% median and 21.40% aggregate, and 20-day breadth is weak at 11.8%; fundamentals are solid but participation is poor. |
+| Utilities | 41.81 | -5.85% | Revenue growth is 8.33% median and 10.91% aggregate, operating margins are 23.04% median and 22.21% aggregate, and 20-day breadth is very weak at 10.0%; fundamentals are solid but participation is poor. |
+| Materials | 49.86 | -5.19% | Revenue growth is 8.04% median and 9.11% aggregate, operating margins are 11.33% median and 13.58% aggregate, and 20-day breadth is 16.7%; fundamentals are adequate but participation is weak. |
+| Industrials | 163.53 | -4.17% | Revenue growth is 7.96% median and 10.47% aggregate, operating margins are 17.34% median and 14.43% aggregate, and 20-day breadth is 31.3%; fundamentals are adequate with moderate participation. |
+| Communication Services | 110.98 | +2.73% | Revenue growth is 9.01% median and 15.27% aggregate, operating margins are 19.97% median and 26.91% aggregate, and 20-day breadth is strong at 63.6%; the median earnings decline is a caution despite strong aggregate growth. |
+| Information Technology | 156.07 | -2.95% | Revenue growth is 17.80% median and 30.81% aggregate, operating margins are 21.76% median and 33.99% aggregate, and 20-day breadth is weak at 18.4%; fundamentals are strong but participation is poor. |
+| Energy | 58.82 | -6.50% | Revenue growth is 20.75% median and 22.19% aggregate, operating margins are 22.51% median and 15.81% aggregate, and 20-day breadth is zero; fundamentals are strong but participation is absent. |
 
 ## Macro, Fiscal, Rates, Liquidity and Credit
 
-- Mixed/softening: real GDP was $24,611.1B (chained 2017 dollars) in July 2026, while the Nov 30 effective fed funds rate was 3.89% and the 10Y-2Y spread was +0.22, indicating a positive but narrow curve. Equity weakness on Dec 4 (Nasdaq -2.59%, S&P 500 -1.47%, KOSPI -5.01%) points to growth/valuation stress, but no direct growth forecast is provided.
-- Sticky but not accelerating in the supplied data: CPI was 337.476 (Oct 2026) and core CPI 339.9; core PCE was 131.312 and PCE price index 132.703 (both Oct 2026). No inflation-rate change or forecast is supplied, so the outlook is neutral-to-upside risk rather than a clear disinflation signal.
-- Restrictive and data-dependent: the effective federal funds rate was 3.89% on Nov 30, 2026. With inflation indices elevated and long yields near 5%, the policy path is likely to remain cautious; no explicit Fed guidance or forecast is provided.
-- High and volatile: the 10Y yield was 5.013% and the 20Y 5.419% on Dec 4, with the 2Y at 4.802%; the 10Y-2Y spread was +0.22. Yields fell modestly on the day (10Y -1.57%, 2Y -1.62%), but the level remains restrictive. The curve is positively sloped but only slightly.
-- Stable but not tight: high-yield OAS was 3.60% (Nov 30) and investment-grade OAS 0.96%; HYG was roughly flat (+0.03%) and JNK -0.01% on Dec 4. Credit spreads are not signaling acute stress, though the equity selloff and crypto drawdown warrant caution.
-- Neutral-to-supportive at the policy rate level (3.89% effective) with a positive curve, but market liquidity appears stressed by the sharp risk-off move: VIX +17.39% to 21.67, MOVE -2.48% to 90.43, and BTC -14.03% / ETH -12.33%. No balance-sheet or reserve data are supplied.
+- Mixed but resilient: unemployment fell to 4.0% in Nov 2026 from 4.1% in Oct 2026, while nonfarm payrolls were 159,209 thousand in Nov 2026 versus 159,293 thousand in Oct 2026. GDP was 24,611.077 billion in Q3 2026 (2026-07-01), the latest available. Initial claims were 181,000 in the week to 2026-11-28 and continuing claims 1,730,000 as of 2026-11-21, indicating no sharp labor-market deterioration.
+- Inflation appears anchored near target: CPI was 337.196 in Nov 2026 versus 337.476 in Oct 2026, and 5-year and 10-year breakevens were both 2.09% on 2026-12-11. Core CPI was 339.9 in Oct 2026 and core PCE was 131.312 in Oct 2026, but these are older observations and do not establish a recent trend.
+- The effective federal funds rate was 4.14% on 2026-12-10. With inflation near target and the labor market cooling modestly, the policy stance is restrictive but not tightening; the data do not show an imminent hike or an aggressive easing cycle.
+- The 2-year was 4.74% and the 10-year 4.88% on 2026-12-11, with the 10Y-2Y spread at +0.14 percentage points. The 30-year was 5.26% and the 20-year 5.30%, so the curve is positively sloped but long-end yields remain elevated. The MOVE index was 87.59, suggesting relatively contained rate volatility.
+- Credit spreads are tight: high-yield OAS was 3.76% and investment-grade OAS 0.97% on 2026-12-10. HYG was 76.12, LQD 103.79, JNK 91.11 and IWD 248.58, consistent with supportive credit conditions rather than stress.
+- Liquidity conditions appear supportive: the dollar index was 105.493, EUR/USD 1.0791, GBP/USD 1.2918, AUD/USD 0.6526, USD/CNY 6.6803 and USD/JPY 161.37 on 2026-12-11. Gold was 3,753.40 and WTI 76.95, with natural gas at 4.001 and Brent at 82.74. No liquidity stress indicators are present in the supplied data.
+- Market volatility: the frozen 5-day forecast volatility is 0.2390, below the historical baseline of 0.2772 and below the EWMA baseline of 0.2452; the spike probability is 0.5215 against a 0.1850 threshold. The forecast is prospective and not yet realized; the frozen risk layer is risk-only.
+
+### Macro Source Snapshot
+
+Latest dated observation per series; these values override older rows.
+
+| Series | Latest date | Latest value | Rule |
+| --- | --- | ---: | --- |
+| 000001.SS | 2026-12-11 | 3629.0979 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| AUDUSD=X | 2026-12-11 | 0.6526 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| BAMLC0A0CM | 2026-12-10 | 0.97 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| BAMLH0A0HYM2 | 2026-12-10 | 3.76 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| BTC-USD | 2026-12-11 | 46930.4453 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| BZ=F | 2026-12-11 | 82.74 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| CCSA | 2026-11-21 | 1730000.0 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| CHFUSD=X | 2026-12-11 | 1.1594 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| CIHc1 | 2026-12-11 | 2793.4 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| CL=F | 2026-12-11 | 76.95 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| CNY=X | 2026-12-11 | 6.6803 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| CPIAUCSL | 2026-11-01 | 337.196 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| CPILFESL | 2026-10-01 | 339.9 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| DFF | 2026-12-10 | 4.14 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| DX-Y.NYB | 2026-12-11 | 105.493 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| ES=F | 2026-12-11 | 7082.75 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| ETH-USD | 2026-12-11 | 1448.6273 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| EURUSD=X | 2026-12-11 | 1.0791 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| GBPUSD=X | 2026-12-11 | 1.2918 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| GC=F | 2026-12-11 | 3753.3999 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| GDPC1 | 2026-07-01 | 24611.077 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| HG=F | 2026-12-11 | 5.4885 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| HK50 | 2026-12-11 | 22208.0 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| HKD=X | 2026-12-11 | 7.83 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| HYG | 2026-12-11 | 76.12 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| ICSA | 2026-11-28 | 181000.0 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| IEF | 2026-12-11 | 91.73 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| IWD | 2026-12-11 | 248.58 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| IWF | 2026-12-11 | 106.77 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| JNK | 2026-12-11 | 91.11 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| JPY=X | 2026-12-11 | 161.37 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| KOR200c1 | 2026-12-11 | 779.95 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| LQD | 2026-12-11 | 103.79 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| NG=F | 2026-12-11 | 4.001 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| NIY=F | 2026-12-11 | 58700.0 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| NQ=F | 2026-12-11 | 26348.5 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| NZDUSD=X | 2026-12-11 | 0.5385 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| PAYEMS | 2026-11-01 | 159209.0 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| PCEPI | 2026-10-01 | 132.703 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| PCEPILFE | 2026-10-01 | 131.312 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| RSP | 2026-12-11 | 211.91 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| RTY=F | 2026-12-11 | 2650.2 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| SGD=X | 2026-12-11 | 1.2967 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| SHY | 2026-12-11 | 81.43 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| SI=F | 2026-12-11 | 43.885 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| T10Y2Y | 2026-12-11 | 0.14 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| T10YIE | 2026-12-11 | 2.09 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| T5YIE | 2026-12-11 | 2.09 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| TLT | 2026-12-11 | 81.78 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| UNRATE | 2026-11-01 | 4.0 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| US10YT=X | 2026-12-11 | 4.894 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| US10YT_CMT | 2026-12-11 | 4.88 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| US20YT=X | 2026-12-11 | 5.316 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| US20YT_CMT | 2026-12-11 | 5.3 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| US2YT=X | 2026-12-11 | 4.761 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| US2YT_CMT | 2026-12-11 | 4.74 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| US30YT=X | 2026-12-11 | 5.279 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| US30YT_CMT | 2026-12-11 | 5.26 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| US3YT=X | 2026-12-11 | 4.746 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| US3YT_CMT | 2026-12-11 | 4.72 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| US5YT=X | 2026-12-11 | 4.741 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| US5YT_CMT | 2026-12-11 | 4.73 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| US7YT=X | 2026-12-11 | 4.805 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| US7YT_CMT | 2026-12-11 | 4.8 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| YM=F | 2026-12-11 | 49102.0 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| ^DJI | 2026-12-11 | 48993.8789 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| ^FCHI | 2026-12-11 | 8230.29 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| ^FTSE | 2026-12-11 | 10790.9199 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| ^FVX | 2026-12-11 | 4.734 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| ^GDAXI | 2026-12-11 | 25315.5996 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| ^GSPC | 2026-12-11 | 7066.1699 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| ^HSI | 2026-12-11 | 22227.4102 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| ^IXIC | 2026-12-11 | 23587.9609 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| ^KS11 | 2026-12-11 | 5064.3198 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| ^MOVE | 2026-12-11 | 87.5938 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| ^N225 | 2026-12-11 | 57564.6094 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| ^NDX | 2026-12-11 | 26312.8457 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| ^RUT | 2026-12-11 | 2646.1592 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| ^SKEW | 2026-12-11 | 140.92 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| ^TNX | 2026-12-11 | 4.883 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| ^TYX | 2026-12-11 | 5.267 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
+| ^VIX | 2026-12-11 | 23.25 | LATEST_DATED_OBSERVATION_PER_SERIES; NEVER_BLEND_UNDATED_VALUES |
 
 ## Multi-Asset
 
-- Favor defensive and quality equity exposure: Health Care, Consumer Staples, Utilities, and Industrials have shown relative strength, while Information Technology remains weak.
-- Use long-duration Treasuries and gold as hedges: TLT and GC=F rallied on Dec 4, but the 10Y near 5% and a +0.22 curve keep duration risk elevated.
-- Monitor credit and crypto for spillover: HY OAS at 3.60% and IG OAS at 0.96% are not acute, but a further BTC/ETH drawdown could amplify risk-off flows.
-- Treat the equity breadth as supportive but fragile: 64.06% above 50-day and 59.84% above 200-day are constructive, yet the 5-day breadth change and price-breadth divergence warrant caution.
+- Late-cycle, high-rate conditions with a positively sloped curve and contained credit stress favor selective risk exposure over broad beta, with quality and communication services relative strength versus information technology and energy.
+- Restrictive but not tightening policy, anchored inflation and contained rate volatility argue against a near-term hike or aggressive easing call; long-end yields remain elevated, so duration is not uniformly attractive.
+- Tight credit spreads and supportive liquidity reduce near-term credit-stress risk, but mixed flows and weak breadth mean spread tightness should not be read as a broad credit rally.
+- Key risks are a labor-market reversal, a rise in long yields or curve flattening, spread widening, and a jump in VIX or SKEW; the data do not support a directional forecast.
 
 ## US Equities and 11 GICS Sectors
 
@@ -79,70 +163,44 @@ Macro source IDs: S001, S002, S003, S004, S005, S006, S007
 
 | GICS sector | Evidence | AI research stance | Source IDs |
 | --- | --- | --- | --- |
-| Health Care |  | No earnings or revision data supplied; relative strength and defensive exposure are the main evidence. | S053, S057 |
-| Consumer Staples |  | No earnings or revision data supplied; relative strength and defensive characteristics are the main evidence. | S056, S058 |
-| Consumer Discretionary |  | No earnings or revision data supplied; relative strength is the main evidence. | S059, S061 |
-| Real Estate |  | No earnings or revision data supplied; relative strength and valuation are the main evidence. | S060, S062 |
-| Financials |  | No earnings or revision data supplied; relative weakness and valuation are the main evidence. | S063, S067 |
-| Utilities |  | No earnings or revision data supplied; relative strength and below-market trailing valuation are the main evidence. | S064, S068 |
-| Materials |  | No earnings or revision data supplied; relative strength and valuation are the main evidence. | S066, S079 |
-| Industrials |  | No earnings or revision data supplied; relative strength and valuation are the main evidence. | S069, S074 |
-| Communication Services |  | No earnings or revision data supplied; relative strength and below-market trailing valuation are the main evidence. | S070, S071 |
-| Information Technology |  | No earnings or revision data supplied; relative weakness and valuation are the main evidence. | S072, S073 |
-| Energy |  | No earnings or revision data supplied; relative strength and below-market trailing valuation are the main evidence. | S076, S078 |
+| Health Care | Not produced this run: no supported evidence cell. | Revenue growth is solid at a 7.8% median and 7.82% aggregate, operating margins are 13.78% median and 5.43% aggregate, and 20-day breadth is weak at 20.3%; the aggregate earnings decline is a caution. | S064 |
+| Consumer Staples | Not produced this run: no supported evidence cell. | Revenue growth is 5.08% median and 6.63% aggregate, operating margins are 13.69% median and 8.61% aggregate, and 20-day breadth is 34.4%; fundamentals are stable but not exceptional. | S057, S058 |
+| Consumer Discretionary | Not produced this run: no supported evidence cell. | Revenue growth is 6.34% median and 7.87% aggregate, operating margins are 15.92% median and 11.29% aggregate, and 20-day breadth is 29.2%; fundamentals are adequate but not standout. | S060, S061 |
+| Real Estate | Not produced this run: no supported evidence cell. | Revenue growth is 7.24% median and 12.86% aggregate, operating margins are 24.35% median and 27.68% aggregate, and 20-day breadth is 23.3%; fundamentals are strong but breadth is weak. | S059, S062 |
+| Financials | Not produced this run: no supported evidence cell. | Revenue growth is 8.39% median and 6.67% aggregate, operating margins are 24.13% median and 21.40% aggregate, and 20-day breadth is weak at 11.8%; fundamentals are solid but participation is poor. | S063, S065 |
+| Utilities | Not produced this run: no supported evidence cell. | Revenue growth is 8.33% median and 10.91% aggregate, operating margins are 23.04% median and 22.21% aggregate, and 20-day breadth is very weak at 10.0%; fundamentals are solid but participation is poor. | S066, S067 |
+| Materials | Not produced this run: no supported evidence cell. | Revenue growth is 8.04% median and 9.11% aggregate, operating margins are 11.33% median and 13.58% aggregate, and 20-day breadth is 16.7%; fundamentals are adequate but participation is weak. | S068, S069 |
+| Industrials | Not produced this run: no supported evidence cell. | Revenue growth is 7.96% median and 10.47% aggregate, operating margins are 17.34% median and 14.43% aggregate, and 20-day breadth is 31.3%; fundamentals are adequate with moderate participation. | S070, S071 |
+| Communication Services | Not produced this run: no supported evidence cell. | Revenue growth is 9.01% median and 15.27% aggregate, operating margins are 19.97% median and 26.91% aggregate, and 20-day breadth is strong at 63.6%; the median earnings decline is a caution despite strong aggregate growth. | S072, S073 |
+| Information Technology | Not produced this run: no supported evidence cell. | Revenue growth is 17.80% median and 30.81% aggregate, operating margins are 21.76% median and 33.99% aggregate, and 20-day breadth is weak at 18.4%; fundamentals are strong but participation is poor. | S074, S077 |
+| Energy | Not produced this run: no supported evidence cell. | Revenue growth is 20.75% median and 22.19% aggregate, operating margins are 22.51% median and 15.81% aggregate, and 20-day breadth is zero; fundamentals are strong but participation is absent. | S075, S078 |
 
 ### Sector fundamentals, valuation and earnings
 
 | Sector | 5D rel SPY | 20D rel SPY | 60D rel SPY | Revenue growth median / aggregate / weighted | Earnings growth median / aggregate | Op margin median / aggregate | P/E TTM median (n) | P/E vs 1Y | Breadth >20D | Coverage | Measurement |
 | --- | ---: | ---: | ---: | --- | --- | --- | ---: | ---: | ---: | --- | --- |
-| Health Care | +0.67% | +0.92% | +15.83% | 7.72% / 7.82% / 7.82% | 10.8% / -8.32% | 14.17% / 5.44% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 61.0% (59) | 100.0% fin / 0.0% verified / 5.0% provisional | CLASSIFIED_RESEARCH_UNIVERSE |
-| Consumer Staples | -0.03% | +2.17% | +15.40% | 5.08% / 6.63% / 6.63% | 11.84% / 7.76% | 13.69% / 8.61% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 59.4% (32) | 93.9% fin / 0.0% verified / 6.1% provisional | CLASSIFIED_RESEARCH_UNIVERSE |
-| Consumer Discretionary | +0.01% | +2.63% | +11.07% | 6.34% / 7.87% / 7.87% | 6.87% / 28.76% | 15.92% / 11.29% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 51.1% (47) | 100.0% fin / 0.0% verified / 4.3% provisional | CLASSIFIED_RESEARCH_UNIVERSE |
-| Real Estate | +0.53% | +0.81% | +6.97% | 7.24% / 12.86% / 12.86% | 18.07% / 28.83% | 24.35% / 27.68% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 46.7% (30) | 100.0% fin / 0.0% verified / 16.7% provisional | CLASSIFIED_RESEARCH_UNIVERSE |
-| Financials | -1.21% | -1.16% | +3.19% | 8.39% / 6.67% / 6.67% | 15.42% / 13.72% | 24.13% / 21.4% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 30.7% (75) | 100.0% fin / 0.0% verified / 1.3% provisional | CLASSIFIED_RESEARCH_UNIVERSE |
-| Utilities | +1.58% | +3.23% | +8.37% | 8.33% / 10.94% / 10.94% | 10.87% / 17.9% | 23.04% / 22.21% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 80.6% (31) | 100.0% fin / 0.0% verified / 6.5% provisional | CLASSIFIED_RESEARCH_UNIVERSE |
-| Materials | +0.87% | +1.17% | +7.54% | 8.04% / 9.11% / 9.11% | 4.34% / 8.6% | 11.33% / 13.58% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 50.0% (24) | 100.0% fin / 0.0% verified / 0.0% provisional | CLASSIFIED_RESEARCH_UNIVERSE |
-| Industrials | +3.10% | +5.70% | +3.99% | 7.96% / 10.47% / 10.47% | 11.3% / 4.96% | 17.34% / 14.43% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 79.5% (83) | 97.6% fin / 0.0% verified / 6.0% provisional | CLASSIFIED_RESEARCH_UNIVERSE |
-| Communication Services | +0.54% | +4.21% | +0.82% | 9.01% / 15.27% / 15.27% | -4.79% / 50.41% | 19.97% / 26.91% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 81.8% (22) | 100.0% fin / 0.0% verified / 4.5% provisional | CLASSIFIED_RESEARCH_UNIVERSE |
-| Information Technology | +0.44% | -0.30% | -9.25% | 17.8% / 30.81% / 30.81% | 38.36% / 65.94% | 21.76% / 33.99% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 69.7% (76) | 100.0% fin / 0.0% verified / 1.3% provisional | CLASSIFIED_RESEARCH_UNIVERSE |
-| Energy | +2.04% | +2.75% | +0.82% | 20.75% / 22.19% / 22.19% | 41.09% / 100.62% | 22.51% / 15.81% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 61.9% (21) | 95.2% fin / 0.0% verified / 0.0% provisional | CLASSIFIED_RESEARCH_UNIVERSE |
+| Health Care | -0.06% | +2.39% | +13.83% | 7.8% / 7.82% / 7.82% | 9.84% / -8.37% | 13.78% / 5.43% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 20.3% (59) | 100.0% fin / 0.0% verified / 5.1% provisional | CLASSIFIED_RESEARCH_UNIVERSE |
+| Consumer Staples | -0.48% | +4.90% | +14.45% | 5.08% / 6.63% / 6.63% | 11.84% / 7.76% | 13.69% / 8.61% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 34.4% (32) | 93.9% fin / 0.0% verified / 6.1% provisional | CLASSIFIED_RESEARCH_UNIVERSE |
+| Consumer Discretionary | -0.77% | +2.54% | +11.00% | 6.34% / 7.87% / 7.87% | 6.87% / 28.76% | 15.92% / 11.29% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 29.2% (48) | 97.9% fin / 0.0% verified / 4.2% provisional | CLASSIFIED_RESEARCH_UNIVERSE |
+| Real Estate | +1.35% | +5.07% | +8.99% | 7.24% / 12.86% / 12.86% | 18.07% / 25.38% | 24.35% / 27.68% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 23.3% (30) | 100.0% fin / 0.0% verified / 16.7% provisional | CLASSIFIED_RESEARCH_UNIVERSE |
+| Financials | -0.66% | +0.15% | +4.71% | 8.39% / 6.67% / 6.67% | 15.42% / 13.72% | 24.13% / 21.4% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 11.8% (76) | 98.7% fin / 0.0% verified / 1.3% provisional | CLASSIFIED_RESEARCH_UNIVERSE |
+| Utilities | -2.72% | +2.28% | +7.81% | 8.33% / 10.91% / 10.91% | 10.54% / 16.98% | 23.04% / 22.21% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 10.0% (30) | 100.0% fin / 0.0% verified / 6.7% provisional | CLASSIFIED_RESEARCH_UNIVERSE |
+| Materials | -2.06% | +2.11% | +5.84% | 8.04% / 9.11% / 9.11% | 4.34% / 8.6% | 11.33% / 13.58% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 16.7% (24) | 100.0% fin / 0.0% verified / 0.0% provisional | CLASSIFIED_RESEARCH_UNIVERSE |
+| Industrials | -1.04% | +3.36% | +4.28% | 7.96% / 10.47% / 10.47% | 11.3% / 4.96% | 17.34% / 14.43% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 31.3% (83) | 97.6% fin / 0.0% verified / 6.0% provisional | CLASSIFIED_RESEARCH_UNIVERSE |
+| Communication Services | +5.86% | +10.03% | +6.30% | 9.01% / 15.27% / 15.27% | -4.79% / 50.41% | 19.97% / 26.91% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 63.6% (22) | 100.0% fin / 0.0% verified / 4.5% provisional | CLASSIFIED_RESEARCH_UNIVERSE |
+| Information Technology | +0.18% | -3.34% | -9.49% | 17.8% / 30.81% / 30.81% | 38.36% / 65.94% | 21.76% / 33.99% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 18.4% (76) | 100.0% fin / 0.0% verified / 1.3% provisional | CLASSIFIED_RESEARCH_UNIVERSE |
+| Energy | -3.37% | -1.72% | -1.26% | 20.75% / 22.19% / 22.19% | 41.09% / 100.88% | 22.51% / 15.81% | DATA_UNAVAILABLE | DATA_UNAVAILABLE | 0.0% (21) | 95.2% fin / 0.0% verified / 0.0% provisional | CLASSIFIED_RESEARCH_UNIVERSE |
 
-Universe definitions: full historical US ticker set 15395; latest priced tickers 13016; classified research issuers 503; screening eligible universe 9066. The 503-name classified research universe is not the entire US equity universe.
-Point-in-time note: metrics use the active classified research universe where SEC/price coverage exists. Coverage counts are shown in the table; missing fields are not estimated. Sector performance is measured through the sector ETF proxy, not full constituent returns. Market-cap values are populated for only 360 latest priced rows, so no market-cap-weighted sector aggregate is claimed. TTM periods are issuer-specific and are not calendar-aligned; prior-year comparisons use the nearest TTM observation at least 300 days earlier. SEC facts are deduplicated by CIK, metric and period. Numeric P/E is withheld unless an issuer has independent corporate-action coverage and reconciled quarterly facts; the coverage column shows verified and provisional counts. Unresolved share-basis, non-positive TTM EPS and incomplete action history are excluded from published P/E. P/E vs 1Y and forward valuation are not published. Sources: sec_financials.financial_metrics, public.us_equities, public.us_equities_indicators; sector relative performance uses sector ETF proxies.
-
-### Sector-specific valuation readiness
-
-| Sector | Status | Required metrics | Available metrics | Reason |
-| --- | --- | --- | --- | --- |
-| Communication Services | PROVISIONAL | GAAP TTM EPS | GAAP EPS (PROVISIONAL) | INDEPENDENT_CORPORATE_ACTION_COVERAGE_INCOMPLETE |
-| Consumer Discretionary | PROVISIONAL | GAAP TTM EPS | GAAP EPS (PROVISIONAL) | INDEPENDENT_CORPORATE_ACTION_COVERAGE_INCOMPLETE |
-| Consumer Staples | PROVISIONAL | GAAP TTM EPS | GAAP EPS (PROVISIONAL) | INDEPENDENT_CORPORATE_ACTION_COVERAGE_INCOMPLETE |
-| Energy | PARTIAL | normalized EPS, operating cash flow, capex | GAAP EPS (PROVISIONAL) | NORMALIZED_EARNINGS_AND_CASH_FLOW_CONTEXT_NOT_VERIFIED |
-| Financials | DATA_UNAVAILABLE | P/B, ROE, ROTCE, underwriting, reserves, investment income | — | BANK_INSURER_METRICS_NOT_INGESTED |
-| Health Care | PROVISIONAL | GAAP TTM EPS | GAAP EPS (PROVISIONAL) | INDEPENDENT_CORPORATE_ACTION_COVERAGE_INCOMPLETE |
-| Industrials | PROVISIONAL | GAAP TTM EPS | GAAP EPS (PROVISIONAL) | INDEPENDENT_CORPORATE_ACTION_COVERAGE_INCOMPLETE |
-| Information Technology | PROVISIONAL | GAAP EPS, adjusted EPS, SBC, operating cash flow | GAAP EPS (PROVISIONAL) | GAAP_EPS_PROVISIONAL; ADJUSTED_EPS_SBC_AND_CASH_FLOW_NOT_VERIFIED |
-| Materials | DATA_UNAVAILABLE | GAAP TTM EPS | — | INDEPENDENT_CORPORATE_ACTION_COVERAGE_INCOMPLETE |
-| Real Estate | DATA_UNAVAILABLE | FFO, AFFO, P/FFO, P/AFFO | — | REIT_METRICS_NOT_INGESTED |
-| Utilities | PROVISIONAL | GAAP TTM EPS | GAAP EPS (PROVISIONAL) | INDEPENDENT_CORPORATE_ACTION_COVERAGE_INCOMPLETE |
+Universe definitions: full historical US ticker set 15444; latest priced tickers 13037; classified research issuers 503; screening eligible universe 499. The 503-name classified research universe is not the entire US equity universe.
+Point-in-time note: metrics use the active classified research universe where SEC/price coverage exists. Coverage counts are shown in the table; missing fields are not estimated. Sector performance is measured through the sector ETF proxy, not full constituent returns. Market-cap values are populated for only 362 latest priced rows, so no market-cap-weighted sector aggregate is claimed. TTM periods are issuer-specific and are not calendar-aligned; prior-year comparisons use the nearest TTM observation at least 300 days earlier. SEC facts are deduplicated by CIK, metric and period. Numeric P/E is withheld unless an issuer has independent corporate-action coverage and reconciled quarterly facts; the coverage column shows verified and provisional counts. Unresolved share-basis, non-positive TTM EPS and incomplete action history are excluded from published P/E. P/E vs 1Y and forward valuation are not published.
 
 ## Low-P/E vs High-P/E Performance
 
-- DATA_UNAVAILABLE: no independently verified trailing P/E observations for a Low-P/E vs High-P/E comparison. Coverage: verified 0, provisional 22, partial 471, blocked 10. Screening P/E is not substituted.
+- DATA_UNAVAILABLE: no independently verified trailing P/E observations for a Low-P/E vs High-P/E comparison. Coverage: verified 0, provisional 22, partial 469, blocked 12. Screening P/E is not substituted.
 
 ## ETF Flows and Breadth
 
-- Breadth: {"date": "2026-12-04", "advance_decline_ratio": 1.242, "new_highs": 0, "new_lows": 0}
-- ETF flow TLT: 20D z=0.337531993362928, 60D z=0.14823748628234157, state=neutral, price=down, structure=Structural accumulation
-- ETF flow SOXX: 20D z=-0.9586126178897041, 60D z=1.8603818282872127, state=neutral, price=flat, structure=Medium-term deterioration
-- ETF flow SMH: 20D z=-1.1833582651290566, 60D z=-0.6078963989082043, state=outflow, price=down, structure=Medium-term deterioration; Exceptional institutional selling
-- ETF flow SHY: 20D z=-1.4252327760710282, 60D z=-0.16519329962406495, state=neutral, price=flat, structure=Medium-term deterioration
-- ETF flow SGOV: 20D z=-0.34425535206720703, 60D z=-1.6635333529379683, state=neutral, price=flat, structure=Medium-term recovery
-- ETF flow QUAL: 20D z=-0.28434756817953655, 60D z=2.646664532956521, state=neutral, price=down, structure=Medium-term deterioration; Exceptional institutional buying
-- ETF flow LQD: 20D z=0.31878442094887216, 60D z=1.387956457006667, state=neutral, price=down, structure=Structural accumulation
-- ETF flow IWM: 20D z=-0.9034583684045056, 60D z=0.9216893642918892, state=outflow, price=up, structure=Medium-term deterioration
-- ETF flow IWF: 20D z=2.0837954409986845, 60D z=1.7503198718312873, state=inflow, price=flat, structure=Strong confirmation; Exceptional institutional buying, Strong sponsorship
-- ETF flow IWD: 20D z=0.38989567253606683, 60D z=-0.3738626135190717, state=inflow, price=flat, structure=Medium-term recovery
+- Not produced this run: no flow or breadth commentary was returned for this snapshot; breadth and ETF-flow lags are reported in Data QC.
 
 ## Stock Ideas
 
@@ -158,31 +216,73 @@ ETF research uses holdings, portfolio valuation and exposure. Single-stock EPS �
 
 The following ETFs have portfolio evidence, but verified dividend yield, portfolio earnings growth, valuation change and expense-ratio inputs are insufficient for a numeric expected-return forecast.
 
-- **XLV:** Health care offers defensive exposure in a late-cycle, risk-off tape with elevated long-end rates; the fund's 60-day return of 11.9% and 20-day relative strength of +0.92% contrast with the broad equity selloff, and its top holdings are large, established pharma and health-care names. This is a qualitative defensive tilt, not a valuation or return forecast. (source IDs: S053, S057; coverage: 60.47184%)
-- **XLU:** Utilities can provide defensive income and lower cyclical sensitivity as growth softens and rates remain restrictive; the ETF posted a 5-day return of 1.55%, a 20-day return of 2.56%, and the strongest 20-day relative performance among the sector candidates at +3.23%. Its holdings are large regulated utilities and power-related names, though the high-rate backdrop remains a headwind. (source IDs: S064, S068; coverage: 58.3216397%)
-- **XLP:** Consumer staples are a defensive sector with relatively stable demand in a growth-softening environment; the ETF returned 11.47% over 60 days and showed +2.17% relative 20-day performance, with a 5-day return of -0.06% indicating resilience rather than a sharp drawdown. Its holdings are large staples and consumer-packaged-goods companies. (source IDs: S056, S058; coverage: 64.0931695%)
+- **XLC:** Communication Services is the only sector ETF with positive 5-day and 20-day returns and the strongest 20-day relative performance (+10.03%), while its 60-day return is modestly negative; the holdings are concentrated in META, GOOGL/GOOG, APP, DIS and TTWO, and the moderate VIX/SKEW backdrop is consistent with selective risk-on rather than broad strength. (source IDs: S072, S073; coverage: 75.2081794%)
+- **XLP:** Consumer Staples offers a defensive profile in a late-cycle, high-rate regime, with a positive 60-day return (+6.93%) and positive 20-day relative performance (+4.90%) despite recent 5-day and 20-day declines; holdings are led by WMT, COST, PG, KO, PM and MO, and the positively sloped curve with contained credit stress supports quality defensive exposure. (source IDs: S057, S058; coverage: 64.0931695%)
+- **XLRE:** Real Estate shows the strongest 20-day relative performance among the candidates (+5.07%) with a positive 60-day return (+1.47%) and the smallest 5-day decline (-1.78%); holdings include WELL, PLD, EQIX, AMT, SPG, PSA, O and VTR, and the positively sloped curve with elevated long-end yields is a mixed but not prohibitive backdrop for real estate. (source IDs: S059, S062; coverage: 59.5801501%)
 
 No qualifying ETF ideas with numeric expected returns this run.
-- XLV: ETF_VALUATION_METHOD_UNAVAILABLE — Numeric return assumptions were withheld; no defensible ETF valuation method was supplied.
-- XLU: ETF_VALUATION_METHOD_UNAVAILABLE — Numeric return assumptions were withheld; no defensible ETF valuation method was supplied.
+- XLC: ETF_VALUATION_METHOD_UNAVAILABLE — Numeric return assumptions were withheld; no defensible ETF valuation method was supplied.
 - XLP: ETF_VALUATION_METHOD_UNAVAILABLE — Numeric return assumptions were withheld; no defensible ETF valuation method was supplied.
+- XLRE: ETF_VALUATION_METHOD_UNAVAILABLE — Numeric return assumptions were withheld; no defensible ETF valuation method was supplied.
+
+## Stock Research Funnel
+
+Deterministic trace from screening through triage and company research. A ticker appears here only as research evidence, not as a recommendation.
+
+Counts: screened=20; company jobs=2; watchlist/blocked=2; validated=0.
+
+| Ticker | Screen rank | Triage action | Company status | Rejection / status reason |
+| --- | ---: | --- | --- | --- |
+| PANW | 1 | DEEP_RESEARCH_REQUIRED | NOT_RUN | Top-ranked 20-day momentum name with strong 20-day and 60-day gains, a modest 60-day drawdown, and a forward P/E of about 89x; the key question is whether the valuation is supported by accelerating growth and cash generation. |
+| FTNT | 2 | NOT_RESEARCHED | NOT_RUN | The triage model returned no assessment for this ticker. Not examined, therefore NOT_RESEARCHED (not REJECTED). |
+| CHTR | 3 | DEEP_RESEARCH_REQUIRED | NOT_RUN | Third-ranked momentum name with positive 20-day and 60-day returns, a small 60-day drawdown, a trailing P/E of about 14.8x, and an unusually low forward P/E of about 3.9x; the key question is whether the low forward multiple reflects a genuine value opportunity or a fundamental risk. |
+| AXON | 4 | NOT_RESEARCHED | NOT_RUN | The triage model returned no assessment for this ticker. Not examined, therefore NOT_RESEARCHED (not REJECTED). |
+| AKAM | 5 | NOT_RESEARCHED | NOT_RUN | The triage model returned no assessment for this ticker. Not examined, therefore NOT_RESEARCHED (not REJECTED). |
+| FFIV | 6 | NOT_RESEARCHED | NOT_RUN | The triage model returned no assessment for this ticker. Not examined, therefore NOT_RESEARCHED (not REJECTED). |
+| BIIB | 7 | NOT_RESEARCHED | NOT_RUN | The triage model returned no assessment for this ticker. Not examined, therefore NOT_RESEARCHED (not REJECTED). |
+| CSCO | 8 | NOT_RESEARCHED | NOT_RUN | The triage model returned no assessment for this ticker. Not examined, therefore NOT_RESEARCHED (not REJECTED). |
+| SNDK | 9 | NOT_RESEARCHED | NOT_RUN | The triage model returned no assessment for this ticker. Not examined, therefore NOT_RESEARCHED (not REJECTED). |
+| AMD | 10 | NOT_RESEARCHED | NOT_RUN | The triage model returned no assessment for this ticker. Not examined, therefore NOT_RESEARCHED (not REJECTED). |
+| WSM | 11 | NOT_RESEARCHED | NOT_RUN | The triage model returned no assessment for this ticker. Not examined, therefore NOT_RESEARCHED (not REJECTED). |
+| LYB | 12 | NOT_RESEARCHED | NOT_RUN | The triage model returned no assessment for this ticker. Not examined, therefore NOT_RESEARCHED (not REJECTED). |
+| COIN | 13 | NOT_RESEARCHED | NOT_RUN | The triage model returned no assessment for this ticker. Not examined, therefore NOT_RESEARCHED (not REJECTED). |
+| NOW | 14 | NOT_RESEARCHED | NOT_RUN | The triage model returned no assessment for this ticker. Not examined, therefore NOT_RESEARCHED (not REJECTED). |
+| CRM | 15 | NOT_RESEARCHED | NOT_RUN | The triage model returned no assessment for this ticker. Not examined, therefore NOT_RESEARCHED (not REJECTED). |
+| ORCL | 16 | NOT_RESEARCHED | NOT_RUN | The triage model returned no assessment for this ticker. Not examined, therefore NOT_RESEARCHED (not REJECTED). |
+| NVDA | 17 | NOT_RESEARCHED | WATCHLIST | REQUIRED_CLAIM_MISSING:capital_expenditure:9M:CURRENT |
+| MU | 18 | NOT_RESEARCHED | NOT_RUN | The triage model returned no assessment for this ticker. Not examined, therefore NOT_RESEARCHED (not REJECTED). |
+| AVGO | 19 | NOT_RESEARCHED | WATCHLIST | UNSUPPORTED_PROSE_NUMBER:$71,089 million;UNSUPPORTED_PROSE_NUMBER:$35,306 million;UNSUPPORTED_PROSE_NUMBER:$6,892 million;UNSUPPORTED_PROSE_NUMBER:$1,006 million;UNSUPPORTED_PROSE_NUMBER:$508 million;UNSUPPORTED_PROSE_NUMBER:$2,019 million;UNSUPPORTED_PROSE_NUMBER:$2,006 million;REQUIRED_CLAIM_MISSING:capital_expenditure:9M:CURRENT |
+| META | 20 | NOT_RESEARCHED | NOT_RUN | The triage model returned no assessment for this ticker. Not examined, therefore NOT_RESEARCHED (not REJECTED). |
+
+## Evidence-Labeled Watchlist
+
+These names completed at least one research stage but are not approved as Buy ideas. The label records the stage outcome; it is not a price target.
+
+- **NVDA** — WATCHLIST: REQUIRED_CLAIM_MISSING:capital_expenditure:9M:CURRENT
+- **AVGO** — WATCHLIST: UNSUPPORTED_PROSE_NUMBER:$71,089 million;UNSUPPORTED_PROSE_NUMBER:$35,306 million;UNSUPPORTED_PROSE_NUMBER:$6,892 million;UNSUPPORTED_PROSE_NUMBER:$1,006 million;UNSUPPORTED_PROSE_NUMBER:$508 million;UNSUPPORTED_PROSE_NUMBER:$2,019 million;UNSUPPORTED_PROSE_NUMBER:$2,006 million;REQUIRED_CLAIM_MISSING:capital_expenditure:9M:CURRENT
+
 ## Quant Risk Layer
 
 | Field | Value |
 | --- | --- |
 | Volatility model | vol5_ols_v1 |
 | Spike model | spike_logit_v1 |
-| As-of date | 2026-11-27 |
-| Target window | 2026-11-30 to 2026-12-04 |
-| Forecast 5D annualized volatility | 22.14% |
-| Historical-vol baseline | 32.40% |
-| EWMA baseline | 28.24% |
-| Spike probability | 39.40% |
+| As-of date | 2026-12-11 |
+| Target window | 2026-12-14 to 2026-12-18 |
+| Forecast 5D annualized volatility | 23.90% |
+| Historical-vol baseline | 27.72% |
+| EWMA baseline | 24.52% |
+| Spike probability | 52.15% |
 | Spike threshold | 18.50% |
-| Status | prospective |
-| Forecast ID | e7ce29ad8d72013a |
+| Forecast lifecycle | PROSPECTIVE |
+| Frozen source status (not current lifecycle) | prospective |
+| Forecast ID | a746f955287a2652 |
 
 Risk-only; no directional interpretation or allocation implication.
+
+### Realized Outcome (separate from frozen forecast)
+
+- no realized outcome row for this frozen forecast.
 
 ### Risk-only volatility bands
 
@@ -190,82 +290,157 @@ These are volatility ranges, not directional forecasts.
 
 | Horizon | One-sigma price range | Basis |
 | --- | ---: | --- |
-| 5 trading sessions | ±3.12% | annualized volatility × √(5/252) |
-| 12 months | ±22.14% | annualized volatility |
+| 5 trading sessions | ±3.37% | annualized volatility × √(5/252) |
+| 12 months | ±23.9% | annualized volatility |
+
+
+## Investment Records
+
+Snapshot ID: aegis-hourly-20261212T093404Z
+One authoritative record per ticker, built from the validated equity workstream. Only an actionable record (a verdict plus a quantified base target) may publish BUY; an evidence-only name is NOT_RESEARCHED.
+
+| Ticker | Status | Verdict | Actionable | Bull | Base | Bear | Source |
+| --- | --- | --- | --- | ---: | ---: | ---: | --- |
+| AKAM | NOT_RESEARCHED | NONE | false | N/A | N/A | N/A | reports/equity_quality_calc.json |
+| AMD | NOT_RESEARCHED | NONE | false | N/A | N/A | N/A | reports/equity_quality_calc.json |
+| AVGO | RESEARCHED | HOLD / WATCH | true | 511.20 | 350.74 | 237.15 | reports/equity_quality_calc.json |
+| AXON | NOT_RESEARCHED | NONE | false | N/A | N/A | N/A | reports/equity_quality_calc.json |
+| BIIB | RESEARCHED | AVOID / REDUCE | true | 410.74 | 276.42 | 168.96 | reports/equity_quality_calc.json |
+| CHTR | NOT_RESEARCHED | NONE | false | N/A | N/A | N/A | reports/equity_quality_calc.json |
+| COIN | NOT_RESEARCHED | NONE | false | N/A | N/A | N/A | reports/equity_quality_calc.json |
+| CRM | NOT_RESEARCHED | NONE | false | N/A | N/A | N/A | reports/equity_quality_calc.json |
+| CSCO | NOT_RESEARCHED | NONE | false | N/A | N/A | N/A | reports/equity_quality_calc.json |
+| FFIV | NOT_RESEARCHED | NONE | false | N/A | N/A | N/A | reports/equity_quality_calc.json |
+| FTNT | RESEARCHED | AVOID / REDUCE | true | 211.68 | 156.00 | 108.90 | reports/equity_quality_calc.json |
+| LYB | NOT_RESEARCHED | NONE | false | N/A | N/A | N/A | reports/equity_quality_calc.json |
+| META | RESEARCHED | AVOID / REDUCE | true | 924.14 | 640.87 | 429.30 | reports/equity_quality_calc.json |
+| MU | NOT_RESEARCHED | NONE | false | N/A | N/A | N/A | reports/equity_quality_calc.json |
+| NOW | NOT_RESEARCHED | NONE | false | N/A | N/A | N/A | reports/equity_quality_calc.json |
+| NVDA | RESEARCHED | BUY | true | 244.14 | 166.50 | 98.16 | reports/equity_quality_calc.json |
+| ORCL | NOT_RESEARCHED | NONE | false | N/A | N/A | N/A | reports/equity_quality_calc.json |
+| PANW | NOT_RESEARCHED | NONE | false | N/A | N/A | N/A | reports/equity_quality_calc.json |
+| SNDK | NOT_RESEARCHED | NONE | false | N/A | N/A | N/A | reports/equity_quality_calc.json |
+| WSM | NOT_RESEARCHED | NONE | false | N/A | N/A | N/A | reports/equity_quality_calc.json |
 
 ## Scenarios
 
 - **Scenarios withheld:** Fundamental market scenarios require explicit economic assumptions (growth, inflation, rates, earnings and probability basis). No validated assumption set was supplied; risk-only volatility is not converted into directional return forecasts.
 - No directional S&P 500 scenario is published without explicit economic assumptions.
 
+### Scenario Assumption Audit
+
+- Status: WITHHELD
+- Missing inputs: growth, inflation, rates, earnings, probability_basis
+- Rule: No complete, evidence-backed scenario assumption set was supplied; risk-only volatility is not converted into directional probabilities.
+
+
+### Scenario reconciliation with the Risk workstream
+
+Generated from the two published distributions; no model prose is used here.
+
+- **Risk artifact:** `reports/MARKET_INTELLIGENCE_RISK_SCENARIOS.md` (as of 2026-12-11).
+- **Risk artifact ST** (horizon 1M/3M): Hawkish grind, orderly 45% (+1.89%) / Liquidity/credit squeeze 30% (-12.26%) / Relief / policy pause 25% (+6.42%) → probability-weighted -1.22%
+- **Risk artifact LT** (horizon 6M/12M): Late-cycle normalisation 40% (+3.31%) / Hard landing / credit cycle turn 30% (-20.04%) / Reflation / AI capex re-acceleration 30% (+18.88%) → probability-weighted 0.98%
+- **This report's AI scenarios:** ST not quantified; LT not quantified.
+- **Disclosure — unresolved disagreement:** the two ST distributions are not the same horizon (this report: 5 trading sessions; Risk workstream: 1M/3M). The AI table is a short-horizon research judgment, the Risk artifact is the independent longer-horizon risk view, and their signs differ. The difference is disclosed here rather than silently resolved; readers must not substitute one for the other.
+
 ## Positioning
 
-- Favor defensive and quality equity exposure: Health Care, Consumer Staples, Utilities, and Industrials have shown relative strength, while Information Technology remains weak.
-- Use long-duration Treasuries and gold as hedges: TLT and GC=F rallied on Dec 4, but the 10Y near 5% and a +0.22 curve keep duration risk elevated.
-- Monitor credit and crypto for spillover: HY OAS at 3.60% and IG OAS at 0.96% are not acute, but a further BTC/ETH drawdown could amplify risk-off flows.
+- Late-cycle, high-rate conditions with a positively sloped curve and contained credit stress favor selective risk exposure over broad beta, with quality and communication services relative strength versus information technology and energy.
+- Restrictive but not tightening policy, anchored inflation and contained rate volatility argue against a near-term hike or aggressive easing call; long-end yields remain elevated, so duration is not uniformly attractive.
+- Tight credit spreads and supportive liquidity reduce near-term credit-stress risk, but mixed flows and weak breadth mean spread tightness should not be read as a broad credit rally.
 
 ## Catalysts
 
-| Date | Event | Why it matters |
-| --- | --- | --- |
-|  | Dec 4 equity selloff, especially Nasdaq -2.59% and KOSPI -5.01% | macro catalyst |
-|  | VIX +17.39% to 21.67 and MOVE -2.48% to 90.43 | macro catalyst |
-|  | Crypto liquidation risk: BTC -14.03% to $45,358; ETH -12.33% to $1,412 | macro catalyst |
-|  | Long-end yields near 5% (10Y 5.013%, 20Y 5.419%) with a +0.22 10Y-2Y spread | macro catalyst |
-|  | Inflation data through Oct 2026 (CPI 337.476; core PCE 131.312) and labor data (unemployment 4.1% in Oct; initial claims 203k on Nov 14) | macro catalyst |
+No dated catalyst was verified for this window; no catalyst row is published this run.
 
 ## Key Risks
 
-- Growth disappointment or a sharper equity de-rating, given the Dec 4 selloff and KOSPI -5.01%
-- Sticky inflation keeping policy restrictive and long yields elevated
-- Credit stress if spreads widen further; HY OAS at 3.60% and IG OAS at 0.96%
-- Crypto/asset-liquidation spillover from a 14% BTC drop
-- Data gaps: no explicit growth/inflation forecasts, no Fed guidance, and mixed provisional/canonical equity data
+- Not produced this run: no key-risk narrative was returned for this snapshot; the frozen risk layer and the Risk workstream artifact remain the risk record.
 
 ## External Source Ledger
 
 | ID | Type | Ticker | Published | Status | URL | Claims |
 | --- | --- | --- | --- | --- | --- | --- |
-| S001 | macro | macro | 2026-12-03 | ok | https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF&cosd=2026-01-01 | Effective federal funds rate (DFF) latest observation 2026-12-03: 3.89 |
-| S002 | macro | macro | 2026-12-03 | ok | https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2026-01-01 | US high-yield OAS (BAMLH0A0HYM2) latest observation 2026-12-03: 3.48 |
-| S003 | macro | macro | 2026-12-03 | ok | https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A0CM&cosd=2026-01-01 | US investment-grade OAS (BAMLC0A0CM) latest observation 2026-12-03: 0.93 |
-| S004 | macro | macro | 2026-10-01 | ok | https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL&cosd=2026-01-01 | US CPI (CPIAUCSL) latest observation 2026-10-01: 337.476 |
-| S005 | macro | macro | 2026-11-01 | ok | https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE&cosd=2026-01-01 | US unemployment rate (UNRATE) latest observation 2026-11-01: 4.0 |
-| S006 | macro | macro | 2026-11-01 | ok | https://fred.stlouisfed.org/graph/fredgraph.csv?id=PAYEMS&cosd=2026-01-01 | US nonfarm payrolls (PAYEMS) latest observation 2026-11-01: 159209 |
-| S007 | macro | macro | 2026-12-04 | ok | https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y2Y&cosd=2026-01-01 | 10Y-2Y Treasury spread (T10Y2Y) latest observation 2026-12-04: 0.22 |
-| S008 | filing | AAPL | 2026-11-09 | ok | https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000320193&type=10-Q&dateb=&owner=include&count=10 | 8-K filed 2026-11-09 (accession 0001140361-26-042798); 10-K filed 2026-11-03 (accession 0000320193-26-000026); 8-K filed 2026-11-02 (accession 0000320193-26-000024) |
-| S009 | filing | A | 2026-11-23 | ok | https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001090872&type=10-Q&dateb=&owner=include&count=10 | 8-K filed 2026-11-23 (accession 0001090872-26-000082); 8-K filed 2026-11-20 (accession 0001193125-26-470278); 8-K filed 2026-09-08 (accession 0001193125-26-384426) |
-| S010 | filing | ABBV | 2026-11-03 | ok | https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001551152&type=10-Q&dateb=&owner=include&count=10 | 10-Q filed 2026-11-03 (accession 0001551152-26-000037); 8-K filed 2026-11-02 (accession 0001104659-26-121322); 8-K filed 2026-10-30 (accession 0001551152-26-000033) |
-| S011 | news | AAPL | Fri, 04 Dec 2026 20:58:51 GMT | ok | https://news.google.com/rss/search?q=AAPL+Apple+Inc.+stock&hl=en-US&gl=US&ceid=US:en | APPLE INC (AAPL-USD.SW) Interactive Stock Chart - Yahoo Finance - Yahoo! Finance Canada — Yahoo! Finance Canada (Fri, 04 Dec 2026 20:58:51 GMT); Bill Gates Warns AI Poses Unprecedented Risks - Apple (NASDAQ:AAPL), Microsoft (NASDAQ:MSFT) - Benzinga — Benzinga (Sat, 05 Dec 2026 08:43:19 GMT); Nasdaq-100® Inside the Index: Apple (AAPL) - Nasdaq — Nasdaq (Wed, 02 Dec 2026 10:39:00 GMT) |
-| S012 | news | A | Fri, 04 Dec 2026 21:50:00 GMT | ok | https://news.google.com/rss/search?q=A+Agilent+Technologies+stock&hl=en-US&gl=US&ceid=US:en | Agilent Technologies Inc. stock underperforms Friday when compared to competitors despite daily gains - MarketWatch — MarketWatch (Fri, 04 Dec 2026 21:50:00 GMT); Agilent Technologies Stock Price Forecast. Should You Buy A? - StockInvest.us — StockInvest.us (Wed, 02 Dec 2026 08:00:00 GMT); Agilent Technologies Stock Jumps on Higher Demand for Its Lab Devices - Barron's — Barron's (Tue, 24 Nov 2026 08:00:00 GMT) |
-| S013 | filing | ABNB | 2026-11-05 | ok | https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001559720&type=10-Q&dateb=&owner=include&count=10 | 10-Q filed 2026-11-05 (accession 0001559720-26-000032); 8-K filed 2026-11-05 (accession 0001193125-26-449727); 10-Q filed 2026-08-06 (accession 0001559720-26-000027) |
-| S014 | filing | AAPL | 2026-11-03 | ok | https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json | Diluted EPS 8.98 for period ending 2026-09-26 (filed 2026-11-03) |
-| S015 | stock | A | 2026-12-05 | ok | https://finance.yahoo.com/quote/A | Trailing P/E: 35.8; Forward P/E: 24.429121; Forward EPS: 7.54714; Price: 184.37; Market price: 184.37; Market cap: 51964575744; Sector: Healthcare; Trailing Eps: 5.15; Revenue Growth: 0.096; Earnings Growth: 0.042; Gross Margin: 0.54562; Operating Margin: 0.2258; Profit Margin: 0.19295; Return On Equity: 0.20031999; Total Revenue: 7551000064; Market Cap: 51964575744; Consensus EPS FY+1: 7.54714; growth: 0.1234 |
-| S016 | stock | AAPL | 2026-12-05 | ok | https://finance.yahoo.com/quote/AAPL | Trailing P/E: 38.51559; Forward P/E: 32.713406; Forward EPS: 10.57273; Price: 345.87; Market price: 345.87; Market cap: 5026245771264; Sector: Technology; Trailing Eps: 8.98; Revenue Growth: 0.117; Earnings Growth: 0.141; Gross Margin: 0.48786; Operating Margin: 0.33009997; Profit Margin: 0.27604; Return On Equity: 1.42257; Total Revenue: 478833999872; Market Cap: 5026245771264; Consensus EPS FY+1: 10.59913; growth: 0.124 |
-| S017 | filing | ABBV | 2026-11-03 | ok | https://data.sec.gov/api/xbrl/companyfacts/CIK0001551152.json | Diluted EPS 4.79 for period ending 2026-09-30 (filed 2026-11-03) |
-| S018 | filing | A | 2026-09-01 | ok | https://data.sec.gov/api/xbrl/companyfacts/CIK0001090872.json | Diluted EPS 3.55 for period ending 2026-07-31 (filed 2026-09-01) |
-| S019 | news | ABBV | Sat, 05 Dec 2026 02:08:00 GMT | ok | https://news.google.com/rss/search?q=ABBV+AbbVie+stock&hl=en-US&gl=US&ceid=US:en | Can Skyrizi and Rinvoq Replace Humira and Sustain AbbVie’s (ABBV) Long-Term Growth? - Yahoo Finance — Yahoo Finance (Sat, 05 Dec 2026 02:08:00 GMT); 3 Reasons to Buy AbbVie Stock Before 2027 Arrives - The Motley Fool — The Motley Fool (Fri, 04 Dec 2026 15:30:02 GMT); What Is The Best Case For AbbVie Stock Now? - Trefis — Trefis (Mon, 30 Nov 2026 12:06:29 GMT) |
-| S020 | stock | ABBV | 2026-12-05 | ok | https://finance.yahoo.com/quote/ABBV | Trailing P/E: 49.836487; Forward P/E: 17.847435; Forward EPS: 16.22362; Price: 289.55; Market price: 289.55; Market cap: 511813255168; Sector: Healthcare; Trailing Eps: 5.81; Revenue Growth: 0.103; Earnings Growth: 22.821; Gross Margin: 0.73724; Operating Margin: 0.36635; Profit Margin: 0.15666; Total Revenue: 66013999104; Market Cap: 511813255168; Consensus EPS FY+1: 16.22362; growth: 0.1601 |
-| S021 | filing | ABT | 2026-11-16 | ok | https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000001800&type=10-Q&dateb=&owner=include&count=10 | 8-K filed 2026-11-16 (accession 0001104659-26-127273); 10-Q filed 2026-11-04 (accession 0001628280-26-070154); 8-K filed 2026-10-21 (accession 0001104659-26-117587) |
-| S022 | filing | ABNB | 2026-12-05 | unavailable | https://data.sec.gov/api/xbrl/companyfacts/CIK0001559720.json |  |
-| S023 | filing | ACGL | 2026-11-05 | ok | https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000947484&type=10-Q&dateb=&owner=include&count=10 | 8-K filed 2026-11-05 (accession 0000947484-26-000159); 10-Q filed 2026-11-04 (accession 0000947484-26-000152); 8-K filed 2026-10-30 (accession 0000947484-26-000140) |
-| S024 | stock | ACGL | 2026-12-05 | ok | https://finance.yahoo.com/quote/ACGL | Trailing P/E: 8.6148815; Forward P/E: 10.557569; Forward EPS: 9.97957; Price: 105.36; Market price: 105.36; Market cap: 34297350144; Sector: Financial Services; Trailing Eps: 12.23; Revenue Growth: -0.089; Earnings Growth: -0.157; Gross Margin: 0.3764; Operating Margin: 0.27096; Profit Margin: 0.23309; Return On Equity: 0.18741; Total Revenue: 18777999360; Market Cap: 34297350144; Consensus EPS FY+1: 9.97957; growth: -0.024500001 |
-| S025 | stock | ABNB | 2026-12-05 | ok | https://finance.yahoo.com/quote/ABNB | Trailing P/E: 33.857414; Forward P/E: 28.466103; Forward EPS: 6.33947; Price: 180.46; Market price: 180.46; Market cap: 107688099840; Sector: Consumer Cyclical; Trailing Eps: 5.33; Revenue Growth: 0.189; Earnings Growth: 0.427; Gross Margin: 0.83119005; Operating Margin: 0.22493; Profit Margin: 0.23017; Return On Equity: 0.35788; Total Revenue: 13932999680; Market Cap: 107688099840; Consensus EPS FY+1: 6.37836; growth: 0.14310001 |
-| S026 | news | ABT | Fri, 04 Dec 2026 21:50:01 GMT | ok | https://news.google.com/rss/search?q=ABT+Abbott+Laboratories+stock&hl=en-US&gl=US&ceid=US:en | Why the Market Dipped But Abbott (ABT) Gained Today - Yahoo Finance — Yahoo Finance (Fri, 04 Dec 2026 21:50:01 GMT); Abbott Laboratories vs. UnitedHealth: Which Healthcare Stock Is a Better Buy for 2027? - Nasdaq — Nasdaq (Fri, 04 Dec 2026 21:10:00 GMT); Abbott Laboratories(ABT) Stock Price Today | Quotes & News - Moomoo — Moomoo (Thu, 03 Dec 2026 17:25:00 GMT) |
-| S027 | news | ABNB | Thu, 03 Dec 2026 13:00:06 GMT | ok | https://news.google.com/rss/search?q=ABNB+Airbnb+stock&hl=en-US&gl=US&ceid=US:en | Here is What to Know Beyond Why Airbnb, Inc. (ABNB) is a Trending Stock - Yahoo Finance — Yahoo Finance (Thu, 03 Dec 2026 13:00:06 GMT); Can Airbnb Stock Fall 30%? - Trefis — Trefis (Thu, 03 Dec 2026 11:31:55 GMT); Airbnb vs. Coupang: Which Stock Is a Better Buy for 2027? - The Motley Fool — The Motley Fool (Thu, 03 Dec 2026 16:00:02 GMT) |
-| S028 | stock | ABT | 2026-12-05 | ok | https://finance.yahoo.com/quote/ABT | Trailing P/E: 38.735073; Forward P/E: 17.505016; Forward EPS: 5.9303; Price: 103.81; Market price: 103.81; Market cap: 179792855040; Sector: Healthcare; Trailing Eps: 2.68; Revenue Growth: 0.145; Earnings Growth: -0.436; Gross Margin: 0.57171; Operating Margin: 0.15648; Profit Margin: 0.09747; Return On Equity: 0.09137999; Total Revenue: 48228999168; Market Cap: 179792855040; Consensus EPS FY+1: 5.9303; growth: 0.0748 |
-| S029 | filing | ACN | 2026-10-16 | ok | https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001467373&type=10-Q&dateb=&owner=include&count=10 | 10-K filed 2026-10-16 (accession 0001467373-26-000049); 8-K filed 2026-10-14 (accession 0001467373-26-000042); 8-K filed 2026-10-01 (accession 0001467373-26-000037) |
-| S030 | filing | ABT | 2026-11-04 | ok | https://data.sec.gov/api/xbrl/companyfacts/CIK0000001800.json | Diluted EPS 1.67 for period ending 2026-09-30 (filed 2026-11-04) |
-| S031 | filing | ACGL | 2026-11-04 | ok | https://data.sec.gov/api/xbrl/companyfacts/CIK0000947484.json | Diluted EPS 8.89 for period ending 2026-09-30 (filed 2026-11-04) |
-| S032 | filing | ADBE | 2026-09-22 | ok | https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000796343&type=10-Q&dateb=&owner=include&count=10 | 10-Q filed 2026-09-22 (accession 0000796343-26-000156); 8-K filed 2026-09-10 (accession 0000796343-26-000147); 8-K filed 2026-09-08 (accession 0000796343-26-000144) |
-| S033 | news | ACGL | Fri, 04 Dec 2026 16:00:06 GMT | ok | https://news.google.com/rss/search?q=ACGL+Arch+Capital+Group+stock&hl=en-US&gl=US&ceid=US:en | Arch Capital (ACGL) Upgraded to Buy: Here's What You Should Know - Yahoo Finance — Yahoo Finance (Fri, 04 Dec 2026 16:00:06 GMT); Arch Capital Group (ACGL) Detracts Amid Industry Pricing Softening and Cycle Management - Yahoo Finance — Yahoo Finance (Mon, 30 Nov 2026 14:42:35 GMT); Arch Capital Group Stock Price Forecast. Should You Buy ACGL? - StockInvest.us — StockInvest.us (Fri, 27 Nov 2026 22:19:52 GMT) |
-| S034 | stock | ACN | 2026-12-05 | ok | https://finance.yahoo.com/quote/ACN | Trailing P/E: 18.925516; Forward P/E: 16.153856; Forward EPS: 15.88661; Price: 256.63; Market price: 256.63; Market cap: 151600955392; Sector: Technology; Trailing Eps: 13.56; Revenue Growth: 0.062; Earnings Growth: 0.464; Gross Margin: 0.3205; Operating Margin: 0.16419001; Profit Margin: 0.11279; Return On Equity: 0.26025; Total Revenue: 74183442432; Market Cap: 151600955392; Consensus EPS FY+1: 15.88661; growth: 0.0834 |
-| S035 | news | ACN | Fri, 04 Dec 2026 14:56:59 GMT | ok | https://news.google.com/rss/search?q=ACN+Accenture+stock&hl=en-US&gl=US&ceid=US:en | Why Did Accenture Stock Jump? - Trefis — Trefis (Fri, 04 Dec 2026 14:56:59 GMT); Accenture (ACN) Shares Surge Nearly 50% in Q3 as Growing AI Services Counter “AI Victim” Narrative - Yahoo Finance — Yahoo Finance (Wed, 02 Dec 2026 15:39:37 GMT); Here’s How Much You Would Have Made Owning Accenture Stock In The Last 20 Years - Benzinga — Benzinga (Thu, 03 Dec 2026 22:15:38 GMT) |
-| S036 | stock | ADBE | 2026-12-05 | ok | https://finance.yahoo.com/quote/ADBE | Trailing P/E: 12.205472; Forward P/E: 7.953881; Forward EPS: 27.48344; Price: 218.6; Market price: 218.6; Market cap: 85079121920; Sector: Technology; Trailing Eps: 17.91; Revenue Growth: 0.129; Earnings Growth: 0.105; Gross Margin: 0.89252996; Operating Margin: 0.36323002; Profit Margin: 0.28048; Return On Equity: 0.61902; Total Revenue: 25969999872; Market Cap: 85079121920; Consensus EPS FY+1: 27.48344; growth: 0.1268 |
-| S037 | filing | ADM | 2026-11-03 | ok | https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000007084&type=10-Q&dateb=&owner=include&count=10 | 10-Q filed 2026-11-03 (accession 0000007084-26-000057); 8-K filed 2026-11-03 (accession 0000007084-26-000054); 8-K filed 2026-08-12 (accession 0001193125-26-345800) |
-| S038 | filing | ACN | 2026-10-16 | ok | https://data.sec.gov/api/xbrl/companyfacts/CIK0001467373.json | Diluted EPS 13.56 for period ending 2026-08-31 (filed 2026-10-16) |
-| S039 | filing | ADBE | 2026-09-22 | ok | https://data.sec.gov/api/xbrl/companyfacts/CIK0000796343.json | Diluted EPS 13.47 for period ending 2026-08-28 (filed 2026-09-22) |
-| S040 | stock | ADM | 2026-12-05 | ok | https://finance.yahoo.com/quote/ADM | Trailing P/E: 12.894531; Forward P/E: 11.454248; Forward EPS: 5.7638; Price: 66.02; Market price: 66.02; Market cap: 31420184576; Sector: Consumer Defensive; Trailing Eps: 5.12; Revenue Growth: 0.096; Earnings Growth: 6.71; Gross Margin: 0.07442; Operating Margin: 0.02912; Profit Margin: 0.02954; Return On Equity: 0.10639; Total Revenue: 84062003200; Market Cap: 31420184576; Consensus EPS FY+1: 5.7638; growth: 0.0105 |
+| S001 | macro | macro | 2026-12-10 | ok | https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF&cosd=2026-01-01 | No complete claim sentence. |
+| S002 | macro | macro | 2026-12-10 | ok | https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2026-01-01 | No complete claim sentence. |
+| S003 | macro | macro | 2026-12-10 | ok | https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A0CM&cosd=2026-01-01 | No complete claim sentence. |
+| S004 | macro | macro | 2026-11-01 | ok | https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL&cosd=2026-01-01 | No complete claim sentence. |
+| S005 | macro | macro | 2026-11-01 | ok | https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE&cosd=2026-01-01 | No complete claim sentence. |
+| S006 | macro | macro | 2026-11-01 | ok | https://fred.stlouisfed.org/graph/fredgraph.csv?id=PAYEMS&cosd=2026-01-01 | No complete claim sentence. |
+| S007 | macro | macro | 2026-12-11 | ok | https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y2Y&cosd=2026-01-01 | No complete claim sentence. |
+| S008 | filing | PANW | 2026-12-10 | ok | https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001327567&type=10-Q&dateb=&owner=include&count=10 | 8-K filed 2026-12-10 (accession 0001193125-26-492721) 10-Q filed 2026-11-19 (accession 0001327567-26-000033) |
+| S009 | filing | CHTR | 2026-11-06 | ok | https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001091667&type=10-Q&dateb=&owner=include&count=10 | 10-Q filed 2026-11-06 (accession 0001091667-26-000073) 8-K filed 2026-11-06 (accession 0001091667-26-000072) |
+| S010 | filing | FTNT | 2026-10-30 | ok | https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001262039&type=10-Q&dateb=&owner=include&count=10 | 10-Q filed 2026-10-30 (accession 0001262039-26-000027) 8-K filed 2026-10-28 (accession 0001262039-26-000024) |
+| S011 | news | FTNT | Sat, 12 Dec 2026 01:26:00 GMT | ok | https://news.google.com/rss/search?q=FTNT+Fortinet+stock&hl=en-US&gl=US&ceid=US:en | Why Fortinet Stock Bumped Higher Today - Nasdaq — Nasdaq (Sat, 12 Dec 2026 01:26:00 GMT) Why Fortinet Stock Bumped Higher Today - Yahoo Finance — Yahoo Finance (Sat, 12 Dec 2026 01:26:00 GMT) |
+| S012 | news | PANW | Fri, 11 Dec 2026 08:29:43 GMT | ok | https://news.google.com/rss/search?q=PANW+Palo+Alto+Networks+stock&hl=en-US&gl=US&ceid=US:en | ‘Never Seen A Threat Environment Like This Before’: Palo Alto CEO Warns As Cybersecurity Stocks Rally On Rising Attacks, AI Fears - Yahoo Finance — Yahoo Finance (Fri, 11 Dec 2026 08:29:43 GMT) Truist ups price targets on Palo Alto, Check Point, Cloudflare, Fortinet (PANW:NASDAQ) - Seeking Alpha — Seeking Alpha (Thu, 10 Dec 2026 15:52:58 GMT) |
+| S013 | filing | PANW | 2026-11-19 | ok | https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json | Diluted EPS 0.57 for period ending 2026-10-31 (filed 2026-11-19) |
+| S014 | news | CHTR | Wed, 09 Dec 2026 05:36:00 GMT | ok | https://news.google.com/rss/search?q=CHTR+Charter+Communications+stock&hl=en-US&gl=US&ceid=US:en | Charter Communications (CHTR) Joins Telco Rally as Merger Buzz Heats Up - Yahoo Finance — Yahoo Finance (Wed, 09 Dec 2026 05:36:00 GMT) Charter Communications Sees Exploding Free Cash Flow Ahead (NASDAQ:CHTR) - Seeking Alpha — Seeking Alpha (Thu, 10 Dec 2026 15:38:41 GMT) |
+| S015 | filing | AXON | 2026-11-25 | ok | https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001069183&type=10-Q&dateb=&owner=include&count=10 | 8-K filed 2026-11-25 (accession 0001628280-26-075976) 8-K filed 2026-11-18 (accession 0001628280-26-074663) |
+| S016 | filing | CHTR | 2026-11-06 | ok | https://data.sec.gov/api/xbrl/companyfacts/CIK0001091667.json | Diluted EPS 0.38 for period ending 2026-09-30 (filed 2026-11-06) |
+| S017 | filing | FTNT | 2026-10-30 | ok | https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json | Diluted EPS 2.39 for period ending 2026-09-30 (filed 2026-10-30) |
+| S018 | filing | AKAM | 2026-11-12 | ok | https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001086222&type=10-Q&dateb=&owner=include&count=10 | 8-K filed 2026-11-12 (accession 0001193125-26-458699) 8-K filed 2026-11-10 (accession 0001193125-26-455539) |
+| S019 | filing | AXON | 2026-11-06 | ok | https://data.sec.gov/api/xbrl/companyfacts/CIK0001069183.json | Diluted EPS 3.08 for period ending 2026-09-30 (filed 2026-11-06) |
+| S020 | news | AXON | Fri, 11 Dec 2026 14:23:00 GMT | ok | https://news.google.com/rss/search?q=AXON+Axon+Enterprise+stock&hl=en-US&gl=US&ceid=US:en | Axon Enterprise vs. Synopsys: Which Stock Is a Better Buy for 2027? - Nasdaq — Nasdaq (Fri, 11 Dec 2026 14:23:00 GMT) What Is Axon Enterprise (AXON) Signaling With Five Texas TASER 10 Rollouts? - Yahoo Finance — Yahoo Finance (Sat, 12 Dec 2026 04:18:00 GMT) |
+| S021 | filing | FFIV | 2026-12-04 | ok | https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001048695&type=10-Q&dateb=&owner=include&count=10 | 8-K filed 2026-12-04 (accession 0001048695-26-000080) 10-K filed 2026-11-17 (accession 0001048695-26-000077) |
+| S022 | filing | AKAM | 2026-11-06 | ok | https://data.sec.gov/api/xbrl/companyfacts/CIK0001086222.json | Diluted EPS 2 for period ending 2026-09-30 (filed 2026-11-06) |
+| S023 | news | AKAM | Mon, 07 Dec 2026 15:09:12 GMT | ok | https://news.google.com/rss/search?q=AKAM+Akamai+Technologies+stock&hl=en-US&gl=US&ceid=US:en | Akamai Technologies (AKAM) Wins New AI Deployments, Is It Fully Priced? - Yahoo Finance — Yahoo Finance (Mon, 07 Dec 2026 15:09:12 GMT) Why Is Akamai Technologies Stock Soaring Monday? - Benzinga — Benzinga (Mon, 07 Dec 2026 11:19:31 GMT) |
+| S024 | stock | FTNT | 2026-12-12 | ok | https://finance.yahoo.com/quote/FTNT | Trailing P/E: 54.266457 Forward P/E: 44.37102 |
+| S025 | stock | PANW | 2026-12-12 | ok | https://finance.yahoo.com/quote/PANW | Trailing P/E: 771.6141 Forward P/E: 89.32296 |
+| S026 | stock | AXON | 2026-12-12 | ok | https://finance.yahoo.com/quote/AXON | Trailing P/E: 126.71383 Forward P/E: 42.235905 |
+| S027 | stock | AKAM | 2026-12-12 | ok | https://finance.yahoo.com/quote/AKAM | Trailing P/E: 42.54086 Forward P/E: 15.8001375 |
+| S028 | filing | BIIB | 2026-10-28 | ok | https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000875045&type=10-Q&dateb=&owner=include&count=10 | 10-Q filed 2026-10-28 (accession 0000875045-26-000096) 8-K filed 2026-10-28 (accession 0000875045-26-000094) |
+| S029 | stock | CHTR | 2026-12-12 | ok | https://finance.yahoo.com/quote/CHTR | Trailing P/E: 14.819562 Forward P/E: 3.8548212 |
+| S030 | filing | FFIV | 2026-11-17 | ok | https://data.sec.gov/api/xbrl/companyfacts/CIK0001048695.json | Diluted EPS 12.52 for period ending 2026-09-30 (filed 2026-11-17) |
+| S031 | news | FFIV | Wed, 09 Dec 2026 08:00:00 GMT | ok | https://news.google.com/rss/search?q=FFIV+F5%2C+Inc.+stock&hl=en-US&gl=US&ceid=US:en | F5 Networks Stock Price Forecast. Should You Buy FFIV? - StockInvest.us — StockInvest.us (Wed, 09 Dec 2026 08:00:00 GMT) FFIV: F5 Inc Latest Stock Price, Analysis, News and Trading Ideas - Stocktwits — Stocktwits (Mon, 30 Nov 2026 08:00:00 GMT) |
+| S032 | filing | CSCO | 2026-11-17 | ok | https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000858877&type=10-Q&dateb=&owner=include&count=10 | 10-Q filed 2026-11-17 (accession 0000858877-26-000185) 8-K filed 2026-11-12 (accession 0000858877-26-000170) |
+| S033 | filing | SNDK | 2026-11-19 | ok | https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002023554&type=10-Q&dateb=&owner=include&count=10 | 8-K filed 2026-11-19 (accession 0001628280-26-075127) 8-K filed 2026-11-18 (accession 0001628280-26-074848) |
+| S034 | stock | BIIB | 2026-12-12 | ok | https://finance.yahoo.com/quote/BIIB | Trailing P/E: 130.66667 Forward P/E: 18.586012 |
+| S035 | news | BIIB | Fri, 11 Dec 2026 04:49:04 GMT | ok | https://news.google.com/rss/search?q=BIIB+Biogen+stock&hl=en-US&gl=US&ceid=US:en | Biogen Inc. (BIIB) Stock Price, News, Quote & History - Yahoo! Finance Canada — Yahoo! Finance Canada (Fri, 11 Dec 2026 04:49:04 GMT) Biogen Inc. Common Stock (BIIB) Stock Price and Data - Business Insider — Business Insider (Wed, 09 Dec 2026 13:28:16 GMT) |
+| S036 | filing | BIIB | 2026-10-28 | ok | https://data.sec.gov/api/xbrl/companyfacts/CIK0000875045.json | Diluted EPS 2.66 for period ending 2026-09-30 (filed 2026-10-28) |
+| S037 | stock | CSCO | 2026-12-12 | ok | https://finance.yahoo.com/quote/CSCO | Trailing P/E: 29.542713 Forward P/E: 19.4368 |
+| S038 | filing | SNDK | 2026-10-30 | ok | https://data.sec.gov/api/xbrl/companyfacts/CIK0002023554.json | Diluted EPS 52.6 for period ending 2026-10-02 (filed 2026-10-30) |
+| S039 | stock | FFIV | 2026-12-12 | ok | https://finance.yahoo.com/quote/FFIV | Trailing P/E: 31.865015 Forward P/E: 19.870136 |
+| S040 | news | CSCO | Wed, 09 Dec 2026 01:34:00 GMT | ok | https://news.google.com/rss/search?q=CSCO+Cisco+stock&hl=en-US&gl=US&ceid=US:en | Is Cisco Systems (CSCO) Fully Priced After Its AI Push? - Yahoo Finance — Yahoo Finance (Wed, 09 Dec 2026 01:34:00 GMT) Where Could Cisco Stock Be A Year From Now? - Trefis — Trefis (Fri, 11 Dec 2026 10:48:19 GMT) |
+| S041 | filing | CSCO | 2026-11-17 | ok | https://data.sec.gov/api/xbrl/companyfacts/CIK0000858877.json | Diluted EPS 1.14 for period ending 2026-10-24 (filed 2026-11-17) |
+| S042 | filing | AMD | 2026-12-08 | ok | https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000002488&type=10-Q&dateb=&owner=include&count=10 | 8-K filed 2026-12-08 (accession 0000002488-26-000223) 8-K filed 2026-11-20 (accession 0000002488-26-000218) |
+| S043 | stock | SNDK | 2026-12-12 | ok | https://finance.yahoo.com/quote/SNDK | Trailing P/E: 5.2477007 Forward P/E: 2.412378 |
+| S044 | news | SNDK | Thu, 10 Dec 2026 14:45:02 GMT | ok | https://news.google.com/rss/search?q=SNDK+Sandisk+stock&hl=en-US&gl=US&ceid=US:en | Prediction: These Will Be Micron's and Sandisk's Stock Prices by the End of 2027 (Hint: Only 1 Is a Buy) - The Motley Fool — The Motley Fool (Thu, 10 Dec 2026 14:45:02 GMT) Sandisk Is 1 of the Stock Market’s Biggest Bargains Entering 2027 - Yahoo Finance — Yahoo Finance (Fri, 11 Dec 2026 16:50:02 GMT) |
+| S045 | filing | WSM | 2026-11-24 | ok | https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000719955&type=10-Q&dateb=&owner=include&count=10 | 10-Q filed 2026-11-24 (accession 0000719955-26-000248) 8-K filed 2026-11-19 (accession 0000719955-26-000244) |
+| S046 | stock | AMD | 2026-12-12 | ok | https://finance.yahoo.com/quote/AMD | Trailing P/E: 89.80342 Forward P/E: 23.871204 |
+| S047 | news | AMD | Fri, 11 Dec 2026 20:20:19 GMT | ok | https://news.google.com/rss/search?q=AMD+Advanced+Micro+Devices+stock&hl=en-US&gl=US&ceid=US:en | Advanced Micro Devices (AMD) Lands $8.2 Billion AI Deal With Fei Fei Li Startup - Yahoo Finance — Yahoo Finance (Fri, 11 Dec 2026 20:20:19 GMT) AMD vs. Qualcomm: As AI Bubble Fears Grow, Which Semiconductor Stock Offers Better Value for 2027? - The Motley Fool — The Motley Fool (Fri, 11 Dec 2026 16:45:02 GMT) |
+| S048 | filing | LYB | 2026-11-20 | ok | https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001489393&type=10-Q&dateb=&owner=include&count=10 | 8-K filed 2026-11-20 (accession 0001489393-26-000072) 10-Q filed 2026-10-30 (accession 0001489393-26-000070) |
+| S049 | filing | AMD | 2026-11-04 | ok | https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json | Diluted EPS 3.69 for period ending 2026-09-26 (filed 2026-11-04) |
+| S050 | news | WSM | Mon, 07 Dec 2026 13:47:00 GMT | ok | https://news.google.com/rss/search?q=WSM+Williams-Sonoma%2C+Inc.+stock&hl=en-US&gl=US&ceid=US:en | Williams Sonoma Plunges 26% in a Month: Buy, Sell or Hold the Stock? - Nasdaq — Nasdaq (Mon, 07 Dec 2026 13:47:00 GMT) Williams-Sonoma (NYSE:WSM): A High-Rated Technical Breakout Setup - ChartMill — ChartMill (Thu, 19 Nov 2026 08:00:00 GMT) |
+| S051 | stock | LYB | 2026-12-12 | ok | https://finance.yahoo.com/quote/LYB | Trailing P/E: 11.479419 Forward P/E: 7.5318885 |
+| S052 | news | LYB | Fri, 11 Dec 2026 21:29:29 GMT | ok | https://news.google.com/rss/search?q=LYB+LyondellBasell+stock&hl=en-US&gl=US&ceid=US:en | LyondellBasell Industries N.V. (LYB) Stock Price, News, Quote & History - Yahoo! Finance Canada — Yahoo! Finance Canada (Fri, 11 Dec 2026 21:29:29 GMT) LyondellBasell Industries (NYSE:LYB) - Stock Analysis - Simply Wall St — Simply Wall St (Wed, 09 Dec 2026 03:34:15 GMT) |
+| S053 | filing | WSM | 2026-11-24 | ok | https://data.sec.gov/api/xbrl/companyfacts/CIK0000719955.json | Diluted EPS 7.15 for period ending 2026-11-01 (filed 2026-11-24) |
+| S054 | news | XLV | 2026-12-12 | unavailable | https://news.google.com/rss/search?q=XLV+Health+Care+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en | No complete claim sentence. |
+| S055 | filing | LYB | 2026-10-30 | ok | https://data.sec.gov/api/xbrl/companyfacts/CIK0001489393.json | Diluted EPS 4.42 for period ending 2026-09-30 (filed 2026-10-30) |
+| S056 | stock | WSM | 2026-12-12 | ok | https://finance.yahoo.com/quote/WSM | Trailing P/E: 17.93412 Forward P/E: 17.492743 |
+| S057 | etf | XLP | 2026-12-12 | ok | https://finance.yahoo.com/quote/XLP | Trailing P/E: 25.62022 Market price: 89.28 |
+| S058 | news | XLP | Wed, 25 Nov 2026 08:00:00 GMT | ok | https://news.google.com/rss/search?q=XLP+Consumer+Staples+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en | Should You Invest in the State Street Consumer Staples Select Sector SPDR ETF (XLP)? - Yahoo Finance — Yahoo Finance (Wed, 25 Nov 2026 08:00:00 GMT) Sector ETF Flows Whipsaw During Volatile November - ETF Database — ETF Database (Thu, 10 Dec 2026 16:16:06 GMT) |
+| S059 | news | XLRE | Sat, 05 Dec 2026 17:00:08 GMT | ok | https://news.google.com/rss/search?q=XLRE+Real+Estate+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en | Real estate stocks gain in November despite sharp selloff in broader markets (XLRE:NYSEARCA) - Seeking Alpha — Seeking Alpha (Sat, 05 Dec 2026 17:00:08 GMT) XLRE vs. RWO: Which Real Estate ETF Offers Better Value - The Motley Fool — The Motley Fool (Sat, 03 Oct 2026 07:00:00 GMT) |
+| S060 | news | XLY | Thu, 10 Dec 2026 01:11:29 GMT | ok | https://news.google.com/rss/search?q=XLY+Consumer+Discretionary+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en | State Street Consumer Discretionary Select Sector SPDR ETF (XLY) stock price, news, quote and history - Yahoo Finance Singapore — Yahoo Finance Singapore (Thu, 10 Dec 2026 01:11:29 GMT) State Street Consumer Discretionary Select Sector SPDR ETF (XLY) stock price, news, quote and history - Yahoo Finance Australia — Yahoo Finance Australia (Wed, 09 Dec 2026 14:25:14 GMT) |
+| S061 | etf | XLY | 2026-12-12 | ok | https://finance.yahoo.com/quote/XLY | Trailing P/E: 24.102518 Market price: 115.27 |
+| S062 | etf | XLRE | 2026-12-12 | ok | https://finance.yahoo.com/quote/XLRE | Trailing P/E: 30.434048 Market price: 43.57 |
+| S063 | etf | XLF | 2026-12-12 | ok | https://finance.yahoo.com/quote/XLF | Trailing P/E: 15.425988 Market price: 54.31 |
+| S064 | etf | XLV | 2026-12-12 | ok | https://finance.yahoo.com/quote/XLV | Trailing P/E: 30.690247 Market price: 179.46 |
+| S065 | news | XLF | Wed, 25 Nov 2026 08:00:00 GMT | ok | https://news.google.com/rss/search?q=XLF+Financials+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en | Should You Invest in the State Street Financial Select Sector SPDR ETF (XLF)? - Yahoo Finance — Yahoo Finance (Wed, 25 Nov 2026 08:00:00 GMT) State Street Financial Select Sector SPDR ETF (XLF) ETF Price and Holdings - Business Insider — Business Insider (Fri, 11 Dec 2026 18:26:15 GMT) |
+| S066 | etf | XLU | 2026-12-12 | ok | https://finance.yahoo.com/quote/XLU | Trailing P/E: 17.389015 Market price: 41.81 |
+| S067 | news | XLU | Tue, 08 Dec 2026 03:29:37 GMT | ok | https://news.google.com/rss/search?q=XLU+Utilities+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en | State Street Utilities Select Sector SPDR ETF (XLU) ETF Price and Holdings - Business Insider — Business Insider (Tue, 08 Dec 2026 03:29:37 GMT) Should You Invest in the State Street Utilities Select Sector SPDR ETF (XLU)? - Yahoo Finance — Yahoo Finance (Thu, 30 Apr 2026 07:00:00 GMT) |
+| S068 | etf | XLB | 2026-12-12 | ok | https://finance.yahoo.com/quote/XLB | Trailing P/E: 22.589167 Market price: 49.86 |
+| S069 | news | XLB | Thu, 10 Dec 2026 14:45:29 GMT | ok | https://news.google.com/rss/search?q=XLB+Materials+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en | State Street Materials Select Sector SPDR ETF (XLB) stock price, news, quote and history - Yahoo Finance Australia — Yahoo Finance Australia (Thu, 10 Dec 2026 14:45:29 GMT) Should You Invest in the State Street Materials Select Sector SPDR ETF (XLB)? - Yahoo Finance — Yahoo Finance (Mon, 24 Aug 2026 07:00:00 GMT) |
+| S070 | etf | XLI | 2026-12-12 | ok | https://finance.yahoo.com/quote/XLI | Trailing P/E: 25.794949 Market price: 163.53 |
+| S071 | news | XLI | Thu, 10 Dec 2026 23:28:00 GMT | ok | https://news.google.com/rss/search?q=XLI+Industrials+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en | State Street Industrial Select Sector SPDR ETF (XLI) Stock Price, News, Quote & History - Yahoo! Finance Canada — Yahoo! Finance Canada (Thu, 10 Dec 2026 23:28:00 GMT) State Street Industrial Select Sector SPDR ETF - ETF Database — ETF Database (Wed, 09 Dec 2026 21:48:44 GMT) |
+| S072 | news | XLC | Tue, 08 Dec 2026 19:27:31 GMT | ok | https://news.google.com/rss/search?q=XLC+Communication+Services+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en | State Street Communication Services Select Sector SPDR ETF - ETF Database — ETF Database (Tue, 08 Dec 2026 19:27:31 GMT) The Undervalued Side Of AI Is Being Missed (NYSEARCA:XLC) - Seeking Alpha — Seeking Alpha (Mon, 07 Dec 2026 10:51:51 GMT) |
+| S073 | etf | XLC | 2026-12-12 | ok | https://finance.yahoo.com/quote/XLC | Trailing P/E: 16.036081 Market price: 110.98 |
+| S074 | etf | XLK | 2026-12-12 | ok | https://finance.yahoo.com/quote/XLK | Trailing P/E: 24.014797 Market price: 156.07 |
+| S075 | news | XLE | Fri, 11 Dec 2026 20:34:11 GMT | ok | https://news.google.com/rss/search?q=XLE+Energy+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en | Helmerich & Payne retreats 9% amid steep energy-sector slide (HP:NYSE) - Seeking Alpha — Seeking Alpha (Fri, 11 Dec 2026 20:34:11 GMT) XLE Tops August Sector Rankings as Energy Stocks Surge - ETF Trends — ETF Trends (Wed, 02 Sep 2026 07:00:00 GMT) |
+| S076 | news | ACWI | Tue, 26 May 2026 11:17:52 GMT | ok | https://news.google.com/rss/search?q=ACWI+ACWI+stock&hl=en-US&gl=US&ceid=US:en | ACWI - iShares MSCI ACWI ETF Stock Price and Quote - Finviz — Finviz (Tue, 26 May 2026 11:17:52 GMT) 2 Global ETFs Do the U.S.-vs.-International Rebalancing for You - 24/7 Wall St. — 24/7 Wall St. (Mon, 23 Nov 2026 08:00:00 GMT) |
+| S077 | news | XLK | Wed, 09 Dec 2026 14:05:00 GMT | ok | https://news.google.com/rss/search?q=XLK+Information+Technology+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en | Investors Looking to XLK for Broad Tech Exposure Should See This First - 24/7 Wall St. — 24/7 Wall St. (Wed, 09 Dec 2026 14:05:00 GMT) Better Tech ETF for 2027: State Street's XLK vs. Fidelity's FTEC - Yahoo Finance — Yahoo Finance (Thu, 12 Nov 2026 08:00:00 GMT) |
+| S078 | etf | XLE | 2026-12-12 | ok | https://finance.yahoo.com/quote/XLE | Trailing P/E: 12.965146 Market price: 58.82 |
+| S079 | etf | ACWI | 2026-12-12 | ok | https://finance.yahoo.com/quote/ACWI | Trailing P/E: 18.418734 Market price: 146.69 |
 
 ## Sources
 
@@ -276,83 +451,86 @@ These are volatility ranges, not directional forecasts.
 - : https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE&cosd=2026-01-01 ()
 - : https://fred.stlouisfed.org/graph/fredgraph.csv?id=PAYEMS&cosd=2026-01-01 ()
 - : https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y2Y&cosd=2026-01-01 ()
-- : https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000320193&type=10-Q&dateb=&owner=include&count=10 ()
-- : https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001090872&type=10-Q&dateb=&owner=include&count=10 ()
-- : https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001551152&type=10-Q&dateb=&owner=include&count=10 ()
-- : https://news.google.com/rss/search?q=AAPL+Apple+Inc.+stock&hl=en-US&gl=US&ceid=US:en ()
-- : https://news.google.com/rss/search?q=A+Agilent+Technologies+stock&hl=en-US&gl=US&ceid=US:en ()
-- : https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001559720&type=10-Q&dateb=&owner=include&count=10 ()
-- : https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json ()
-- : https://finance.yahoo.com/quote/A ()
-- : https://finance.yahoo.com/quote/AAPL ()
-- : https://data.sec.gov/api/xbrl/companyfacts/CIK0001551152.json ()
-- : https://data.sec.gov/api/xbrl/companyfacts/CIK0001090872.json ()
-- : https://news.google.com/rss/search?q=ABBV+AbbVie+stock&hl=en-US&gl=US&ceid=US:en ()
-- : https://finance.yahoo.com/quote/ABBV ()
-- : https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000001800&type=10-Q&dateb=&owner=include&count=10 ()
-- : https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000947484&type=10-Q&dateb=&owner=include&count=10 ()
-- : https://finance.yahoo.com/quote/ACGL ()
-- : https://finance.yahoo.com/quote/ABNB ()
-- : https://news.google.com/rss/search?q=ABT+Abbott+Laboratories+stock&hl=en-US&gl=US&ceid=US:en ()
-- : https://news.google.com/rss/search?q=ABNB+Airbnb+stock&hl=en-US&gl=US&ceid=US:en ()
-- : https://finance.yahoo.com/quote/ABT ()
-- : https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001467373&type=10-Q&dateb=&owner=include&count=10 ()
-- : https://data.sec.gov/api/xbrl/companyfacts/CIK0000001800.json ()
-- : https://data.sec.gov/api/xbrl/companyfacts/CIK0000947484.json ()
-- : https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000796343&type=10-Q&dateb=&owner=include&count=10 ()
-- : https://news.google.com/rss/search?q=ACGL+Arch+Capital+Group+stock&hl=en-US&gl=US&ceid=US:en ()
-- : https://finance.yahoo.com/quote/ACN ()
-- : https://news.google.com/rss/search?q=ACN+Accenture+stock&hl=en-US&gl=US&ceid=US:en ()
-- : https://finance.yahoo.com/quote/ADBE ()
-- : https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000007084&type=10-Q&dateb=&owner=include&count=10 ()
-- : https://data.sec.gov/api/xbrl/companyfacts/CIK0001467373.json ()
-- : https://data.sec.gov/api/xbrl/companyfacts/CIK0000796343.json ()
-- : https://finance.yahoo.com/quote/ADM ()
-- : https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000008670&type=10-Q&dateb=&owner=include&count=10 ()
-- : https://data.sec.gov/api/xbrl/companyfacts/CIK0000007084.json ()
-- : https://news.google.com/rss/search?q=ADI+Analog+Devices+stock&hl=en-US&gl=US&ceid=US:en ()
-- : https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000006281&type=10-Q&dateb=&owner=include&count=10 ()
-- : https://finance.yahoo.com/quote/ADP ()
-- : https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000769397&type=10-Q&dateb=&owner=include&count=10 ()
-- : https://finance.yahoo.com/quote/ADI ()
-- : https://finance.yahoo.com/quote/ADSK ()
-- : https://news.google.com/rss/search?q=ADP+Automatic+Data+Processing+stock&hl=en-US&gl=US&ceid=US:en ()
-- : https://data.sec.gov/api/xbrl/companyfacts/CIK0000008670.json ()
-- : https://finance.yahoo.com/quote/XLV ()
-- : https://news.google.com/rss/search?q=ADSK+Autodesk+stock&hl=en-US&gl=US&ceid=US:en ()
-- : https://data.sec.gov/api/xbrl/companyfacts/CIK0000006281.json ()
+- : https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001327567&type=10-Q&dateb=&owner=include&count=10 ()
+- : https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001091667&type=10-Q&dateb=&owner=include&count=10 ()
+- : https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001262039&type=10-Q&dateb=&owner=include&count=10 ()
+- : https://news.google.com/rss/search?q=FTNT+Fortinet+stock&hl=en-US&gl=US&ceid=US:en ()
+- : https://news.google.com/rss/search?q=PANW+Palo+Alto+Networks+stock&hl=en-US&gl=US&ceid=US:en ()
+- : https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json ()
+- : https://news.google.com/rss/search?q=CHTR+Charter+Communications+stock&hl=en-US&gl=US&ceid=US:en ()
+- : https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001069183&type=10-Q&dateb=&owner=include&count=10 ()
+- : https://data.sec.gov/api/xbrl/companyfacts/CIK0001091667.json ()
+- : https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json ()
+- : https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001086222&type=10-Q&dateb=&owner=include&count=10 ()
+- : https://data.sec.gov/api/xbrl/companyfacts/CIK0001069183.json ()
+- : https://news.google.com/rss/search?q=AXON+Axon+Enterprise+stock&hl=en-US&gl=US&ceid=US:en ()
+- : https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001048695&type=10-Q&dateb=&owner=include&count=10 ()
+- : https://data.sec.gov/api/xbrl/companyfacts/CIK0001086222.json ()
+- : https://news.google.com/rss/search?q=AKAM+Akamai+Technologies+stock&hl=en-US&gl=US&ceid=US:en ()
+- : https://finance.yahoo.com/quote/FTNT ()
+- : https://finance.yahoo.com/quote/PANW ()
+- : https://finance.yahoo.com/quote/AXON ()
+- : https://finance.yahoo.com/quote/AKAM ()
+- : https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000875045&type=10-Q&dateb=&owner=include&count=10 ()
+- : https://finance.yahoo.com/quote/CHTR ()
+- : https://data.sec.gov/api/xbrl/companyfacts/CIK0001048695.json ()
+- : https://news.google.com/rss/search?q=FFIV+F5%2C+Inc.+stock&hl=en-US&gl=US&ceid=US:en ()
+- : https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000858877&type=10-Q&dateb=&owner=include&count=10 ()
+- : https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002023554&type=10-Q&dateb=&owner=include&count=10 ()
+- : https://finance.yahoo.com/quote/BIIB ()
+- : https://news.google.com/rss/search?q=BIIB+Biogen+stock&hl=en-US&gl=US&ceid=US:en ()
+- : https://data.sec.gov/api/xbrl/companyfacts/CIK0000875045.json ()
+- : https://finance.yahoo.com/quote/CSCO ()
+- : https://data.sec.gov/api/xbrl/companyfacts/CIK0002023554.json ()
+- : https://finance.yahoo.com/quote/FFIV ()
+- : https://news.google.com/rss/search?q=CSCO+Cisco+stock&hl=en-US&gl=US&ceid=US:en ()
+- : https://data.sec.gov/api/xbrl/companyfacts/CIK0000858877.json ()
+- : https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000002488&type=10-Q&dateb=&owner=include&count=10 ()
+- : https://finance.yahoo.com/quote/SNDK ()
+- : https://news.google.com/rss/search?q=SNDK+Sandisk+stock&hl=en-US&gl=US&ceid=US:en ()
+- : https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000719955&type=10-Q&dateb=&owner=include&count=10 ()
+- : https://finance.yahoo.com/quote/AMD ()
+- : https://news.google.com/rss/search?q=AMD+Advanced+Micro+Devices+stock&hl=en-US&gl=US&ceid=US:en ()
+- : https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001489393&type=10-Q&dateb=&owner=include&count=10 ()
+- : https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json ()
+- : https://news.google.com/rss/search?q=WSM+Williams-Sonoma%2C+Inc.+stock&hl=en-US&gl=US&ceid=US:en ()
+- : https://finance.yahoo.com/quote/LYB ()
+- : https://news.google.com/rss/search?q=LYB+LyondellBasell+stock&hl=en-US&gl=US&ceid=US:en ()
+- : https://data.sec.gov/api/xbrl/companyfacts/CIK0000719955.json ()
+- : https://data.sec.gov/api/xbrl/companyfacts/CIK0001489393.json ()
+- : https://finance.yahoo.com/quote/WSM ()
 - : https://finance.yahoo.com/quote/XLP ()
-- : https://news.google.com/rss/search?q=XLV+Health+Care+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en ()
 - : https://news.google.com/rss/search?q=XLP+Consumer+Staples+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en ()
-- : https://news.google.com/rss/search?q=XLY+Consumer+Discretionary+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en ()
-- : https://finance.yahoo.com/quote/XLRE ()
-- : https://finance.yahoo.com/quote/XLY ()
 - : https://news.google.com/rss/search?q=XLRE+Real+Estate+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en ()
+- : https://news.google.com/rss/search?q=XLY+Consumer+Discretionary+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en ()
+- : https://finance.yahoo.com/quote/XLY ()
+- : https://finance.yahoo.com/quote/XLRE ()
 - : https://finance.yahoo.com/quote/XLF ()
-- : https://finance.yahoo.com/quote/XLU ()
-- : https://data.sec.gov/api/xbrl/companyfacts/CIK0000769397.json ()
-- : https://finance.yahoo.com/quote/XLB ()
+- : https://finance.yahoo.com/quote/XLV ()
 - : https://news.google.com/rss/search?q=XLF+Financials+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en ()
+- : https://finance.yahoo.com/quote/XLU ()
 - : https://news.google.com/rss/search?q=XLU+Utilities+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en ()
-- : https://news.google.com/rss/search?q=XLI+Industrials+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en ()
-- : https://finance.yahoo.com/quote/XLC ()
-- : https://news.google.com/rss/search?q=XLC+Communication+Services+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en ()
-- : https://finance.yahoo.com/quote/XLK ()
-- : https://news.google.com/rss/search?q=XLK+Information+Technology+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en ()
+- : https://finance.yahoo.com/quote/XLB ()
+- : https://news.google.com/rss/search?q=XLB+Materials+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en ()
 - : https://finance.yahoo.com/quote/XLI ()
-- : https://finance.yahoo.com/quote/ACWI ()
+- : https://news.google.com/rss/search?q=XLI+Industrials+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en ()
+- : https://news.google.com/rss/search?q=XLC+Communication+Services+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en ()
+- : https://finance.yahoo.com/quote/XLC ()
+- : https://finance.yahoo.com/quote/XLK ()
 - : https://news.google.com/rss/search?q=XLE+Energy+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en ()
 - : https://news.google.com/rss/search?q=ACWI+ACWI+stock&hl=en-US&gl=US&ceid=US:en ()
+- : https://news.google.com/rss/search?q=XLK+Information+Technology+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en ()
 - : https://finance.yahoo.com/quote/XLE ()
-- : https://news.google.com/rss/search?q=XLB+Materials+sector+ETF+stock&hl=en-US&gl=US&ceid=US:en ()
+- : https://finance.yahoo.com/quote/ACWI ()
 
 ## AI Provenance
 
-- Provider / model: unknown / upstage/solar-mini4:free
-- Market research: attempts=None tokens=None (prompt=None, completion=None) runtime=Nones
-- Fundamental research: generated this run at this run
-- Evidence source dates: {}
-- Evidence fingerprint: 
+- Provider / model: nous / upstage/solar-mini-4-5:free
+- Market research: attempts=2 tokens=20817 (prompt=18122, completion=2695) runtime=10.91s
+- Market research termination: finish_reason=stop max_tokens=not recorded truncations_rejected=0
+- Fundamental research: generated this run at 2026-12-12T10:54:11.221760+00:00
+- Evidence source dates: {'as_of': '2026-12-11', 'latest_equity_date': '2026-12-11', 'latest_macro_date': '2026-12-11', 'flows_date': '2026-12-11', 'breadth_date': '2026-12-11'}
+- Evidence fingerprint: a082a8ec02417367
 - Source citations are retrieved external records in the ledger above; market values remain from the verified database snapshot.
 
 
@@ -362,3 +540,73 @@ These are volatility ranges, not directional forecasts.
 - AI conclusions are research judgments, not validated return predictions.
 - The frozen risk layer is risk-only and is not used for directional views or allocations.
 - Legacy scores are not active inputs or outputs.
+- Relative-performance figures are computed against SPY (the S&P 500 ETF proxy), not the S&P 500 index; the label says so.
+- Trailing P/E is published only from the evidence row; a model-authored trailing multiple is removed before rendering.
+- AI prose that was truncated, internally contradictory or unsupported by the retrieved evidence is removed before rendering, and every removal is listed below.
+
+### Prose removed before rendering (deterministic guards)
+
+- `truncated_or_unterminated`: removed 87 characters of model prose (sha256 90101a8c9df5); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 1704 characters of model prose (sha256 608c66f17e99); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 94 characters of model prose (sha256 18b87fab3251); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 103 characters of model prose (sha256 8d4095bf2cd5); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 106 characters of model prose (sha256 b7059a537767); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 105 characters of model prose (sha256 d47fdda6e4c6); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 126 characters of model prose (sha256 fbfdc8894637); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 126 characters of model prose (sha256 7c4859bd1dcb); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 107 characters of model prose (sha256 e175fc146672); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 106 characters of model prose (sha256 f8690e2b5b57); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 105 characters of model prose (sha256 6dcf20f94e51); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 125 characters of model prose (sha256 3be64837374a); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 125 characters of model prose (sha256 2b7439d04cf4); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 116 characters of model prose (sha256 8ec9fe1c87a0); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 74 characters of model prose (sha256 c28385a5620a); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 59 characters of model prose (sha256 0078d62708f3); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 52 characters of model prose (sha256 235de4dc515a); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 78 characters of model prose (sha256 8d4fcf657605); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 70 characters of model prose (sha256 c5c866b1c1f5); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 68 characters of model prose (sha256 35a942cba21e); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 72 characters of model prose (sha256 f005f6d2b7be); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 56 characters of model prose (sha256 5e5c59426339); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 64 characters of model prose (sha256 c2b01d006dea); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 66 characters of model prose (sha256 dfe45bfc8965); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 67 characters of model prose (sha256 4d09db31129d); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 25 characters of model prose (sha256 52703bedc932); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 43 characters of model prose (sha256 d14a1b46fcd2); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 25 characters of model prose (sha256 0d9b43302cff); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 43 characters of model prose (sha256 71356e778b13); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 25 characters of model prose (sha256 b972ee87e4c6); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 43 characters of model prose (sha256 1f20afc3842c); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 25 characters of model prose (sha256 010cd485cf10); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 43 characters of model prose (sha256 a1d28b2466cd); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 25 characters of model prose (sha256 464fd08ee48e); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 46 characters of model prose (sha256 e066e1fb0adb); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 25 characters of model prose (sha256 cae211803618); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 48 characters of model prose (sha256 2ac89a395c82); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 24 characters of model prose (sha256 edc568712361); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 47 characters of model prose (sha256 888e1ca43d02); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 25 characters of model prose (sha256 4e7fa93e92cb); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 48 characters of model prose (sha256 12a09bf83017); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 25 characters of model prose (sha256 656afa540880); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 44 characters of model prose (sha256 37f2ff07595d); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 24 characters of model prose (sha256 3c61db33535b); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 46 characters of model prose (sha256 d56b13e0a9bc); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 25 characters of model prose (sha256 27c2dbe6173a); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 44 characters of model prose (sha256 d671f6f91177); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 25 characters of model prose (sha256 592650f27bee); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 44 characters of model prose (sha256 9066db4f1e23); the removed text is recorded in the run snapshot, not republished here.
+- `truncated_or_unterminated`: removed 34 characters of model prose (sha256 3300e4927d09); the removed text is recorded in the run snapshot, not republished here.
+
+## Generation Records
+
+| Stage | Substage | Ticker | Model | Provider | Prompt | Completion | Total | Cost (USD) | Cost source | Finish reason | Attempts |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- | ---: |
+| company_research | 4A | AVGO | upstage/solar-mini-4-5:free | nous | 36455 | 2050 | 38505 | 0.0 | free_path | stop | 1 |
+| company_research | 4A | NVDA | upstage/solar-mini-4-5:free | nous | 42586 | 2497 | 45083 | 0.0 | free_path | stop | 1 |
+| etf_research | etf |  | upstage/solar-mini-4-5:free | nous | 5411 | 383 | 5794 | 0.0 | free_path | stop | 1 |
+| macro_analysis | macro |  | upstage/solar-mini-4-5:free | nous | 11331 | 1475 | 12806 | 0.0 | free_path | stop | 1 |
+| macro_analysis | multi_asset |  | upstage/solar-mini-4-5:free | nous | 6791 | 1220 | 8011 | 0.0 | free_path | stop | 1 |
+| research_selection | triage |  | upstage/solar-mini-4-5:free | nous | 8670 | 509 | 9179 | 0.0 | free_path | stop | 1 |
+| sector_research | sectors |  | upstage/solar-mini-4-5:free | nous | 16126 | 4455 | 20581 | 0.0 | free_path | stop | 1 |
+
+Configured model path: `upstage/solar-mini-4-5:free` / provider `nous`; paid fallback disabled. Every row above is one recorded AI call; cost is verified zero by the fail-closed runtime contract.
