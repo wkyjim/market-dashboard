@@ -28,6 +28,14 @@ jobs:
           node-version: 24
       - name: Test investor data adapter
         run: node --test tests/investor-data.test.mjs
+      - name: Check historical URL cutover approval
+        env:
+          INVESTOR_PAGES_CUTOVER_APPROVED: ${{ vars.INVESTOR_PAGES_CUTOVER_APPROVED }}
+        run: |
+          if [ "$INVESTOR_PAGES_CUTOVER_APPROVED" != '1' ]; then
+            echo "::error::Migrate legacy consumers and approve the historical URL cutover before publishing."
+            exit 1
+          fi
       - name: Build allowlisted investor artifact
         env:
           MARKET_API_BASE_URL: ${{ vars.MARKET_API_BASE_URL }}

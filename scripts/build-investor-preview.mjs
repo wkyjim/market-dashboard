@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 import { buildData, mergeNative } from "./investor-data.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -48,14 +49,27 @@ if (configuredApi) {
 fs.mkdirSync(output);
 const assets = [
   "index.html", "investor.css", "investor.js",
-  "assets/images/aegis/investor-hero.webp", "assets/images/aegis/investor-avatar.webp"
+  "assets/images/aegis/investor-hero.webp", "assets/images/aegis/investor-avatar.webp",
+  // Original brand URLs are externally documented. They are not loaded by the new dashboard.
+  "assets/images/aegis/aegis-avatar.png", "assets/images/aegis/aegis-hero.png",
+  "assets/images/aegis/aegis-hero-mobile.png"
 ];
+const config = `window.MARKET_DASHBOARD_CONFIG = Object.freeze({ marketApiBaseUrl: ${JSON.stringify(api)} });\n`;
+const version = createHash("sha256");
+for (const asset of assets) version.update(fs.readFileSync(path.join(root, asset)));
+const assetVersion = version.update(config).digest("hex").slice(0, 16);
 for (const asset of assets) {
+  if (asset === "index.html") continue;
   fs.mkdirSync(path.dirname(path.join(output, asset)), { recursive: true });
   fs.copyFileSync(path.join(root, asset), path.join(output, asset));
 }
+const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
+fs.writeFileSync(path.join(output, "index.html"), index.replaceAll(
+  /(["'])(investor\.css|config\.js|investor\.js|assets\/images\/aegis\/investor-avatar\.webp)\1/g,
+  (_, quote, asset) => `${quote}${asset}?v=${assetVersion}${quote}`
+));
 fs.writeFileSync(path.join(output, "investor-data.json"), JSON.stringify(data) + "\n");
-fs.writeFileSync(path.join(output, "config.js"), `window.MARKET_DASHBOARD_CONFIG = Object.freeze({ marketApiBaseUrl: ${JSON.stringify(api)} });\n`);
+fs.writeFileSync(path.join(output, "config.js"), config);
 fs.writeFileSync(path.join(output, ".nojekyll"), "");
 const expected = [...assets, ".nojekyll", "config.js", "investor-data.json"].sort();
 const actual = fs.readdirSync(output, { recursive: true, withFileTypes: true }).filter(item => item.isFile())

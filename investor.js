@@ -226,14 +226,17 @@ function marketsPage(data) {
   const groups = [...new Set(data.markets.map(row => row.group))];
   const rows = data.markets.filter(row => !state.group || row.group === state.group);
   const active = rows.find(row => row.symbol === state.symbol) ?? rows[0];
+  const canLoad = active?.date && globalThis.MARKET_DASHBOARD_CONFIG?.marketApiBaseUrl;
+  const history = !canLoad || active.points.length >= 2 ? chart(active, state.chartPeriod) : "";
   return head("Global Markets", "Latest published observations across equities, rates, credit, FX, commodities and digital assets.") +
     `<div class="toolbar"><label>Asset class<select data-state="group">${option("", "All asset classes", state.group)}
     ${groups.map(group => option(group, group, state.group)).join("")}</select></label>
     <label>Instrument<select data-state="symbol">${rows.map(row => option(row.symbol, row.name, active?.symbol)).join("")}</select></label>
     <label>History window<select data-state="chartPeriod">${[7, 30, 90].map(days => option(days, days + " calendar days", state.chartPeriod)).join("")}</select></label></div>
-    <div class="panel"><h2>${text(active?.name, "Instrument history")}</h2>${chart(active, state.chartPeriod)}
+    <div class="panel"><h2>${text(active?.name, "Instrument history")}</h2>
     ${active?.source ? `<p class="fine">Source · ${link(active.source.url, active.source.name)}</p>` : ""}
-    ${active?.date && globalThis.MARKET_DASHBOARD_CONFIG?.marketApiBaseUrl ? '<button type="button" data-history>Load market history</button><div role="status"></div>' : ""}</div>` +
+    ${canLoad ? '<button type="button" data-history>Load market history</button>' : ""}
+    <div role="status">${history}</div></div>` +
     section("Market observations", `<div class="panel">${sortable("markets", "Change is from the prior available observation. Rates and spreads change in basis points.", ["Instrument","Asset class","Level","Change","Observed"],
       rows.map(row => [[row.name], [row.group], [row.value, fmt(row.value) + " " + escape(row.unit)],
         [row.change, move(row.change, row.changeUnit)], [row.date || null]]))}</div>`) +

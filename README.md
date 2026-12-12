@@ -66,6 +66,10 @@ using the application router. Before cutover, replace links to those paths and
 approve either reviewed static HTML redirects where supported or their retirement.
 Raw manifests, snapshot JSON and old report data are deliberately excluded from
 the new artifact. This branch leaves the current production URLs untouched.
+The Pages workflow requires the `INVESTOR_PAGES_CUTOVER_APPROVED` variable to be
+set to `1` after those migrations are approved and verified. See the
+[release acceptance record](docs/release-acceptance.md) for active consumers and
+rollback criteria.
 
 After visual approval, verify the deployment artifact inventory, the selected
 research and market dates, legacy links, and empty states on a staging deployment.
