@@ -1,28 +1,22 @@
 {
-  "forecast_id": "a746f955287a2652",
-  "as_of": "2026-12-11",
-  "target_start": "2026-12-14",
-  "target_end": "2026-12-18",
-  "model_status": "prospective",
-  "status": "PROSPECTIVE",
-  "lifecycle_status": "PROSPECTIVE",
-  "forecast_vol_5d": 0.23899783102174418,
-  "spike_probability": 0.5215269581810911,
-  "historical_baseline": 0.2772476097744289,
-  "ewma_baseline": 0.24516276314648958,
+  "forecast_id": "e7ce29ad8d72013a",
+  "as_of": "2026-11-27",
+  "target_start": "2026-11-30",
+  "target_end": "2026-12-04",
+  "status": "prospective",
+  "forecast_vol_5d": 0.2213622989770853,
+  "spike_probability": 0.39397128932617775,
+  "historical_baseline": 0.3240459568474941,
+  "ewma_baseline": 0.2824389434041257,
   "threshold": 0.184956,
   "directional_signal": false,
   "experimental_hourly": false,
   "hourly_estimate": {
-    "as_of": "2026-12-11",
+    "as_of": "2026-11-27",
     "source": "frozen_eod_forecast",
     "experimental": false,
     "eligible_for_formal": true,
-    "forecast_vol_5d": 0.23899783102174418
-  },
-  "realized_outcome": {
-    "status": "UNAVAILABLE",
-    "reason": "no realized outcome row for this frozen forecast"
+    "forecast_vol_5d": 0.2213622989770853
   },
   "note": "Frozen daily-close model; official only after completed US close."
 }
