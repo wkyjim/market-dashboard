@@ -8,13 +8,18 @@ Local path: `C:\Users\User\OneDrive\Coding\DB_builder\market-dashboard`
 
 ## Investor redesign preview
 
-From the redesign branch, use a fresh destination for each build. Serve the output
-directory only.
+From the DB_builder root, export native data with the existing read-only audit
+profile. Use a fresh output filename and a fresh preview directory. Serve the
+preview only.
 
 ```powershell
-node scripts/build-investor-preview.mjs ../outputs/investor-preview
-python -m http.server 8000 --bind 127.0.0.1 --directory ../outputs/investor-preview
-node --test tests/investor-data.test.mjs
+$env:DB_BUILDER_AUDIT_MODE = '1'
+$env:PYTHONPATH = (Resolve-Path src).Path
+$pointer = Get-Content market-dashboard-redesign/data/current-release.json -Raw | ConvertFrom-Json
+$report = Join-Path market-dashboard-redesign/data $pointer.data
+python market-dashboard-redesign/scripts/export-investor-native.py outputs/investor-native.json --report $report
+node market-dashboard-redesign/scripts/build-investor-preview.mjs outputs/investor-preview outputs/investor-native.json
+python -m http.server 8000 --bind 127.0.0.1 --directory outputs/investor-preview
 ```
 
 Open `http://127.0.0.1:8000/#overview`. Set the existing public
@@ -30,9 +35,10 @@ existing API's local-origin allowlist.
 | Overview and detailed research | `executive_summary`, `market_view`, `macro_analysis`, `multi_asset`, `risks`, sourced public links | The current edition supplies investor prose. The page omits internal report sections. |
 | Global Markets | `macro_source_snapshot.series`, public source references | Uses instrument-specific units and dated observations. Changes and chart lines need at least two observations. WTI and Brent are futures. Offshore USD/CNH requires its own series. |
 | Sectors & Flows | `sectors`, `flows_breadth`, source dates | Absolute and SPY-relative data are optional by window. Flows and breadth are shown as published research prose. |
-| Opportunities and Equity Research | `ideas`, `investment_records`, `watchlist` and optional equity history API | A BUY or SELL needs a matching canonical record, a published price and a matching target. Standalone comparison, consensus and statement-history data are still needed for full single-stock research. |
+| Opportunities and Equity Research | `ideas`, `investment_records`, the discovery funnel and optional equity history API | The published list is driven by the report's approved ideas. Separate research records preserve their verdicts and figures. Market closes come from `public.us_equities` bounded by the report's market date. These closes do not set the valuation basis. |
 | Risk Monitor | `risks`, `positioning`, prospective `risk_bands` and optional short-interest API | Volatility is presented separately from directional research. |
-| Calendar and News | `catalysts`, optional dated `headlines` | Undated items remain on the watchlist. Timed observations require a timezone. Upcoming earnings, economic events and linked headlines require a structured upstream feed. |
+| News | `public.news_articles`, eligible classifications and `public.security_classification` | Ranks with the existing news scorer. Uses 48 hours of publication timestamps, removes syndicated duplicates, and limits the public feed to 80 articles. The underlying classification records and aggregate `news_signals` stay private. |
+| Calendar | `public.economic_release_calendar`, `sec_financials.earnings_calendar` and structured report catalysts | Rule-based times are tentative. The earnings view requires confirmed or official source-linked dates. Filing dates never supply earnings announcement dates. Undated catalysts remain in research detail. |
 | Research Archive | Published release manifests and structured report data | The export keeps investor dates and research prose. Raw manifests and Markdown are excluded. |
 
 The compatibility anchors `#cross-asset`, `#short-positioning`, `#report` and
@@ -45,14 +51,21 @@ pointer, checks the released data against the approved manifest, and writes a
 separate allowlisted presentation artifact.
 It includes an explicit static file inventory and does not copy the release tree.
 
-The current Pages workflow uploads the checkout root, which includes historical
-manifests, raw report data, raw Markdown and snapshot files. A branch merge using
-that workflow would omit the generated investor feed and would keep those files
-public. Production release requires a separately approved publisher and Pages
-handoff to regenerate the investor artifact after each canonical release, upload
-only that artifact and decide explicitly which historical URLs receive reviewed
-public replacements or redirects. Historical files and existing links remain
-untouched during preview.
+The branch prepares an artifact-only Pages workflow. It packages only the verified
+`_site` inventory and fails before upload if the approved native feed is missing
+or stale. Point `INVESTOR_NATIVE_DATA_URL` at an approved private HTTPS handoff
+and configure its read token in the `INVESTOR_NATIVE_DATA_TOKEN` Actions secret.
+The token is used only by the build process and stays out of the Pages artifact.
+The local exporter stays on the database host. Provisioning that handoff and
+scheduling its refresh require separate approval.
+
+The rollout migrates `/legacy/reports/*.html` to `/#archive` and raw
+`/data/latest-report.md` and historical release report URLs to `/#report` or
+`/#archive`. GitHub Pages cannot redirect removed raw JSON and Markdown paths
+using the application router. Before cutover, replace links to those paths and
+approve either reviewed static HTML redirects where supported or their retirement.
+Raw manifests, snapshot JSON and old report data are deliberately excluded from
+the new artifact. This branch leaves the current production URLs untouched.
 
 After visual approval, verify the deployment artifact inventory, the selected
 research and market dates, legacy links, and empty states on a staging deployment.

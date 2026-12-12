@@ -86,26 +86,52 @@ function events(rows) {
   return list(rows).filter(row => clean(row?.event)).map(row => ({
     name: clean(row.event), implication: clean(row.why), day: date(row.date),
     time: time(row.timestamp ?? row.datetime ?? row.date), country: clean(row.country), type: clean(row.type),
-    importance: clean(row.importance), status: ["confirmed","tentative","unconfirmed"].includes(row.status) ? row.status : "",
+    importance: clean(row.importance), status: ["confirmed","scheduled","tentative","unconfirmed"].includes(row.status) ? row.status : "",
     actual: number(row.actual), consensus: number(row.consensus), previous: number(row.previous),
     unit: clean(row.unit), ticker: ticker(row.ticker), timing: ["BMO","AMC"].includes(row.timing) ? row.timing : "",
-    eps: number(row.eps_consensus), revenue: number(row.revenue_consensus), url: link(row.url)
+    eps: number(row.eps_consensus), revenue: number(row.revenue_consensus), url: link(row.url),
+    indicators: strings(row.indicators).slice(0, 8), source: clean(row.source), category: clean(row.category)
   }));
 }
 
-function headlines(rows) {
+function topic(row) {
+  const topics = strings(row.topics);
+  const value = [clean(row.category), ...topics].join(" ").toLowerCase();
+  const rules = [
+    [/cyber|ransomware/, "Cybersecurity"], [/central bank|federal reserve|monetary policy/, "Central banks"],
+    [/geopolitic|tariff|sanction/, "Geopolitics"], [/credit|bond spread|default/, "Credit markets"],
+    [/oil|energy|natural gas/, "Energy"], [/\bai\b|tech|semiconductor/, "AI and technology"],
+    [/inflation|economic|macro|growth/, "Macro"]
+  ];
+  return rules.find(([pattern]) => pattern.test(value))?.[1] ||
+    (list(row.tickers).length ? "Corporate developments" : "General markets");
+}
+
+function headlines(rows, cutoff) {
   const seen = new Set();
+  const titles = [];
   return list(rows).filter(row => row && clean(row.headline) && link(row.url) && time(row.published_at))
+    .filter(row => !cutoff || (Date.parse(row.published_at) <= Date.parse(cutoff) &&
+      Date.parse(row.published_at) >= Date.parse(cutoff) - 48 * 3600000))
     .sort((a,b) => (number(b.relevance) ?? 0) - (number(a.relevance) ?? 0) ||
       Date.parse(b.published_at) - Date.parse(a.published_at))
     .flatMap(row => {
       const url = link(row.url), title = clean(row.headline), key = title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
       if (seen.has(url) || seen.has(key)) return [];
+      const words = new Set(key.split(/\s+/).filter(word => word.length >= 3));
+      if (words.size >= 5 && titles.some(other => {
+        const shared = [...words].filter(word => other.has(word)).length;
+        return shared / (words.size + other.size - shared) >= .82;
+      })) return [];
       seen.add(url); seen.add(key);
-      return [{ title, url, timestamp: time(row.published_at), category: clean(row.category),
+      titles.push(words);
+      return [{ title, url, timestamp: time(row.published_at), category: topic(row),
         source: clean(row.source) || new URL(url).hostname, summary: clean(row.summary),
-        implication: clean(row.market_implications), assets: strings(row.assets) }];
-    });
+        implication: clean(row.market_implications), assets: [...new Set([...strings(row.assets), ...list(row.tickers).map(ticker).filter(Boolean)])].slice(0, 12),
+        topics: strings(row.topics).slice(0, 8), sectors: strings(row.sectors).slice(0, 8),
+        impact: number(row.impact) >= 0 && number(row.impact) <= 100 ? number(row.impact) : null,
+        sentiment: ["positive","neutral","negative"].includes(row.sentiment) ? row.sentiment : "" }];
+    }).slice(0, 80);
 }
 
 function ideas(data, sources) {
@@ -123,7 +149,8 @@ function ideas(data, sources) {
     const stance = clean(rec?.verdict);
     const actionable = Boolean(bound && rec.actionable === true && rec.status === "RESEARCHED" &&
       ["BUY", "SELL"].includes(stance) && idea.stance === stance && price > 0 && target > 0 &&
-      number(idea.base_target) === target);
+      number(idea.base_target) === target &&
+      ["bear_target","bull_target"].every(key => idea[key] == null || number(idea[key]) === number(rec[key])));
     return [{ symbol, name: clean(idea.name), kind, actionable, stance: actionable ? stance : "Research watch",
       thesis: clean(idea.thesis), catalyst: clean(idea.catalyst), risk: clean(idea.key_risk),
       horizon: clean(rec?.horizon), price: actionable ? price : null, target: actionable ? target : null,
@@ -135,6 +162,63 @@ function ideas(data, sources) {
       invalidation: actionable ? clean(rec.invalidation) : "",
       sources: list(idea.source_ids).map(id => sources.get(id)).filter(Boolean).slice(0, 8) }];
   });
+}
+
+function coverage(data, sources) {
+  const funnel = list(data.research_funnel).flatMap(row => {
+    const symbol = ticker(row?.ticker);
+    if (!symbol || !["NOT_RESEARCHED","TRIAGED_SELECTED","TRIAGED_NOT_SELECTED","TRIAGE_FAILED"].includes(row.triage_status)) return [];
+    return [{ symbol, name: clean(row.company), sector: clean(row.sector), rank: number(row.screening_rank),
+      status: row.triage_status === "NOT_RESEARCHED" ? "Not researched" :
+        row.triage_status === "TRIAGED_SELECTED" ? "Selected for research" :
+          row.triage_status === "TRIAGE_FAILED" ? "Research assessment unavailable" : "Screened",
+      reason: clean(row.screening_reason), sources: list(row.source_ids).map(id => sources.get(id)).filter(Boolean).slice(0, 5) }];
+  });
+  const records = Object.entries(data.investment_records ?? {}).flatMap(([symbol, row]) => {
+    if (!ticker(symbol) || row?.ticker !== symbol || row?.snapshot_id !== data.snapshot_id || !data.snapshot_id) return [];
+    const researched = row.status === "RESEARCHED";
+    const item = funnel.find(entry => entry.symbol === symbol);
+    const quant = researched && row.actionable === true && number(row.base_target) !== null;
+    const verdicts = ["BUY","SELL","HOLD / WATCH","HOLD","WATCH","NEUTRAL","AVOID / REDUCE","AVOID","REDUCE"];
+    return [{ symbol, name: item?.name ?? "", sector: item?.sector ?? "", status: researched ? "Research record" : "Not researched",
+      verdict: quant && verdicts.includes(row.verdict) ? row.verdict : "",
+      base: quant ? number(row.base_target) : null, bear: quant ? number(row.bear_target) : null,
+      bull: quant ? number(row.bull_target) : null, upside: quant ? number(row.base_return_pct) : null,
+      targetDate: quant ? date(row.target_date) : "", quote: null }];
+  }).sort((a,b) => Number(b.base !== null) - Number(a.base !== null) || a.symbol.localeCompare(b.symbol));
+  const counts = data.research_funnel_counts ?? {};
+  return { records, funnel, classified: number(data.universe_definitions?.classified_research_universe),
+    eligible: number(data.universe_definitions?.screening_eligible_universe),
+    shortlisted: number(counts.screened), jobs: number(counts.company_jobs),
+    validated: number(counts.validated_recommendations), quantified: records.filter(row => row.base !== null).length };
+}
+
+export function mergeNative(current, native) {
+  const asOf = time(native?.as_of);
+  if (native?.version !== 1 || !asOf || !Array.isArray(native.headlines) || !Array.isArray(native.events)) {
+    throw new Error("Unsupported native investor snapshot");
+  }
+  const combined = events(native.events).filter(row => row.time || row.day)
+    .filter(row => row.type !== "Earnings" || (row.status === "confirmed" && row.url && row.ticker));
+  const seen = new Set();
+  const deduplicated = [...combined, ...current.events].filter(row => {
+    if (!row.time && !row.day) return true;
+    const key = [row.name.toLowerCase(), row.time || row.day].join("|");
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  const quotes = new Map();
+  if (native.research_as_of === current.asOf && current.asOf) {
+    for (const row of list(native.quotes)) {
+      if (ticker(row.ticker) && date(row.date) && row.date <= current.asOf && row.close > 0 && number(row.close) !== null) {
+        quotes.set(row.ticker, { date: row.date, close: row.close });
+      }
+    }
+  }
+  return { ...current, nativeAsOf: asOf, news: headlines([...native.headlines], asOf),
+    events: deduplicated, earningsAvailable: combined.some(row => row.type === "Earnings"),
+    research: { ...current.research, records: current.research.records.map(row => ({ ...row, quote: quotes.get(row.symbol) ?? null })) } };
 }
 
 export function project(data, publication = {}) {
@@ -150,7 +234,7 @@ export function project(data, publication = {}) {
     macro: strings(data.macro_analysis), outlook: strings(data.multi_asset),
     markets: markets(data.macro_source_snapshot?.series, date(dates.latest_macro_date) || asOf, sources),
     sectors: sectors(data.sectors), flows: strings(data.flows_breadth), positioning: strings(data.positioning),
-    news: headlines(data.headlines), ideas: ideas(data, sources),
+    news: headlines(data.headlines), ideas: ideas(data, sources), research: coverage(data, sources), nativeAsOf: "", earningsAvailable: false,
     watchlist: list(data.watchlist).map(row => ticker(row?.ticker)).filter(Boolean),
     risks: strings(data.risks), riskBands: risks.not_a_directional_forecast === true && risks.forecast_lifecycle === "PROSPECTIVE"
       ? { annual: number(risks.annualized_volatility_pct), fiveDay: number(risks.five_session_one_sigma_pct) } : null,

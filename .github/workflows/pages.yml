@@ -16,28 +16,37 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build public runtime configuration
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Test investor data adapter
+        run: node --test tests/investor-data.test.mjs
+      - name: Build allowlisted investor artifact
         env:
           MARKET_API_BASE_URL: ${{ vars.MARKET_API_BASE_URL }}
+          INVESTOR_NATIVE_DATA_URL: ${{ vars.INVESTOR_NATIVE_DATA_URL }}
+          INVESTOR_NATIVE_DATA_TOKEN: ${{ secrets.INVESTOR_NATIVE_DATA_TOKEN }}
+          INVESTOR_REQUIRE_NATIVE: '1'
         shell: bash
         run: |
-          if [ -z "${MARKET_API_BASE_URL:-}" ]; then
-            echo "::error title=Missing GitHub Actions variable::MARKET_API_BASE_URL is not configured for this repository. Add it under Settings > Secrets and variables > Actions > Variables."
+          if [ -z "${MARKET_API_BASE_URL:-}" ] || [ -z "${INVESTOR_NATIVE_DATA_URL:-}" ] || [ -z "${INVESTOR_NATIVE_DATA_TOKEN:-}" ]; then
+            echo "::error::Configure the approved public market API and native investor feed before publishing."
             exit 1
           fi
-          node scripts/build-runtime-config.mjs
+          node scripts/build-investor-preview.mjs _site
       - uses: actions/configure-pages@v5
         with:
           enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

@@ -1,12 +1,40 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildData } from "./investor-data.mjs";
+import { buildData, mergeNative } from "./investor-data.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-if (process.argv.length !== 3) throw new Error("Usage: node scripts/build-investor-preview.mjs NEW_OUTPUT_DIRECTORY");
+if (![3, 4].includes(process.argv.length)) {
+  throw new Error("Usage: node scripts/build-investor-preview.mjs NEW_OUTPUT_DIRECTORY [NATIVE_INPUT_JSON]");
+}
 const output = path.resolve(process.argv[2]);
 const data = buildData(path.join(root, "data"));
+const nativeUrl = process.env.INVESTOR_NATIVE_DATA_URL;
+if (process.argv[3] && nativeUrl) throw new Error("Choose one native data source");
+let native;
+if (process.argv[3]) native = JSON.parse(fs.readFileSync(process.argv[3], "utf8"));
+if (nativeUrl) {
+  const url = new URL(nativeUrl);
+  if (url.protocol !== "https:" || url.username || url.password || url.search || url.hash) {
+    throw new Error("Native data URL must be HTTPS without embedded credentials");
+  }
+  const token = process.env.INVESTOR_NATIVE_DATA_TOKEN;
+  if (!token) throw new Error("Native data handoff requires the approved read token");
+  const response = await fetch(url, {
+    redirect: "error", signal: AbortSignal.timeout(10000),
+    headers: { Accept: "application/json", Authorization: `Bearer ${token}` }
+  });
+  if (!response.ok) throw new Error("Native data download failed");
+  native = await response.json();
+}
+if (native) data.current = mergeNative(data.current, native);
+if (process.env.INVESTOR_REQUIRE_NATIVE === "1") {
+  const age = Date.now() - Date.parse(data.current.nativeAsOf);
+  if (!(age >= -300000 && age <= 48 * 3600000) || !data.current.news.length ||
+      !data.current.events.some(event => event.type === "Economic release")) {
+    throw new Error("Production artifact requires a fresh native news and economic snapshot");
+  }
+}
 const configuredApi = process.env.MARKET_API_BASE_URL;
 let api = "";
 if (configuredApi) {
@@ -28,4 +56,10 @@ for (const asset of assets) {
 }
 fs.writeFileSync(path.join(output, "investor-data.json"), JSON.stringify(data) + "\n");
 fs.writeFileSync(path.join(output, "config.js"), `window.MARKET_DASHBOARD_CONFIG = Object.freeze({ marketApiBaseUrl: ${JSON.stringify(api)} });\n`);
+fs.writeFileSync(path.join(output, ".nojekyll"), "");
+const expected = [...assets, ".nojekyll", "config.js", "investor-data.json"].sort();
+const actual = fs.readdirSync(output, { recursive: true, withFileTypes: true }).filter(item => item.isFile())
+  .map(item => path.relative(output, path.join(item.parentPath, item.name)).replaceAll(path.sep, "/")).sort();
+if (JSON.stringify(expected) !== JSON.stringify(actual)) throw new Error("Unexpected public asset inventory");
 console.log(`Investor preview built with ${data.current.markets.filter(row => row.value !== null).length} market observations, ${data.current.sectors.length} sectors and ${data.archive.length} archived reports.`);
+console.log(`Native coverage: ${data.current.news.length} headlines, ${data.current.events.filter(event => event.type === "Economic release").length} economic events, ${data.current.events.filter(event => event.type === "Earnings").length} earnings events.`);

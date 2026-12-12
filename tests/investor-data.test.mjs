@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
-import { buildData, date, project, releasePath } from "../scripts/investor-data.mjs";
+import { buildData, date, mergeNative, project, releasePath } from "../scripts/investor-data.mjs";
 
 test("rejects invalid calendar dates and unsafe pointer paths", () => {
   assert.equal(date("2026-02-30"), "");
@@ -88,4 +88,62 @@ test("builds an investor edition from the actual selected release and published 
   assert.ok(bundle.archive.length);
   const output = JSON.stringify(bundle);
   assert.doesNotMatch(output, /"(?:snapshot_id|stage_records|lineage|research_funnel|ai_meta|macro_quality|qc_status)"|[a-z]:\\\\Users|\/workspace\/DB_builder/i);
+});
+
+test("native headlines exclude stale articles and deduplicate syndicated versions", () => {
+  const title = "Central banks monitor global price pressures ahead of policy decision";
+  const feed = mergeNative(project({}), { version: 1, as_of: "2026-12-12T12:00:00Z", events: [],
+    headlines: [
+      { headline: title, published_at: "2026-12-12T09:00:00Z", url: "https://issuer.example/news/a",
+        relevance: 9, topics: ["central bank"], tickers: ["ABCD"], sentiment: "negative", impact: 75 },
+      { headline: title + " today", published_at: "2026-12-12T10:00:00Z", url: "https://wire.example/news/b", relevance: 7 },
+      { headline: "An expired article", published_at: "2026-12-09T10:00:00Z", url: "https://wire.example/news/c", relevance: 100 }
+    ] });
+  assert.equal(feed.news.length, 1);
+  assert.deepEqual(feed.news[0].assets, ["ABCD"]);
+  assert.equal(feed.news[0].category, "Central banks");
+  assert.equal(feed.news[0].impact, 75);
+  assert.equal(feed.news[0].sentiment, "negative");
+});
+
+test("economic dates retain status and earnings require confirmed source evidence", () => {
+  const feed = mergeNative(project({ catalysts: [{ event: "Investigate rates", date: "TBD" }] }),
+    { version: 1, as_of: "2026-12-12T12:00:00Z", headlines: [], events: [
+      { type: "Economic release", event: "CPI", timestamp: "2026-12-15T13:30:00Z", status: "tentative",
+        source: "Agency", indicators: ["CPIAUCSL"], raw_payload: { manifest: "private" } },
+      { type: "Earnings", ticker: "ABCD", event: "ABCD earnings", date: "2026-12-21", status: "unconfirmed" },
+      { type: "Earnings", ticker: "EFGH", event: "EFGH earnings", date: "2026-12-22", status: "confirmed",
+        url: "https://issuer.example/events/earnings" }
+    ] });
+  assert.equal(feed.events.length, 3);
+  assert.equal(feed.events[0].status, "tentative");
+  assert.deepEqual(feed.events[0].indicators, ["CPIAUCSL"]);
+  assert.equal(feed.events[1].ticker, "EFGH");
+  assert.equal(feed.events[1].time, "");
+  assert.equal(feed.earningsAvailable, true);
+  assert.doesNotMatch(JSON.stringify(feed), /raw_payload|private|ABCD/);
+});
+
+test("a research BUY is explicitly separate from published ideas and not-researched verdicts are withheld", () => {
+  const report = project({ snapshot_id: "example", ai_meta: { source_dates: { latest_equity_date: "2026-12-11" } },
+    research_funnel_counts: { validated_recommendations: 0 }, research_funnel: [
+      { ticker: "ABCD", triage_status: "TRIAGED_SELECTED", sector: "Information Technology" },
+      { ticker: "EFGH", triage_status: "NOT_RESEARCHED", sector: "Utilities" }
+    ], investment_records: {
+      ABCD: { ticker: "ABCD", snapshot_id: "example", status: "RESEARCHED", verdict: "BUY",
+        actionable: true, bear_target: 8, base_target: 13, bull_target: 17 },
+      EFGH: { ticker: "EFGH", snapshot_id: "example", status: "NOT_RESEARCHED", verdict: "BUY",
+        actionable: true, base_target: 90 }
+    }
+  });
+  const bundle = mergeNative(report, { version: 1, as_of: "2026-12-12T12:00:00Z", headlines: [], events: [],
+    research_as_of: "2026-12-11", quotes: [{ ticker: "ABCD", date: "2026-12-11", close: 10.5 },
+      { ticker: "EFGH", date: "2026-12-12", close: 70 }] });
+  assert.equal(bundle.ideas.length, 0);
+  assert.equal(bundle.research.validated, 0);
+  assert.equal(bundle.research.quantified, 1);
+  assert.deepEqual(bundle.research.records.map(row => [row.verdict, row.bear, row.base, row.bull, row.quote?.date]), [
+    ["BUY", 8, 13, 17, "2026-12-11"], ["", null, null, null, undefined]
+  ]);
+  assert.equal(bundle.research.records[0].upside, null);
 });

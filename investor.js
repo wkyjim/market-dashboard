@@ -20,7 +20,8 @@ const nav = { overview: "Overview", news: "News & Catalysts", markets: "Global M
   calendar: "Calendar", equity: "Equity Research", archive: "Research Archive" };
 const aliases = { "cross-asset": "markets", "short-positioning": "risk", report: "overview", explorer: "equity" };
 const state = { group: "", symbol: "^GSPC", chartPeriod: "90", sectorPeriod: "20", sector: "",
-  ideaFilter: "", newsFilter: "", timezone: "Asia/Hong_Kong", window: "week", symbolFilter: "", sort: {} };
+  ideaFilter: "", opportunityView: "published", newsFilter: "", newsQuery: "", timezone: "Asia/Hong_Kong",
+  window: "week", eventType: "", importance: "", symbolFilter: "", sort: {} };
 let payload;
 let loaded = false;
 
@@ -43,6 +44,12 @@ function calendarBounds(today, range) {
   if (range === "tomorrow") return [shiftDay(today, 1), shiftDay(today, 1)];
   if (range === "week") return [shiftDay(today, -fromMonday), shiftDay(today, 6 - fromMonday)];
   if (range === "next") return [shiftDay(today, 7 - fromMonday), shiftDay(today, 13 - fromMonday)];
+  if (range === "calendarMonth") {
+    const first = today.slice(0, 7) + "-01";
+    const end = new Date(first + "T00:00:00Z");
+    end.setUTCMonth(end.getUTCMonth() + 1, 0);
+    return [first, end.toISOString().slice(0, 10)];
+  }
   return [today, shiftDay(today, 29)];
 }
 
@@ -105,20 +112,24 @@ function sectorHeat(items, period, interactive) {
 
 function eventRows(rows) {
   if (!rows.length) return empty("No dated events in this window.");
-  return sortable("events", "Event times in the selected timezone. Date-only events retain the published date.", [
+  return sortable("events", "Time uses the selected timezone. Date-only events retain the source date.", [
     "Date / time", "Event", "Country", "Importance", "Status", "Actual", "Consensus", "Previous"
   ], rows.map(row => [
     [row.time || row.day, escape(row.time ? dateTime(row.time, state.timezone) : row.day + " · Time unavailable")],
     [row.name, `${link(row.url, row.name)}<div class="fine">${escape([row.type, row.ticker, row.timing].filter(Boolean).join(" · "))}</div>
+    <div class="fine">${escape([row.source, ...row.indicators].filter(Boolean).join(" · "))}</div>
     ${row.implication ? `<div class="fine">${escape(row.implication)}</div>` : ""}
     ${row.eps != null || row.revenue != null ? `<div class="fine">EPS consensus ${fmt(row.eps)} · Revenue consensus ${fmt(row.revenue)}</div>` : ""}`],
-    [row.country || null], [row.importance || null], [row.status || null, text(row.status, "Unconfirmed")],
+    [row.country || null], [row.importance || null], [row.status || null, text(({ tentative: "Tentative · rule-based", scheduled: "Scheduled",
+      confirmed: "Confirmed", unconfirmed: "Unconfirmed" })[row.status], "Unconfirmed")],
     ...[row.actual, row.consensus, row.previous].map(value => [value, value == null ? "—" : fmt(value) + " " + escape(row.unit)])
   ]));
 }
 
 function watchlist(rows) {
-  return rows.length ? `<ul class="text-list">${rows.map(row => `<li>${escape(row.name)}${row.implication ? ` <span class="fine">· ${escape(row.implication)}</span>` : ""}</li>`).join("")}</ul>` : empty();
+  return rows.length ? `<ul class="text-list">${rows.map(row => `<li>${link(row.url, row.name)}
+    ${row.time || row.day ? `<span class="fine"> · ${escape(row.time ? dateTime(row.time, state.timezone) : row.day)}${row.status === "tentative" ? " · Tentative" : ""}</span>` : ""}
+    ${row.implication ? ` <span class="fine">· ${escape(row.implication)}</span>` : ""}</li>`).join("")}</ul>` : empty();
 }
 
 function pickEvents(rows, start, end) {
@@ -132,10 +143,20 @@ function newsCards(rows) {
   return rows.length ? `<div class="cards">${rows.map(row =>
     `<article class="panel"><p class="kicker">${text(row.category, "Market news")}</p>
     <h3>${link(row.url, row.title)}</h3><p class="fine">${escape(row.source)} · ${escape(dateTime(row.timestamp))} HKT</p>
-    ${row.summary ? `<p>${escape(row.summary)}</p>` : ""}
+    ${row.summary.length > 360 ? details("Read summary", `<p>${escape(row.summary)}</p>`) :
+      row.summary ? `<p>${escape(row.summary)}</p>` : ""}
     ${row.implication ? `<p class="fine">Research implication · ${escape(row.implication)}</p>` : ""}
-    ${row.assets.length ? `<p class="fine">${escape(row.assets.join(" · "))}</p>` : ""}</article>`).join("")}</div>`
-    : empty("No verified headline feed was included in this research edition.");
+    ${row.impact != null || row.sentiment ? `<p class="fine">Research classification · ${escape([
+      row.sentiment, row.impact == null ? "" : "impact " + fmt(row.impact, 0) + "/100"
+    ].filter(Boolean).join(" · "))}</p>` : ""}
+    ${[row.assets, row.sectors, row.topics].filter(items => items.length).map(items => `<p class="fine">${escape(items.join(" · "))}</p>`).join("")}</article>`).join("")}</div>`
+    : empty("No recent sourced headlines match this view.");
+}
+
+function recentNews(data) {
+  const cutoff = Date.now();
+  return data.news.filter(row => Date.parse(row.timestamp) >= cutoff - 48 * 3600000 &&
+    Date.parse(row.timestamp) <= cutoff + 300000);
 }
 
 function ideaCards(rows) {
@@ -156,6 +177,7 @@ function fullResearch(data) {
     ${details("Macro analysis", list(data.macro))}
     ${details("Cross-asset outlook", list(data.outlook))}
     ${details("Risks and monitoring", list(data.risks))}
+    ${details("Undated research catalysts", watchlist(data.events.filter(row => !row.time && !row.day)))}
     ${details("Research sources", data.sources.length ? `<ul class="text-list">${data.sources.map(source =>
       `<li>${link(source.url, source.name)}</li>`).join("")}</ul>` : empty())}
     <p class="fine">The investor edition includes the available published research sections.</p></div>`;
@@ -165,7 +187,8 @@ function overview(data) {
   const featured = ["^GSPC", "^IXIC", "^VIX", "US10YT_CMT", "CL=F", "BTC-USD"].map(symbol =>
     data.markets.find(row => row.symbol === symbol)).filter(Boolean);
   const now = new Date(), today = localDay(now, state.timezone);
-  const sevenDays = pickEvents(data.events, today, shiftDay(today, 6));
+  const upcoming = data.events.filter(row => !row.time || Date.parse(row.time) >= +now);
+  const sevenDays = pickEvents(upcoming, today, shiftDay(today, 6));
   const nextDay = sevenDays.filter(row => row.time && Date.parse(row.time) >= +now && Date.parse(row.time) <= +now + 86400000);
   const edition = Date.parse(data.asOf + "T00:00:00Z");
   const old = Number.isFinite(edition) && +now - edition > 4 * 86400000;
@@ -185,9 +208,9 @@ function overview(data) {
     ${section("Sectors & flows", `<p class="fine">20-session performance relative to SPY, in percentage points ${data.asOf ? "· " + escape(data.asOf) : ""}</p>${sectorHeat(data.sectors, "20", false)}`, '<a href="#sectors">Sector drill-down →</a>')}
     <div class="grid section"><article class="panel"><h2>Investment opportunities</h2>${ideaCards(data.ideas.filter(row => row.actionable).slice(0, 3))}<a href="#opportunities">View opportunities and watchlist →</a></article>
     <article class="panel"><h2>Key risks</h2>${list(data.risks.slice(0, 3))}</article></div>
-    ${section("Latest headlines", newsCards(data.news.slice(0, 8)), '<a href="#news">News &amp; catalysts →</a>')}
+    ${section("Latest headlines", newsCards(recentNews(data).slice(0, 8)), '<a href="#news">News &amp; catalysts →</a>')}
     <div class="grid section"><article class="panel"><h2>Upcoming catalysts</h2><h3>Next 24 hours</h3>${watchlist(nextDay)}
-    <h3>Next seven days</h3>${watchlist(sevenDays)}<a href="#calendar">Open calendar →</a></article>
+    <h3>Next seven days</h3>${watchlist(sevenDays.slice(0, 7))}<a href="#calendar">Open calendar →</a></article>
     <article class="panel"><h2>Cross-asset outlook</h2>${list(data.outlook)}</article></div>
     ${section("Market scenarios", scenarioSection(data))}
     <div class="section" id="daily-research">${fullResearch(data)}</div>`;
@@ -221,7 +244,7 @@ function sectorPage(data) {
   const active = data.sectors.find(row => row.name === state.sector) ?? data.sectors[0];
   if (active) state.sector = active.name;
   const period = state.sectorPeriod;
-  return head("Sectors & Flows", "Compare GICS sectors with SPY and explore the drivers behind relative performance.") +
+  return head("Sectors & Flows", "Compare sector ETF performance proxies with SPY. Reported fundamentals describe sector constituents.") +
     `<div class="toolbar"><label>Return window<select data-state="sectorPeriod">${[1, 5, 20, 60].map(days =>
       option(days, days + (days === 1 ? " session" : " sessions"), period)).join("")}</select></label></div>
     <div class="panel"><h2>Sector rotation</h2><p class="fine">Returns relative to SPY, in percentage points.</p>
@@ -246,7 +269,34 @@ function opportunitiesPage(data) {
   const choices = ["Actionable", "Research watch", "Equity", "ETF"];
   const rows = data.ideas.filter(row => !state.ideaFilter || row.kind === state.ideaFilter ||
     (row.actionable ? "Actionable" : "Research watch") === state.ideaFilter);
-  return head("Opportunities", "Investment ideas from the current research edition, with actionable records separated from research watch entries.") +
+  const research = data.research;
+  const selector = `<div class="toolbar"><label>Investment view<select data-state="opportunityView">${[
+    ["published","Published investment ideas"],["records","Research coverage and investment records"],["discovery","Discovery watchlist"]
+  ].map(([key, name]) => option(key,name,state.opportunityView)).join("")}</select></label></div>`;
+  const heading = head("Opportunities", "Published ideas, research records and screened candidates have separate eligibility.");
+  if (state.opportunityView === "records") {
+    const counts = [
+      ["Classified", research.classified], ["Eligible", research.eligible], ["Shortlisted", research.shortlisted],
+      ["Quantified", research.quantified], ["Research jobs", research.jobs], ["Validated ideas", research.validated]
+    ];
+    return heading + selector + `<div class="strip">${counts.map(([label,value]) =>
+      `<article class="quote"><span>${label}</span><strong>${fmt(value,0)}</strong></article>`).join("")}</div>` +
+      section("Investment records", `<div class="panel"><p class="callout">Research verdicts are unpublished evaluations. They are not validated investment recommendations.</p>
+      <p class="fine">Report · ${escape(dateTime(data.reportDate))} HKT. Market closes provide context and do not set the valuation basis.</p>
+      ${sortable("records", "Targets and return estimates are shown only when supplied by the authoritative record.", [
+        "Ticker","Sector","Status","Research verdict","Market close","Bear","Base","Bull","Base return","Target date"
+      ], research.records.map(row => [[row.symbol], [row.sector || null], [row.status], [row.verdict || null],
+        [row.quote?.close ?? null, row.quote ? `${fmt(row.quote.close)}<div class="fine">${escape(row.quote.date)}</div>` : "—"],
+        [row.bear], [row.base], [row.bull], [row.upside, move(row.upside)], [row.targetDate || null]]))}</div>`);
+  }
+  if (state.opportunityView === "discovery") {
+    return heading + selector + section("Discovery watchlist", `<div class="panel"><p class="fine">Screening and selection are research stages. They do not imply a rating.</p>
+      ${sortable("funnel","Screened candidates in the current report.", ["Rank","Ticker","Company","Sector","Research status","Screening rationale"],
+        research.funnel.map(row => [[row.rank],[row.symbol],[row.name],[row.sector],[row.status],
+          [row.reason, `${text(row.reason,"—")}${row.sources.length ? `<div class="fine">${row.sources.map(source => link(source.url,source.name)).join(" · ")}</div>` : ""}`]]))}</div>`) +
+      section("Report watchlist", `<div class="panel">${list(data.watchlist)}</div>`);
+  }
+  return heading + selector +
     `<div class="toolbar"><label>Show<select data-state="ideaFilter">${option("", "All ideas", state.ideaFilter)}
     ${choices.map(value => option(value, value, state.ideaFilter)).join("")}</select></label></div>` +
     ideaCards(rows) + (rows.length ? section("Compare ideas", `<div class="panel">${sortable("ideas", "Approved records supply reference prices and targets.", [
@@ -269,26 +319,38 @@ function riskPage(data) {
 
 function newsPage(data) {
   const categories = ["Macro", "Central banks", "Geopolitics", "Corporate developments", "AI and technology",
-    "Cybersecurity", "Credit markets", "Energy"];
-  const rows = data.news.filter(row => !state.newsFilter || row.category.toLowerCase() === state.newsFilter.toLowerCase());
+    "Cybersecurity", "Credit markets", "Energy", "General markets"];
+  const terms = state.newsQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const rows = recentNews(data).filter(row => {
+    const metadata = [row.title, row.summary, row.source, row.category, ...row.assets, ...row.topics, ...row.sectors].join(" ").toLowerCase();
+    return (!state.newsFilter || row.category === state.newsFilter) && terms.every(term => metadata.includes(term));
+  });
   return head("News & Catalysts", "Published headlines with original sources and research implications where available.") +
-    `<div class="toolbar"><label>Topic<select data-state="newsFilter">${option("", "All topics", state.newsFilter)}${categories.map(value =>
-      option(value, value, state.newsFilter)).join("")}</select></label></div>` + newsCards(rows) +
-    section("Catalyst watchlist", `<div class="panel">${watchlist(data.events.filter(row => !row.time && !row.day))}<a href="#calendar">View dated events →</a></div>`);
+    `<form class="toolbar" data-news-search><label>Search headlines<input name="query" maxlength="100" value="${escape(state.newsQuery)}" placeholder="Headline, ticker or sector"></label>
+    <button type="submit">Search</button><label>Topic<select data-state="newsFilter">${option("", "All topics", state.newsFilter)}${categories.map(value =>
+      option(value, value, state.newsFilter)).join("")}</select></label></form>
+    <p class="fine">${fmt(rows.length,0)} recent headlines${data.nativeAsOf ? " · Updated " + escape(dateTime(data.nativeAsOf)) + " HKT" : ""}</p>` + newsCards(rows) +
+    section("Dated catalysts", `<div class="panel"><a href="#calendar">View upcoming economic releases and earnings →</a></div>`);
 }
 
 function calendarPage(data) {
   const today = localDay(new Date(), state.timezone);
   const [start, end] = calendarBounds(today, state.window);
-  return head("Calendar", "Economic releases, earnings and other market events. Dates without a published time retain their original calendar date.") +
+  const filtered = pickEvents(data.events, start, end).filter(row => (!state.eventType || row.type === state.eventType) &&
+    (!state.importance || row.importance.toLowerCase() === state.importance));
+  return head("Calendar", "Economic releases and source-backed earnings dates. Rule-based release estimates are labelled tentative.") +
     `<div class="toolbar"><label>Date window<select data-state="window">
-    ${[["today","Today"],["tomorrow","Tomorrow"],["week","This week"],["next","Next week"],["month","Next 30 days"]]
+    ${[["today","Today"],["tomorrow","Tomorrow"],["week","This week"],["next","Next week"],["calendarMonth","This month"],["month","Next 30 days"]]
       .map(([key, value]) => option(key, value, state.window)).join("")}</select></label>
     <label>Timezone<select data-state="timezone">${[["Asia/Hong_Kong","Hong Kong"],["America/New_York","New York"],["UTC","UTC"]]
-      .map(([key, value]) => option(key, value, state.timezone)).join("")}</select></label></div>
+      .map(([key, value]) => option(key, value, state.timezone)).join("")}</select></label>
+    <label>Event type<select data-state="eventType">${["","Economic release","Earnings"].map(value =>
+      option(value,value || "All events",state.eventType)).join("")}</select></label>
+    <label>Importance<select data-state="importance">${["","high","medium"].map(value =>
+      option(value,value || "Any importance",state.importance)).join("")}</select></label></div>
+    ${data.earningsAvailable ? "" : '<p class="callout">Earnings calendar unavailable. No source-backed announcement dates are in the current feed.</p>'}
     <div class="panel"><h2>${escape(start)}${end !== start ? " – " + escape(end) : ""}</h2>
-    ${eventRows(pickEvents(data.events, start, end))}</div>` +
-    section("Undated catalyst watchlist", `<div class="panel">${watchlist(data.events.filter(row => !row.time && !row.day))}</div>`);
+    ${eventRows(filtered)}</div>`;
 }
 
 function lookup(kind, label) {
@@ -403,6 +465,13 @@ function historyPoints(rows) {
 }
 
 document.addEventListener("submit", async event => {
+  if (event.target.matches("[data-news-search]")) {
+    event.preventDefault();
+    state.newsQuery = String(new FormData(event.target).get("query")).slice(0,100);
+    render();
+    $("[data-news-search] input")?.focus({ preventScroll: true });
+    return;
+  }
   const kind = event.target.dataset.lookup;
   if (!kind) return;
   event.preventDefault();
