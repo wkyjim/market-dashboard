@@ -31,6 +31,12 @@ jobs:
             echo "::error::Migrate legacy consumers and approve the historical URL cutover before publishing."
             exit 1
           fi
+      - name: Build public runtime configuration
+        env:
+          MARKET_API_BASE_URL: https://api.138.2.69.165.sslip.io
+        run: |
+          node scripts/build-runtime-config.mjs
+          cp config.js public-site/config.js
       - name: Assemble approved public-only artifact
         env:
           MARKET_API_BASE_URL: https://api.138.2.69.165.sslip.io
