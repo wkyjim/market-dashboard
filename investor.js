@@ -285,8 +285,18 @@ function flowTablePanel(table) {
     [row.flowState || null, row.flowState ? escape(row.flowState) : NA],
     [row.signalState || null, row.signalState ? escape(row.signalState) : NA]
   ]);
-  return sortable("flows",
-    "ETF flows are fund creation and redemption activity in US dollars. Flow/AUM is the fraction of assets under management. z-scores compare the daily flow/AUM ratio with its own 20- and 60-observation history. A stale row keeps its own observation date. N/A is a value the source does not carry; it is never zero.",
+  return `<p class="fine">${wholeNumber(table.coverage?.tickersMaster)} master tickers · ` +
+    `${wholeNumber(table.coverage?.tickersSupported)} with flow support · ` +
+    `${wholeNumber(table.coverage?.tickersCurrent)} current · ` +
+    `${wholeNumber(table.coverage?.tickersStale)} stale · ` +
+    `${wholeNumber(table.coverage?.tickersUnsupported)} unsupported` +
+    (table.coverage?.unsupportedTickers?.length
+      ? ` (${table.coverage.unsupportedTickers.map(escape).join(", ")})` : "") +
+    (table.windowCompleteness?.unverifiedTickers?.length
+      ? `. Unverified short lookback: ${table.windowCompleteness.unverifiedTickers.map(escape).join(", ")}`
+      : "") + `</p>` +
+    sortable("flows",
+      "ETF flows are fund creation and redemption activity in US dollars. Flow/AUM is the fraction of assets under management. z-scores compare the daily flow/AUM ratio with its own 20- and 60-observation history. A stale row keeps its own observation date. N/A is a value the source does not carry; it is never zero.",
     ["Ticker", "Observed", "Flow 1D", "Flow 20D", "Flow 60D", "Flow/AUM 1D", "Flow/AUM 20D",
       "z 20", "z 60", "Return 1D", "Return 20D", "Price", "Flow state", "Signal state"],
     rows, "wide");
