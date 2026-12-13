@@ -22,3 +22,10 @@ data/qc-results.json
 
 # Pages assembly output (written by the workflow only)
 /_site/
+
+# Private internal release tree. The Pages site is an artifact assembled from
+# public-site/ only, so these repo-root paths are never served; they must never
+# be committed into the public repository either.
+/data/releases
+/data/current-release.json
+/data/latest-report.md
