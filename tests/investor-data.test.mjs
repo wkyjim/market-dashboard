@@ -6,7 +6,8 @@ import os from "node:os";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { assertPublicBundle, buildData, byEdition, committedReleaseSource, date, editionKey,
-  mergeNative, project, PUBLIC_ARCHIVE_FIELDS, PUBLIC_CURRENT_FIELDS, releasePath } from "../scripts/investor-data.mjs";
+  FLOW_TABLE_COLUMNS, BREADTH_INDICATORS, mergeNative, mergeStructured, project,
+  PUBLIC_ARCHIVE_FIELDS, PUBLIC_CURRENT_FIELDS, releasePath } from "../scripts/investor-data.mjs";
 import { publicReportFiles } from "../scripts/public-report.mjs";
 
 test("rejects invalid calendar dates and unsafe pointer paths", () => {
@@ -85,9 +86,24 @@ test("actionable ideas require the authoritative record and consistent published
   assert.equal(project({ ...data, ideas: [{ ...idea, base_target: 175 }] }).ideas[0].actionable, false);
 });
 
-test("builds an investor edition from the actual selected release and published history", () => {
+// The approved artifact-only Pages repo no longer carries the internal release pointer or the
+// raw release tree (cleanup 7dc58a4). These internal-build tests still run in a checkout that
+// has the pointer committed; in the public repo they report an explicit skip instead of failing.
+const committedInternalSource = repo => {
+  try {
+    const source = committedReleaseSource(repo);
+    return source.files.includes("current-release.json") ? source : null;
+  } catch {
+    return null;
+  }
+};
+const SKIP_INTERNAL = "the public artifact-only repository does not carry the internal release pointer";
+
+test("builds an investor edition from the actual selected release and published history", (t) => {
   const repo = fileURLToPath(new URL("../", import.meta.url));
-  const bundle = buildData(path.join(repo, "data"), committedReleaseSource(repo));
+  const source = committedInternalSource(repo);
+  if (!source) return t.skip(SKIP_INTERNAL);
+  const bundle = buildData(path.join(repo, "data"), source);
   assert.equal(bundle.version, 1);
   assert.equal(bundle.current.sectors.length, 11);
   assert.equal(new Set(bundle.current.sectors.map(row => row.name)).size, 11);
@@ -271,9 +287,11 @@ test("D3 orders editions by publication instant and suppresses duplicate archive
   assert.ok(!json.archive.some(row => row.date === json.current.reportDate));
 });
 
-test("D3 carries a real publication instant on the current and every archived edition", () => {
+test("D3 carries a real publication instant on the current and every archived edition", (t) => {
   const repo = fileURLToPath(new URL("../", import.meta.url));
-  const bundle = buildData(path.join(repo, "data"), committedReleaseSource(repo));
+  const source = committedInternalSource(repo);
+  if (!source) return t.skip(SKIP_INTERNAL);
+  const bundle = buildData(path.join(repo, "data"), source);
   assert.equal(bundle.current.reportDate, "2026-12-12T10:54:11.221Z");
   assert.equal(bundle.current.publishedAt, "2026-12-12T11:50:50.828Z");
   assert.ok(Date.parse(bundle.current.publishedAt) > Date.parse(bundle.current.reportDate));
@@ -292,13 +310,15 @@ test("D3 carries a real publication instant on the current and every archived ed
   assert.notEqual(bundle.current.reportDate, bundle.current.publishedAt);
 });
 
-test("D4 publishes exactly the investor field allowlist and refuses anything else", () => {
+test("D4 publishes exactly the investor field allowlist and refuses anything else", (t) => {
   const allowed = new Set(PUBLIC_CURRENT_FIELDS);
   const allowedArchive = new Set(PUBLIC_ARCHIVE_FIELDS);
   assert.equal(allowed.size, PUBLIC_CURRENT_FIELDS.length);
   assert.equal(allowedArchive.size, PUBLIC_ARCHIVE_FIELDS.length);
   const repo = fileURLToPath(new URL("../", import.meta.url));
-  const bundle = buildData(path.join(repo, "data"), committedReleaseSource(repo));
+  const source = committedInternalSource(repo);
+  if (!source) return t.skip(SKIP_INTERNAL);
+  const bundle = buildData(path.join(repo, "data"), source);
   const projected = Object.keys(bundle.current).filter(key => key !== "reportPath");
   assert.deepEqual(projected.sort(), [...allowed].filter(key => key !== "reportPath").sort());
   for (const row of bundle.archive) {
@@ -317,9 +337,11 @@ test("D4 publishes exactly the investor field allowlist and refuses anything els
   assert.ok(!/[a-z]:\\/i.test(output));
 });
 
-test("D6 preserves historical data-quality caveats and withholds no edition", () => {
+test("D6 preserves historical data-quality caveats and withholds no edition", (t) => {
   const repo = fileURLToPath(new URL("../", import.meta.url));
-  const bundle = buildData(path.join(repo, "data"), committedReleaseSource(repo));
+  const source = committedInternalSource(repo);
+  if (!source) return t.skip(SKIP_INTERNAL);
+  const bundle = buildData(path.join(repo, "data"), source);
   const byDate = new Map(bundle.archive.map(row => [row.date, row]));
   const nov29 = byDate.get("2026-11-29T09:16:15.853Z");
   const dec05 = byDate.get("2026-12-05T10:34:18.015Z");
@@ -333,5 +355,205 @@ test("D6 preserves historical data-quality caveats and withholds no edition", ()
   // clean() must not scrub a material data-quality disclosure.
   assert.deepEqual(project({ risks: [nov29.risks.find(line => line.includes("provisional yfinance"))] }).risks,
     [nov29.risks.find(line => line.includes("provisional yfinance"))]);
+});
+
+// ---- Structured ETF flow / market breadth tables -------------------------------------
+const structuredFixture = () => ({
+  version: 1,
+  retrievedAt: "2026-12-13T06:11:15Z",
+  flowsTable: {
+    observationDate: "2026-12-11",
+    retrievedAt: "2026-12-13T06:11:15Z",
+    coverage: { tickersMaster: 5, tickersSupported: 3, tickersRequested: 3, tickersCurrent: 2,
+      tickersWithData: 2, tickersPublished: 3, tickersStale: 1, tickersUnsupported: 2,
+      unsupportedTickers: ["EEM", "IWM"],
+      reconciliation: { master: 5, supported: 3, current: 2, stale: 1, unsupported: 2,
+        status: "RECONCILED" },
+      signalLayerTickers: 1 },
+    windowCompleteness: { unverifiedTickers: [] },
+    zMethod: { z20: "rolling-z(dailyFlowPctAumWinsorized, window=20, minObs=10)",
+      z60: "rolling-z(dailyFlowPctAumWinsorized, window=60, minObs=30)" },
+    provenance: { flows: "public.etf_flow_features.flow_1d|flow_5d",
+      z: "public.etf_flow_features.flow_zscore_20|flow_zscore_60" },
+    omittedFields: [{ field: "marketPrice", reason: "market_price is NULL on 42 of 44 latest rows" }],
+    rows: [
+      { ticker: "QQQ", observationDate: "2026-12-11", flow1d: 1250000, flow5d: 5000000, flow20d: 12000000,
+        flow60d: 20000000, flowPctAum1d: 0.0021, flowPctAum20d: 0.0441, flowPctAum60d: 0.0547,
+        z20: -0.4773, z60: -0.4244, return1dPct: 0.1639, return20dPct: -6.2863, price: 146.69,
+        priceChangePct: 0.1639, flowState: "Buying Weakness", signalState: "inflow",
+        source: "issuer: BlackRock historical", flowMethod: "shares_delta_x_today_nav",
+        zeroFlowReason: null, dataQualityScore: 100, flowValid: true,
+        observedSessions: 237, windowComplete: { flow20d: true, flow60d: true, z20: true, z60: true },
+        calculationStatus: "COMPLETE" },
+      { ticker: "SPY", observationDate: "2026-12-11", flow1d: 0, flow5d: -1000000, flow20d: null,
+        flow60d: null, flowPctAum1d: 0, flowPctAum20d: null, flowPctAum60d: null, z20: 1.25, z60: null,
+        return1dPct: -2.93, return20dPct: -6.19, price: 703.5, priceChangePct: -2.93,
+        flowState: "Distribution", signalState: null, source: "issuer: State Street / SPDR navhist",
+        flowMethod: "shares_delta_zero_no_creation_redemption", zeroFlowReason: "NO_CREATION_REDEMPTION",
+        dataQualityScore: 100, flowValid: true,
+        observedSessions: 237, windowComplete: { flow20d: true, flow60d: true, z20: true, z60: true },
+        calculationStatus: "COMPLETE" },
+      { ticker: "TLT", observationDate: "2026-12-10", flow1d: -3300000000, flow5d: -10000000000,
+        flow20d: -2000000000, flow60d: -95000000, flowPctAum1d: -0.0044, flowPctAum20d: -0.0015,
+        flowPctAum60d: -0.0021, z20: -0.7, z60: null, return1dPct: -2.93, return20dPct: -6.19,
+        price: 703.5, priceChangePct: -2.93, flowState: "Distribution", signalState: null,
+        source: "issuer: State Street / SPDR navhist", flowMethod: "shares_delta_x_today_nav",
+        zeroFlowReason: null, dataQualityScore: 100, flowValid: true,
+        observedSessions: 236, windowComplete: { flow20d: true, flow60d: true, z20: true, z60: true },
+        calculationStatus: "COMPLETE" }
+    ]
+  },
+  breadthTable: {
+    observationDate: "2026-12-11",
+    retrievedAt: "2026-12-13T06:11:15Z",
+    universe: { constituents: 503, priceRows: 501, coveragePct: 99.6, indicatorRows50: 497,
+      indicatorRows200: 487, indicatorRows20: 501, indicatorCoveragePct: 98.81,
+      indicatorRows52wHigh: 486, indicatorRows52wLow: 486 },
+    advanceDecline: { advancers: 241, decliners: 258, advanceDeclineRatio: 0.934,
+      note: "advancers and decliners need not sum to priceRows" },
+    highsLows: { newHighs: 0, newLows: 1, pctNewHighs: 0, pctNewLows: 0.21 },
+    movingAverageParticipation: { pctAbove50d: 40.24, pctAbove200d: 49.08, above50: 200,
+      above200: 239, pctPositive20d: 22.36, positive20d: 112 },
+    index: { spxClose: 7066.1699, spxReturn20dPct: -6.93 },
+    changes: { breadth50dChange5d: -23.82, breadth50dChange20d: -29.5,
+      breadth200dChange5d: -10.76, breadth200dChange20d: -12.47 },
+    divergence: { priceBreadthDivergence: 22.57, standardizedDivergence: 0.5454,
+      negativeDivergence: false, bullishDivergence: false, bearishDivergence: false },
+    sectorBreadthStatus: "STALE", sectorBreadthObservationDate: "2026-11-09",
+    history: [{ date: "2026-12-10", pctAbove50d: 55.5 }, { date: "2026-12-11", pctAbove50d: 40.24 }]
+  }
+});
+const structuredBase = () => project({ ai_meta: { generated_at: "2026-12-12T10:54:11Z",
+  source_dates: { latest_equity_date: "2026-12-11" } } });
+
+test("structured ETF flow rows keep authoritative values, nulls and stale observation dates", () => {
+  const table = mergeStructured(structuredBase(), structuredFixture()).flowsTable;
+  assert.deepEqual(table.rows.map(row => row.ticker), ["QQQ", "SPY", "TLT"]);
+  assert.equal(table.coverage.tickersWithData, 2);
+  assert.equal(table.coverage.tickersPublished, 3);
+  assert.equal(table.coverage.status, "PARTIAL_2_OF_3");
+  assert.deepEqual(table.coverage.staleTickers, ["TLT"]);
+  assert.equal(table.coverage.tickersMaster, 5);
+  assert.equal(table.coverage.tickersSupported, 3);
+  assert.equal(table.coverage.tickersCurrent, 2);
+  assert.equal(table.coverage.tickersStale, 1);
+  assert.equal(table.coverage.tickersUnsupported, 2);
+  assert.deepEqual(table.coverage.unsupportedTickers, ["EEM", "IWM"]);
+  assert.equal(table.coverage.reconciliation.status, "RECONCILED");
+  assert.equal(table.windowCompleteness.status, "COMPLETE");
+  assert.deepEqual(table.rows[0].windowComplete,
+    { flow20d: true, flow60d: true, z20: true, z60: true });
+  assert.deepEqual(table.units, { flow: "USD", flowPctAum: "fractionOfAum", return: "percent",
+    z: "z", price: "USD" });
+  assert.equal(table.retrievedAt, "2026-12-13T06:11:15.000Z");
+  assert.ok(table.zMethod.z60.includes("minObs=30"));
+  assert.ok(table.provenance.flows.startsWith("public.etf_flow_features"));
+  const spy = table.rows.find(row => row.ticker === "SPY");
+  assert.equal(spy.flow20d, null);
+  assert.equal(spy.flowPctAum20d, null);
+  assert.equal(spy.availability.flow20d, false);
+  assert.equal(spy.signalState, null);
+  assert.equal(spy.availability.signalState, false);
+  assert.equal(spy.flow1d, 0);
+  assert.equal(spy.zeroFlowReason, "NO_CREATION_REDEMPTION");
+  const tlt = table.rows.find(row => row.ticker === "TLT");
+  assert.equal(tlt.stale, true);
+  assert.equal(tlt.observationDate, "2026-12-10");
+  assert.equal(tlt.z60, null);
+  assert.equal(tlt.availability.z60, false);
+});
+
+test("a structured table refuses unproven zeros, duplicates, bad ranges and a newer date", () => {
+  const reject = (change, pattern) => {
+    const fixture = structuredFixture();
+    change(fixture);
+    assert.throws(() => mergeStructured(structuredBase(), fixture), pattern);
+  };
+  reject(fixture => { fixture.flowsTable.rows[1].zeroFlowReason = null; }, /zero flow is not provable/);
+  reject(fixture => { fixture.flowsTable.rows.push({ ...fixture.flowsTable.rows[0] }); }, /Duplicate public flow ticker/);
+  reject(fixture => { fixture.flowsTable.rows[0].z20 = 42; }, /Out-of-range public z20/);
+  reject(fixture => { fixture.flowsTable.rows[0].flowPctAum20d = 7; }, /Out-of-range public flowPctAum20d/);
+  reject(fixture => { fixture.flowsTable.rows[0].observationDate = "2026-12-12"; }, /Invalid public flow row/);
+  reject(fixture => { fixture.flowsTable.observationDate = "2026-12-12"; }, /newer than the edition market cutoff/);
+  reject(fixture => { fixture.flowsTable.rows = []; }, /Invalid public flowsTable row count/);
+  reject(fixture => { fixture.breadthTable = null; }, /structured tables are incomplete/);
+  reject(fixture => { fixture.version = 2; }, /Unsupported structured table payload/);
+  // Coverage partition: a missing row, a duplicate key or an overlap must fail closed.
+  reject(fixture => { fixture.flowsTable.coverage.tickersMaster = 6; }, /does not reconcile/);
+  reject(fixture => { fixture.flowsTable.coverage.tickersCurrent = 3; }, /current or stale count/);
+  reject(fixture => { fixture.flowsTable.coverage.unsupportedTickers = ["EEM", "EEM"]; }, /Duplicate unsupported ticker/);
+  reject(fixture => { fixture.flowsTable.coverage.unsupportedTickers = ["EEM", "QQQ"]; }, /overlaps the published rows/);
+  // A short rolling window must be labelled unverified, never silently published as complete.
+  reject(fixture => { fixture.flowsTable.rows[0].windowComplete.z60 = false; }, /window completeness disagrees/);
+  reject(fixture => { fixture.flowsTable.rows[0].calculationStatus = "UNVERIFIED_SHORT_WINDOW"; },
+    /calculation status disagrees/);
+  reject(fixture => { fixture.flowsTable.windowCompleteness.unverifiedTickers = ["QQQ"]; },
+    /completeness disagrees with the rows/);
+  reject(fixture => { fixture.breadthTable.advanceDecline.advanceDeclineRatio = 2; }, /ratio disagrees/);
+  reject(fixture => { fixture.breadthTable.universe.priceRows = 100; }, /exceed the priced universe/);
+  // Unsafe text never reaches the payload.
+  const poisoned = structuredFixture();
+  poisoned.flowsTable.rows[0].source = "C:\\private\\run";
+  assert.equal(mergeStructured(structuredBase(), poisoned).flowsTable.rows[0].source, null);
+});
+
+test("the breadth table never fabricates an indicator the source cannot carry", () => {
+  const table = mergeStructured(structuredBase(), structuredFixture()).breadthTable;
+  assert.equal(table.movingAverageParticipation.pctAbove20dma, null);
+  assert.equal(table.breadthScore, null);
+  assert.equal(table.sectorBreadth, null);
+  assert.equal(table.availability.pctAbove20dma, false);
+  assert.equal(table.availability.breadthScore, false);
+  assert.equal(table.availability.sectorBreadth, false);
+  assert.equal(table.availability.advancers, true);
+  assert.equal(table.sectorBreadthStatus, "STALE");
+  assert.equal(table.sectorBreadthObservationDate, "2026-11-09");
+  assert.deepEqual(table.history.map(row => row.date), ["2026-12-10", "2026-12-11"]);
+  // A supplied number for a column that does not exist is discarded, never published.
+  const supplied = structuredFixture();
+  supplied.breadthTable.movingAverageParticipation.pctAbove20dma = 0.42;
+  supplied.breadthTable.breadthScore = 3;
+  supplied.breadthTable.sectorBreadth = 12.5;
+  const sanitized = mergeStructured(structuredBase(), supplied).breadthTable;
+  assert.equal(sanitized.movingAverageParticipation.pctAbove20dma, null);
+  assert.equal(sanitized.breadthScore, null);
+  assert.equal(sanitized.sectorBreadth, null);
+});
+
+test("the public pair carries both tables and prints N/A for a missing value", () => {
+  const current = mergeStructured(structuredBase(), structuredFixture());
+  const files = publicReportFiles({ version: 1, current, archive: [] });
+  const markdown = files.get("data/public-market-report.md");
+  const bundled = JSON.parse(files.get("data/public-market-report.json"));
+  assert.ok(markdown.includes("## ETF flows"));
+  assert.ok(markdown.includes("## Market breadth"));
+  assert.equal(bundled.current.flowsTable.rows.length, 3);
+  assert.equal(bundled.current.breadthTable.observationDate, "2026-12-11");
+  const cells = markdown.split("\n").filter(line => line.startsWith("| "));
+  assert.equal(cells.length, 5 + 15); // two headers + separators, 3 ETF rows, 13 indicators
+  assert.equal(cells[0].split("|").length - 2, FLOW_TABLE_COLUMNS.length);
+  const tlt = cells.find(line => line.startsWith("| TLT "));
+  assert.match(tlt, /\| N\/A \|/);
+  assert.match(tlt, /\| yes \|$/);
+  assert.ok(markdown.includes("| % above 20-day average | N/A | percent | N/A | Not reported |"));
+  assert.ok(markdown.includes("| Sector breadth | N/A | percent | 2026-11-09 | Stale |"));
+  // The AI narrative is separate from the numeric tables and still published.
+  assert.ok(Array.isArray(bundled.current.flows));
+  assert.doesNotMatch(markdown, /snapshot_id|\/workspace\/|[a-z]:\\/i);
+  // An edition without the exporter keeps both tables null rather than empty.
+  const plain = project({});
+  assert.equal(plain.flowsTable, null);
+  assert.equal(plain.breadthTable, null);
+  assert.deepEqual(mergeStructured(plain, null), { ...plain, flowsTable: null, breadthTable: null });
+});
+
+test("both table contracts publish a stable column and indicator registry", () => {
+  assert.equal(FLOW_TABLE_COLUMNS.length, 18);
+  assert.equal(BREADTH_INDICATORS.length, 13);
+  assert.equal(new Set(FLOW_TABLE_COLUMNS.map(column => column.label)).size, FLOW_TABLE_COLUMNS.length);
+  assert.equal(new Set(BREADTH_INDICATORS.map(row => row.key)).size, BREADTH_INDICATORS.length);
+  for (const column of FLOW_TABLE_COLUMNS) {
+    if (column.kind === "number") assert.ok(Number.isInteger(column.digits) && column.digits > 0);
+  }
 });
 

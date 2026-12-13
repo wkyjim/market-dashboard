@@ -1,6 +1,7 @@
 import importlib
 import json
 import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -155,7 +156,114 @@ def test_private_gate_blocks_internal_diagnostics_and_keeps_material_disclosures
     assert verifier.parse_instant("2026-12-12T11:50:50.828Z") is not None
 
 
-@pytest.mark.skipif(not (ROOT / "public-site").is_dir(), reason="accepted Phase 1B seed not present")
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is required to render the pair")
+def test_structured_tables_reconcile_and_refuse_tampering(handoff, tmp_path):
+    verifier, _ = handoff
+    payload = {
+        "version": 1,
+        "flowsTable": {
+            "observationDate": "2026-12-11", "retrievedAt": "2026-12-13T06:11:15Z",
+            "coverage": {"tickersMaster": 4, "tickersSupported": 2, "tickersRequested": 2,
+                         "tickersCurrent": 1, "tickersWithData": 1, "tickersPublished": 2,
+                         "tickersStale": 1, "tickersUnsupported": 2,
+                         "unsupportedTickers": ["EEM", "IWM"],
+                         "reconciliation": {"master": 4, "supported": 2, "current": 1,
+                                            "stale": 1, "unsupported": 2, "status": "RECONCILED"},
+                         "signalLayerTickers": 1},
+            "windowCompleteness": {"unverifiedTickers": []},
+            "zMethod": {"z20": "rolling-z(dailyFlowPctAumWinsorized, window=20, minObs=10)"},
+            "provenance": {"flows": "public.etf_flow_features.flow_1d"},
+            "rows": [
+                {"ticker": "QQQ", "observationDate": "2026-12-11", "flow1d": 1250000,
+                 "flow20d": 12000000, "flow60d": 20000000, "flowPctAum1d": 0.0021,
+                 "flowPctAum20d": 0.0441, "z20": -0.4773, "z60": -0.4244, "price": 146.69,
+                 "flowState": "Buying Weakness", "signalState": "inflow",
+                 "source": "issuer: BlackRock historical", "flowMethod": "shares_delta_x_today_nav",
+                 "zeroFlowReason": None, "observedSessions": 237,
+                 "windowComplete": {"flow20d": True, "flow60d": True, "z20": True, "z60": True},
+                 "calculationStatus": "COMPLETE"},
+                {"ticker": "SPY", "observationDate": "2026-12-10", "flow1d": 0, "flow20d": None,
+                 "flow60d": None, "flowPctAum1d": 0, "flowPctAum20d": None, "z20": 1.25,
+                 "z60": None, "price": 703.5, "flowState": "Distribution", "signalState": None,
+                 "source": "issuer: State Street / SPDR navhist",
+                 "flowMethod": "shares_delta_zero_no_creation_redemption",
+                 "zeroFlowReason": "NO_CREATION_REDEMPTION", "observedSessions": 237,
+                 "windowComplete": {"flow20d": True, "flow60d": True, "z20": True, "z60": True},
+                 "calculationStatus": "COMPLETE"},
+            ],
+        },
+        "breadthTable": {
+            "observationDate": "2026-12-11",
+            "universe": {"constituents": 503, "priceRows": 501},
+            "advanceDecline": {"advancers": 241, "decliners": 258, "advanceDeclineRatio": 0.934},
+            "highsLows": {"newHighs": 0, "newLows": 1},
+            "movingAverageParticipation": {"pctAbove50d": 40.24, "pctAbove200d": 49.08,
+                                           "pctPositive20d": 22.36},
+            "index": {"spxClose": 7066.1699, "spxReturn20dPct": -6.93},
+            "sectorBreadthStatus": "STALE", "sectorBreadthObservationDate": "2026-11-09",
+            "history": [{"date": "2026-12-11", "pctAbove50d": 40.24}],
+        },
+    }
+    payload_path = tmp_path / "payload.json"
+    payload_path.write_text(json.dumps(payload), encoding="utf-8")
+    site = tmp_path / "pair"
+    subprocess.run(["node", str(ROOT / "tests/build-public-pair.mjs"), str(payload_path), str(site)],
+                   check=True, cwd=ROOT)
+    structured = (site / verifier.STRUCTURED).read_text(encoding="utf-8")
+    markdown = (site / verifier.MARKDOWN).read_text(encoding="utf-8")
+    report = verifier.reconcile_public_report(structured, markdown)
+    assert [row["ticker"] for row in report["flowsTable"]["rows"]] == ["QQQ", "SPY"]
+    assert report["flowsTable"]["rows"][1]["z60"] is None
+    assert report["breadthTable"]["sectorBreadthStatus"] == "STALE"
+    # A missing value stays N/A in the Markdown; a printed zero is a mismatch.
+    tampered = markdown.replace("| SPY | 2026-12-10 | 0 | N/A |", "| SPY | 2026-12-10 | 0 | 0 |")
+    with pytest.raises(ValueError, match="is not N/A although the source has no value"):
+        verifier.reconcile_public_report(structured, tampered)
+    # A payload that zero-fills a missing z-score is refused even when the pair is consistent.
+    bundle = json.loads(structured)
+    bundle["current"]["flowsTable"]["rows"][1]["z60"] = 0
+    with pytest.raises(ValueError, match="flow availability disagrees"):
+        verifier.reconcile_public_report(json.dumps(bundle), tampered.replace("| 0 |", "| N/A |"))
+    # Exact coverage partition and rolling-window completeness are hard gates.
+    assert report["flowsTable"]["coverage"]["tickersMaster"] == 4
+    assert report["flowsTable"]["coverage"]["unsupportedTickers"] == ["EEM", "IWM"]
+    assert report["flowsTable"]["rows"][0]["windowComplete"]["z60"] is True
+    for mutate, message in (
+        (lambda table: table["coverage"].__setitem__("tickersMaster", 5), "does not reconcile"),
+        (lambda table: table["coverage"].__setitem__("unsupportedTickers", ["EEM", "EEM"]),
+         "Invalid public unsupported ticker list"),
+        (lambda table: table["rows"][0].__setitem__("calculationStatus", "UNVERIFIED_SHORT_WINDOW"),
+         "calculation status disagrees"),
+        (lambda table: table["rows"][0]["windowComplete"].__setitem__("z20", False),
+         "window completeness disagrees"),
+        (lambda table: table.__setitem__("windowCompleteness", {"unverifiedTickers": ["QQQ"]}),
+         "window completeness disagrees with the rows"),
+    ):
+        broken = json.loads(structured)
+        mutate(broken["current"]["flowsTable"])
+        with pytest.raises(ValueError, match=message):
+            verifier.reconcile_public_report(json.dumps(broken), markdown)
+    # A missing row (supported count higher than the published rows) is refused.
+    missing = json.loads(structured)
+    missing["current"]["flowsTable"]["rows"].pop(0)
+    with pytest.raises(ValueError, match="published row count"):
+        verifier.reconcile_public_report(json.dumps(missing), markdown)
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is required")
+def test_public_table_contract_matches_the_javascript_allowlist(handoff):
+    verifier, _ = handoff
+    out = subprocess.run(["node", str(ROOT / "tests/print-table-contract.mjs")], check=True,
+                         capture_output=True, text=True, cwd=ROOT).stdout
+    contract = json.loads(out)
+    assert contract["flow"] == [list(row) for row in verifier.FLOW_TABLE_COLUMNS]
+    assert contract["breadth"] == [[label, key, list(path), unit, kind, digits]
+                                   for label, key, path, unit, kind, digits
+                                   in verifier.BREADTH_INDICATORS]
+
+
+@pytest.mark.skipif(not (ROOT / "public-site/config.js").is_file(),
+                    reason="accepted Phase 1B seed not present")
 def test_accepted_seed_tree_keeps_every_edition_and_withholds_internal_diagnostics(handoff, tmp_path):
     _, daily = handoff
     seed = ROOT / "public-site"

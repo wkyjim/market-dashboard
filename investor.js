@@ -8,6 +8,19 @@ const move = (n, unit = "%") => Number.isFinite(n)
   ? `<span class="${direction(n)}">${n > 0 ? "+" : ""}${fmt(n)}${unit === "%" ? unit : " " + escape(unit)}</span>` : "—";
 const list = rows => rows?.length ? `<ul class="text-list">${rows.map(row => `<li>${escape(row)}</li>`).join("")}</ul>` : empty();
 const empty = (message = "No published data available.") => `<p class="empty">${escape(message)}</p>`;
+// Structured tables print N/A for a missing value. They never print 0, "-" or an
+// estimate: a null in the public JSON stays visibly absent here.
+const NA = '<span class="fine">N/A</span>';
+const fixed = (value, digits = 2) => Number.isFinite(value)
+  ? new Intl.NumberFormat("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value) : NA;
+const usd = value => Number.isFinite(value) ? "$" + fixed(value) : NA;
+const signedPercent = value => Number.isFinite(value)
+  ? `<span class="${direction(value)}">${value > 0 ? "+" : ""}${fixed(value)}%</span>` : NA;
+const signedZ = value => Number.isFinite(value)
+  ? `<span class="${direction(value)}">${value > 0 ? "+" : ""}${fixed(value)}</span>` : NA;
+const wholeNumber = value => Number.isFinite(value)
+  ? new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(value) : NA;
+const fraction = value => Number.isFinite(value) ? fixed(value, 4) : NA;
 const section = (title, contents, extra = "") => `<section class="section"><div class="section-head"><h2>${escape(title)}</h2>${extra}</div>${contents}</section>`;
 const details = (title, contents, id = "") => `<details${id ? ' id="' + id + '"' : ""}><summary>${escape(title)}</summary>${contents}</details>`;
 const head = (title, description) => `<h1>${escape(title)}</h1><p class="muted">${escape(description)}</p>`;
@@ -59,7 +72,7 @@ function dateTime(value, zone = "Asia/Hong_Kong") {
     .format(new Date(value)) : "Unavailable";
 }
 
-function sortable(id, caption, headings, rows) {
+function sortable(id, caption, headings, rows, variant = "") {
   const ordering = state.sort[id];
   const sorted = ordering ? [...rows].sort((a, b) => {
     const left = a[ordering.index][0], right = b[ordering.index][0];
@@ -67,7 +80,7 @@ function sortable(id, caption, headings, rows) {
     return ordering.direction * (typeof left === "number" && typeof right === "number"
       ? left - right : String(left).localeCompare(String(right)));
   }) : rows;
-  return `<div class="table-scroll" tabindex="0" role="region" aria-label="${escape(caption)}"><table>
+  return `<div class="table-scroll" tabindex="0" role="region" aria-label="${escape(caption)}"><table${variant ? ` class="${escape(variant)}"` : ""}>
     <caption>${escape(caption)}</caption><thead><tr>${headings.map((heading, index) =>
       `<th scope="col"${ordering?.index === index ? ` aria-sort="${ordering.direction === 1 ? "ascending" : "descending"}"` : ""}><button type="button" data-sort="${id}:${index}">${escape(heading)} ↕</button></th>`).join("")}</tr></thead>
     <tbody>${sorted.map(row => `<tr>${row.map(([value, html]) => `<td${typeof value === "number" ? ' class="numeric"' : ""}>${html ?? escape(value ?? "—")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
@@ -248,6 +261,98 @@ function marketsPage(data) {
     section("Cross-asset research", `<div class="panel">${list(data.outlook)}</div>`);
 }
 
+// Structured ETF flow and market breadth tables. Both render N/A for a missing value and
+// keep the narrative flow commentary below them untouched.
+function flowTablePanel(table) {
+  if (!table?.rows?.length) {
+    return empty("Structured ETF flow data is unavailable in this edition.");
+  }
+  const rows = table.rows.map(row => [
+    [row.ticker, `<strong>${escape(row.ticker)}</strong>${row.stale ? ' <span class="badge stale">Stale</span>' : ""}` +
+      (row.name && row.name !== row.ticker ? `<div class="fine">${escape(row.name)}</div>` : "") +
+      (row.source ? `<div class="fine">${escape(row.source)}</div>` : "")],
+    [row.observationDate],
+    [row.flow1d, usd(row.flow1d)],
+    [row.flow20d, usd(row.flow20d)],
+    [row.flow60d, usd(row.flow60d)],
+    [row.flowPctAum1d, fraction(row.flowPctAum1d)],
+    [row.flowPctAum20d, fraction(row.flowPctAum20d)],
+    [row.z20, signedZ(row.z20)],
+    [row.z60, signedZ(row.z60)],
+    [row.return1dPct, signedPercent(row.return1dPct)],
+    [row.return20dPct, signedPercent(row.return20dPct)],
+    [row.price, usd(row.price)],
+    [row.flowState || null, row.flowState ? escape(row.flowState) : NA],
+    [row.signalState || null, row.signalState ? escape(row.signalState) : NA]
+  ]);
+  return sortable("flows",
+    "ETF flows are fund creation and redemption activity in US dollars. Flow/AUM is the fraction of assets under management. z-scores compare the daily flow/AUM ratio with its own 20- and 60-observation history. A stale row keeps its own observation date. N/A is a value the source does not carry; it is never zero.",
+    ["Ticker", "Observed", "Flow 1D", "Flow 20D", "Flow 60D", "Flow/AUM 1D", "Flow/AUM 20D",
+      "z 20", "z 60", "Return 1D", "Return 20D", "Price", "Flow state", "Signal state"],
+    rows, "wide");
+}
+
+function breadthTablePanel(table) {
+  if (!table?.observationDate) return empty("Structured market breadth data is unavailable in this edition.");
+  const pick = path => path.reduce((node, key) => (node && typeof node === "object" ? node[key] : null), table);
+  const sectorObserved = table.sectorBreadthObservationDate || "N/A";
+  const sectorStatus = table.sectorBreadthStatus === "STALE" ? "Stale" : "Not published";
+  const percent = value => Number.isFinite(value) ? fixed(value, 2) + "%" : NA;
+  const ratio = value => Number.isFinite(value) ? fixed(value, 3) : NA;
+  const score = value => Number.isFinite(value) ? fixed(value, 2) : NA;
+  const indicators = [
+    ["Advancers", pick(["advanceDecline", "advancers"]), "count", wholeNumber],
+    ["Decliners", pick(["advanceDecline", "decliners"]), "count", wholeNumber],
+    ["Advance/decline ratio", pick(["advanceDecline", "advanceDeclineRatio"]), "ratio", ratio],
+    ["New 52-week highs", pick(["highsLows", "newHighs"]), "count", wholeNumber],
+    ["New 52-week lows", pick(["highsLows", "newLows"]), "count", wholeNumber],
+    ["% above 50-day average", pick(["movingAverageParticipation", "pctAbove50d"]), "percent", percent],
+    ["% above 200-day average", pick(["movingAverageParticipation", "pctAbove200d"]), "percent", percent],
+    ["% up over 20 sessions", pick(["movingAverageParticipation", "pctPositive20d"]), "percent", percent],
+    ["% above 20-day average", pick(["movingAverageParticipation", "pctAbove20dma"]), "percent", percent],
+    ["Breadth score", table.breadthScore, "score", score],
+    ["S&P 500 close", pick(["index", "spxClose"]), "USD", usd],
+    ["S&P 500 20-session return", pick(["index", "spxReturn20dPct"]), "percent", signedPercent],
+    ["Sector breadth", table.sectorBreadth, "percent", percent]
+  ];
+  const rows = indicators.map(([label, value, unit, format]) => {
+    const available = Number.isFinite(value);
+    const sector = label === "Sector breadth";
+    const observed = available ? table.observationDate : sector ? sectorObserved : "N/A";
+    const status = available ? "Available" : sector ? sectorStatus : "Not reported";
+    return [[label], [available ? value : null, available ? format(value) : NA], [unit],
+      [observed], [status]];
+  });
+  const history = (table.history || []).filter(point => Number.isFinite(point.pctAbove50d));
+  const visual = history.length >= 2
+    ? `<p class="fine">Share of constituents above their 50-day average, ${history.length} sessions to ${escape(table.observationDate)}</p>` +
+      chart({ name: "S&P 500 constituents above the 50-day average", unit: "%",
+        points: history.map(point => [point.date, point.pctAbove50d]) }, 30, true)
+    : "";
+  return sortable("breadth",
+    "Market breadth describes participation across S&P 500 constituents. An indicator the source does not carry, or one observed on an older session, is labelled unavailable or stale; no value is inferred or zero-filled.",
+    ["Indicator", "Value", "Unit", "Observed", "Status"], rows) + visual;
+}
+
+const flowCommentary = data => data.flows?.length
+  ? list(data.flows)
+  : empty("No flow commentary was published in this edition.");
+
+function flowsBreadthSection(data) {
+  const flows = data.flowsTable, breadth = data.breadthTable;
+  const coverage = flows?.coverage;
+  const summary = coverage
+    ? `<p class="fine">ETF flow observation ${escape(flows.observationDate)} · ${wholeNumber(coverage.tickersWithData)} of ${wholeNumber(coverage.tickersRequested)} tracked tickers observed that session · ${wholeNumber(coverage.tickersPublished)} rows published, including ${wholeNumber(coverage.staleTickers.length)} stale rows kept at their own date · signal layer ${wholeNumber(coverage.signalLayerTickers)} tickers.</p>`
+    : `<p class="fine">Flows ${text(data.flowsDate)} · Breadth ${text(data.breadthDate)}. ETF flows describe fund activity. Breadth describes participation across stocks.</p>`;
+  const breadthLine = breadth?.observationDate
+    ? `<p class="fine">Breadth observation ${escape(breadth.observationDate)} · ${wholeNumber(breadth.universe.constituents)} constituents · ${wholeNumber(breadth.universe.priceRows)} priced rows.</p>`
+    : `<p class="fine">Market breadth is unavailable in this edition.</p>`;
+  return `${summary}
+    <div class="panel"><h2>ETF flows</h2>${flowTablePanel(flows)}<p class="fine">Flow is in US dollars. Flow/AUM is a fraction of assets under management. A zero flow is shown only when the source proves no creation or redemption.</p></div>
+    <div class="panel"><h2>Market breadth</h2>${breadthLine}${breadthTablePanel(breadth)}</div>
+    <div class="panel"><h2>Published flow and breadth commentary</h2>${flowCommentary(data)}</div>`;
+}
+
 function sectorPage(data) {
   const active = data.sectors.find(row => row.name === state.sector) ?? data.sectors[0];
   if (active) state.sector = active.name;
@@ -270,7 +375,7 @@ function sectorPage(data) {
       [row.intervals[period].relative, move(row.intervals[period].relative, "pp")],
       ...[row.revenueGrowth, row.earningsGrowth, row.operatingMargin].map(n => [n, n == null ? "—" : fmt(n) + "%"])
     ]))}</div>`) +
-    section("ETF flows and breadth", `<div class="panel"><p class="fine">Flows ${text(data.flowsDate)} · Breadth ${text(data.breadthDate)}. ETF flows describe fund activity. Breadth describes participation across stocks.</p>${list(data.flows)}</div>`);
+    section("ETF flows and breadth", flowsBreadthSection(data));
 }
 
 function opportunitiesPage(data) {

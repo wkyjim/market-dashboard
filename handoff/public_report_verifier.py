@@ -1,4 +1,10 @@
-"""Review-only consumer contract for the staged public report pair."""
+"""Review-only consumer contract for the staged public report pair.
+
+The pair is the public Markdown/JSON edition. It also reconciles the structured ETF flow
+and market breadth tables: every printed cell must equal the payload value at its printed
+precision, a null must print as N/A, and an indicator the source cannot carry must stay
+null with an explicit availability status.
+"""
 
 import hashlib
 import json
@@ -16,10 +22,63 @@ CURRENT_FIELDS = frozenset({
     "regime", "brief", "macro", "outlook", "markets", "sectors", "flows", "positioning",
     "news", "ideas", "research", "nativeAsOf", "earningsAvailable", "watchlist", "risks",
     "riskBands", "events", "scenarioReason", "scenarios", "sources", "reportPath",
+    "flowsTable", "breadthTable",
 })
 ARCHIVE_FIELDS = frozenset({
     "date", "publishedAt", "asOf", "regime", "brief", "macro", "outlook", "risks", "reportPath",
 })
+
+# Structured table contract. These mirror scripts/investor-data.mjs
+# (FLOW_TABLE_COLUMNS / BREADTH_INDICATORS); tests/test_public_report_handoff.py compares
+# both sides with tests/print-table-contract.mjs so drift fails the gate closed.
+FLOW_TABLE_COLUMNS = (
+    ("Ticker", "ticker", "text", 0),
+    ("Observed", "observationDate", "text", 0),
+    ("Flow 1D (USD)", "flow1d", "number", 2),
+    ("Flow 5D (USD)", "flow5d", "number", 2),
+    ("Flow 20D (USD)", "flow20d", "number", 2),
+    ("Flow 60D (USD)", "flow60d", "number", 2),
+    ("Flow/AUM 1D", "flowPctAum1d", "number", 4),
+    ("Flow/AUM 20D", "flowPctAum20d", "number", 4),
+    ("z 20", "z20", "number", 2),
+    ("z 60", "z60", "number", 2),
+    ("Return 1D %", "return1dPct", "number", 2),
+    ("Return 20D %", "return20dPct", "number", 2),
+    ("Price (USD)", "price", "number", 2),
+    ("Price 1D %", "priceChangePct", "number", 2),
+    ("Flow state", "flowState", "text", 0),
+    ("Signal state", "signalState", "text", 0),
+    ("Source", "source", "text", 0),
+    ("Stale", "stale", "flag", 0),
+)
+BREADTH_INDICATORS = (
+    ("Advancers", "advancers", ("advanceDecline", "advancers"), "count", "count", 0),
+    ("Decliners", "decliners", ("advanceDecline", "decliners"), "count", "count", 0),
+    ("Advance/decline ratio", "advanceDeclineRatio", ("advanceDecline", "advanceDeclineRatio"), "ratio", "number", 3),
+    ("New 52-week highs", "newHighs", ("highsLows", "newHighs"), "count", "count", 0),
+    ("New 52-week lows", "newLows", ("highsLows", "newLows"), "count", "count", 0),
+    ("% above 50-day average", "pctAbove50d", ("movingAverageParticipation", "pctAbove50d"), "percent", "number", 2),
+    ("% above 200-day average", "pctAbove200d", ("movingAverageParticipation", "pctAbove200d"), "percent", "number", 2),
+    ("% up over 20 sessions", "pctPositive20d", ("movingAverageParticipation", "pctPositive20d"), "percent", "number", 2),
+    ("% above 20-day average", "pctAbove20dma", ("movingAverageParticipation", "pctAbove20dma"), "percent", "number", 2),
+    ("Breadth score", "breadthScore", ("breadthScore",), "score", "number", 2),
+    ("S&P 500 close", "spxClose", ("index", "spxClose"), "USD", "number", 2),
+    ("S&P 500 20-session return", "spxReturn20dPct", ("index", "spxReturn20dPct"), "percent", "number", 2),
+    ("Sector breadth", "sectorBreadth", ("sectorBreadth",), "percent", "number", 2),
+)
+# Indicators the source schema does not carry, or that are stale. A number here would be a
+# fabrication, so the gate refuses one.
+UNAVAILABLE_BREADTH = frozenset({"pctAbove20dma", "breadthScore", "sectorBreadth"})
+FLOW_AVAILABILITY_FIELDS = (
+    "flow1d", "flow5d", "flow20d", "flow60d", "flowPctAum1d", "flowPctAum20d", "flowPctAum60d",
+    "z20", "z60", "return1dPct", "return20dPct", "price", "flowState", "signalState",
+)
+# Mirrors the exporter's WINDOW_REQUIREMENTS: a metric is verified only when its own session
+# lookback is present; a short window must carry an explicit unverified status.
+FLOW_WINDOW_REQUIREMENTS = {
+    "flow20d": {"window": 20, "minObs": 20}, "flow60d": {"window": 60, "minObs": 60},
+    "z20": {"window": 20, "minObs": 10}, "z60": {"window": 60, "minObs": 30},
+}
 
 
 def parse_instant(value, field="publishedAt"):
@@ -75,6 +134,267 @@ def assert_public_fields(kind, value, allowed):
         raise ValueError("Unexpected public " + kind + ": " + ", ".join(unexpected))
 
 
+ISO_DAY = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
+
+
+def _day(value, field):
+    if not isinstance(value, str) or not ISO_DAY.match(value):
+        raise ValueError("Invalid public " + field)
+    try:
+        datetime.strptime(value, "%Y-%m-%d")
+    except ValueError:
+        raise ValueError("Invalid public " + field) from None
+    return value
+
+
+def _number(value, field, low=None, high=None):
+    """A public number, or None. Booleans, strings and out-of-range values are refused."""
+    if value is None:
+        return None
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError("Invalid public " + field)
+    if (low is not None and value < low) or (high is not None and value > high):
+        raise ValueError("Out-of-range public " + field)
+    return float(value)
+
+
+def _table_section(markdown, heading):
+    """Return (header cells, data cells) of the first Markdown table after a heading."""
+    lines = markdown.replace("\r\n", "\n").split("\n")
+    title = "## " + heading
+    if title not in lines:
+        raise ValueError("Missing public table section: " + heading)
+    rows = []
+    for line in lines[lines.index(title) + 1:]:
+        if line.startswith("## "):
+            break
+        if line.startswith("|"):
+            rows.append([cell.strip() for cell in line.strip().strip("|").split("|")])
+    if len(rows) < 2:
+        raise ValueError("Missing public table: " + heading)
+    return rows[0], rows[2:]
+
+
+def _assert_number_cell(cell, value, field, digits):
+    """Compare a printed cell with the payload value at the printed precision."""
+    if value is None:
+        if cell != "N/A":
+            raise ValueError("Public " + field + " cell is not N/A although the source has no value")
+        return
+    try:
+        printed = float(cell.replace(",", ""))
+    except ValueError:
+        raise ValueError("Unreadable public " + field + " cell") from None
+    if abs(printed - float(value)) > 0.5 * 10 ** -digits + 1e-9:
+        raise ValueError("Public " + field + " cell disagrees with the structured payload")
+
+
+def validate_flows_table(table, cutoff=None):
+    """Refuse a structured ETF flow table that breaks the data contract."""
+    if not isinstance(table, dict):
+        raise ValueError("Invalid public flowsTable")
+    headline = _day(table.get("observationDate"), "flowsTable observationDate")
+    if cutoff and headline > cutoff:
+        raise ValueError("Public flowsTable is newer than the edition market cutoff")
+    rows = table.get("rows")
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("Invalid public flowsTable rows")
+    if [row.get("ticker") for row in rows] != sorted(str(row.get("ticker")) for row in rows):
+        raise ValueError("Public flow rows are not in deterministic ticker order")
+    seen = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError("Invalid public flowsTable row")
+        symbol = row.get("ticker")
+        if not isinstance(symbol, str) or not re.fullmatch(r"[A-Z][A-Z0-9.-]{0,11}", symbol):
+            raise ValueError("Invalid public flow ticker")
+        if symbol in seen:
+            raise ValueError("Duplicate public flow ticker: " + symbol)
+        seen.add(symbol)
+        observed = _day(row.get("observationDate"), "flow observationDate")
+        if observed > headline:
+            raise ValueError("Public flow row is newer than its table: " + symbol)
+        if row.get("stale") is not (observed < headline):
+            raise ValueError("Public flow stale flag disagrees with its observation date: " + symbol)
+        _number(row.get("flow1d"), "flow1d")
+        for field in ("z20", "z60"):
+            _number(row.get(field), field, -10, 10)
+        for field in ("flowPctAum1d", "flowPctAum20d", "flowPctAum60d"):
+            _number(row.get(field), field, -2, 2)
+        for field in ("return1dPct", "return20dPct", "priceChangePct"):
+            _number(row.get(field), field, -100, 100)
+        _number(row.get("price"), "price", 0)
+        _number(row.get("dataQualityScore"), "dataQualityScore", 0, 100)
+        if _number(row.get("flow1d"), "flow1d") == 0 \
+                and row.get("zeroFlowReason") != "NO_CREATION_REDEMPTION":
+            raise ValueError("Unproven zero flow in the public table: " + symbol)
+        availability = row.get("availability")
+        if not isinstance(availability, dict):
+            raise ValueError("Missing public flow availability flags: " + symbol)
+        for field in FLOW_AVAILABILITY_FIELDS:
+            if availability.get(field) is not (row.get(field) is not None):
+                raise ValueError(
+                    "Public flow availability disagrees with its value: " + symbol + "." + field)
+        observed_sessions = row.get("observedSessions")
+        if not isinstance(observed_sessions, int) or isinstance(observed_sessions, bool) \
+                or observed_sessions < 1:
+            raise ValueError("Invalid public flow observation count: " + symbol)
+        complete = row.get("windowComplete")
+        if not isinstance(complete, dict):
+            raise ValueError("Missing public flow window completeness: " + symbol)
+        for key, requirement in FLOW_WINDOW_REQUIREMENTS.items():
+            if complete.get(key) is not (observed_sessions >= requirement["minObs"]):
+                raise ValueError(
+                    "Public flow window completeness disagrees with the observation count: " + symbol)
+        status = "COMPLETE" if all(observed_sessions >= requirement["minObs"]
+                                   for requirement in FLOW_WINDOW_REQUIREMENTS.values()) \
+            else "UNVERIFIED_SHORT_WINDOW"
+        if row.get("calculationStatus") != status:
+            raise ValueError("Public flow calculation status disagrees with its window: " + symbol)
+    coverage = table.get("coverage")
+    if not isinstance(coverage, dict):
+        raise ValueError("Missing public flow coverage")
+    if sorted(coverage.get("staleTickers") or []) != sorted(
+            row["ticker"] for row in rows if row["stale"]):
+        raise ValueError("Public flow stale coverage disagrees with the rows")
+    if coverage.get("tickersPublished") != len(rows):
+        raise ValueError("Public flow coverage disagrees with the published row count")
+    # Coverage partition: master = supported + unsupported, supported = current + stale, with
+    # no duplicate and no overlap. A missing row or a duplicated key fails the gate closed.
+    unsupported = coverage.get("unsupportedTickers")
+    if not isinstance(unsupported, list) or unsupported != sorted(unsupported) \
+            or len(set(unsupported)) != len(unsupported):
+        raise ValueError("Invalid public unsupported ticker list")
+    published = [row["ticker"] for row in rows]
+    if set(unsupported) & set(published):
+        raise ValueError("Unsupported tickers overlap the published rows")
+    stale_rows = sum(1 for row in rows if row["stale"])
+    master = coverage.get("tickersMaster")
+    supported = coverage.get("tickersSupported")
+    current = coverage.get("tickersCurrent")
+    stale_count = coverage.get("tickersStale")
+    unsupported_count = coverage.get("tickersUnsupported")
+    if supported != len(rows):
+        raise ValueError("Public flow coverage supported count disagrees with the rows")
+    if master != supported + unsupported_count:
+        raise ValueError("Public flow coverage does not reconcile: master != supported + unsupported")
+    if current != len(rows) - stale_rows:
+        raise ValueError("Public flow coverage current count disagrees with the rows")
+    if stale_count != stale_rows:
+        raise ValueError("Public flow coverage stale count disagrees with the rows")
+    if unsupported_count != len(unsupported):
+        raise ValueError("Public flow coverage unsupported count disagrees with the list")
+    if coverage.get("reconciliation") != {
+            "master": master, "supported": supported, "current": current,
+            "stale": stale_count, "unsupported": unsupported_count, "status": "RECONCILED"}:
+        raise ValueError("Public flow coverage reconciliation block disagrees with the counts")
+    unverified = [row["ticker"] for row in rows if row.get("calculationStatus") != "COMPLETE"]
+    if (table.get("windowCompleteness") or {}).get("unverifiedTickers") != unverified:
+        raise ValueError("Public flow window completeness disagrees with the rows")
+    return table
+
+
+def validate_breadth_table(table):
+    """Refuse a structured breadth table that breaks the data contract."""
+    if not isinstance(table, dict):
+        raise ValueError("Invalid public breadthTable")
+    _day(table.get("observationDate"), "breadthTable observationDate")
+    availability = table.get("availability")
+    if not isinstance(availability, dict):
+        raise ValueError("Missing public breadth availability flags")
+    for field in UNAVAILABLE_BREADTH:
+        if table.get(field) is not None:
+            raise ValueError("Public breadth " + field + " must be null; the source has no such column")
+        if availability.get(field) is not False:
+            raise ValueError("Public breadth availability must be false for " + field)
+    participation = table.get("movingAverageParticipation") or {}
+    if participation.get("pctAbove20dma") is not None:
+        raise ValueError("Public breadth pctAbove20dma must be null; the source has no such column")
+    for field in ("pctAbove50d", "pctAbove200d", "pctPositive20d"):
+        _number(participation.get(field), field, 0, 100)
+    advance = table.get("advanceDecline") or {}
+    advancers, decliners = advance.get("advancers"), advance.get("decliners")
+    ratio = advance.get("advanceDeclineRatio")
+    price_rows = (table.get("universe") or {}).get("priceRows")
+    if None not in (advancers, decliners, price_rows) and advancers + decliners > price_rows:
+        raise ValueError("Public advancers plus decliners exceed the priced universe")
+    if None not in (advancers, decliners, ratio) and decliners:
+        if abs(ratio - advancers / decliners) >= 0.002:
+            raise ValueError("Public advance/decline ratio disagrees with its counts")
+    status = table.get("sectorBreadthStatus")
+    if status not in ("STALE", "AVAILABLE_NOT_PUBLISHED", "UNAVAILABLE"):
+        raise ValueError("Invalid public sector breadth status")
+    if status == "STALE":
+        _day(table.get("sectorBreadthObservationDate"), "sectorBreadthObservationDate")
+    return table
+
+
+def reconcile_flows_table(table, markdown, cutoff=None):
+    validate_flows_table(table, cutoff)
+    header, rows = _table_section(markdown, "ETF flows")
+    expected = [column[0] for column in FLOW_TABLE_COLUMNS]
+    if header != expected:
+        raise ValueError("Public ETF flow table columns disagree with the contract")
+    published = table["rows"]
+    if len(rows) != len(published):
+        raise ValueError("Public ETF flow table row count disagrees with the structured payload")
+    for cells, row in zip(rows, published):
+        if len(cells) != len(FLOW_TABLE_COLUMNS):
+            raise ValueError("Public ETF flow table row width is invalid")
+        for cell, (_, field, kind, digits) in zip(cells, FLOW_TABLE_COLUMNS):
+            value = row.get(field)
+            if kind == "number":
+                _assert_number_cell(cell, value, field, digits)
+            elif kind == "flag":
+                if cell != ("yes" if value is True else "no"):
+                    raise ValueError("Public " + field + " cell disagrees with the structured payload")
+            elif cell != ("N/A" if value is None else str(value)):
+                raise ValueError("Public " + field + " cell disagrees with the structured payload")
+    return table
+
+
+def reconcile_breadth_table(table, markdown):
+    validate_breadth_table(table)
+    header, rows = _table_section(markdown, "Market breadth")
+    if header != ["Indicator", "Value", "Unit", "Observed", "Status"]:
+        raise ValueError("Public market breadth table columns disagree with the contract")
+    if len(rows) != len(BREADTH_INDICATORS):
+        raise ValueError("Public market breadth table row count disagrees with the contract")
+    for cells, (label, key, path, unit, kind, digits) in zip(rows, BREADTH_INDICATORS):
+        if len(cells) != 5:
+            raise ValueError("Public market breadth table row width is invalid")
+        value = table
+        for step in path:
+            value = value.get(step) if isinstance(value, dict) else None
+        available = value is not None
+        if cells[0] != label or cells[2] != unit:
+            raise ValueError("Public market breadth row is out of contract order: " + label)
+        if available:
+            observed, status = table["observationDate"], "Available"
+        elif key == "sectorBreadth":
+            observed = table.get("sectorBreadthObservationDate") or "N/A"
+            status = "Stale" if table.get("sectorBreadthStatus") == "STALE" else "Not published"
+        else:
+            observed, status = "N/A", "Not reported"
+        if cells[3] != observed or cells[4] != status:
+            raise ValueError("Public market breadth availability disagrees for " + label)
+        _assert_number_cell(cells[1], value, key, digits)
+    return table
+
+
+def reconcile_structured_tables(report, markdown):
+    """Reconcile the structured ETF flow and breadth tables with the Markdown edition."""
+    flows, breadth = report.get("flowsTable"), report.get("breadthTable")
+    if (flows is None) != (breadth is None):
+        raise ValueError("Public structured tables are incomplete")
+    if flows is None:
+        return report
+    cutoff = report.get("asOf") or None
+    reconcile_flows_table(flows, markdown, cutoff)
+    reconcile_breadth_table(breadth, markdown)
+    return report
+
+
 def reconcile_public_report(structured: str, markdown: str) -> dict:
     bundle = json.loads(structured)
     if not isinstance(bundle, dict):
@@ -99,6 +419,7 @@ def reconcile_public_report(structured: str, markdown: str) -> dict:
     if header[:3] != ["# AEGIS Public Market Report",
                       "Research edition: " + report["reportDate"], "Market data as of: " + cutoff]:
         raise ValueError("Public report edition or cutoff mismatch")
+    reconcile_structured_tables(report, markdown)
     return report
 
 

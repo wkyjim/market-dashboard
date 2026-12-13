@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
-import { buildData, committedReleaseSource, mergeNative } from "./investor-data.mjs";
+import { buildData, committedReleaseSource, mergeNative, mergeStructured } from "./investor-data.mjs";
 import { publicReportFiles } from "./public-report.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -42,6 +42,20 @@ if (process.env.INVESTOR_REQUIRE_NATIVE === "1") {
       !data.current.events.some(event => event.type === "Economic release")) {
     throw new Error("Production artifact requires a fresh native news and economic snapshot");
   }
+}
+// Structured ETF flow and market breadth tables come from the read-only exporter
+// (scripts/export-investor-structured.py). They are validated here against the public
+// contract before they can reach the site; without the input both tables stay null.
+const structuredPath = process.env.INVESTOR_STRUCTURED_TABLES;
+if (structuredPath && process.env.INVESTOR_NATIVE_DATA_URL) {
+  throw new Error("Structured tables come from the local read-only exporter only");
+}
+if (structuredPath) {
+  data.current = mergeStructured(data.current, JSON.parse(fs.readFileSync(path.resolve(structuredPath), "utf8")));
+} else data.current = mergeStructured(data.current, null);
+if (process.env.INVESTOR_REQUIRE_STRUCTURED_TABLES === "1" &&
+    (!data.current.flowsTable?.rows?.length || !data.current.breadthTable?.observationDate)) {
+  throw new Error("Production artifact requires the structured ETF flow and breadth tables");
 }
 const configuredApi = process.env.MARKET_API_BASE_URL;
 let api = "";

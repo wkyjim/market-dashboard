@@ -89,7 +89,7 @@ def prepare(args):
         publisher = AutoPublisher(root=platform, run_dir=args.run_dir.resolve(), data_dir=private,
                                   release_root=private / "releases", pointer_path=private / "current-release.json",
                                   git_repo=None, base_url="", authorized=False)
-        _, _, release = publisher.validate()
+        _, _, release = publisher.validate_release(stage)
         if release.stage_dir.resolve() != stage:
             raise ValueError("Daily run did not approve the requested release")
     previous, prior = read_site(args.previous_site)
