@@ -1,6 +1,6 @@
 # AEGIS Public Market Report
 
-Research edition: 2026-12-18T18:04:07.250Z
+Research edition: 2026-12-18T18:26:10.654Z
 
 Market data as of: 2026-12-17
 
@@ -37,6 +37,7 @@ Market data as of: 2026-12-17
 
 - Sticky inflation near 4.08% headline and 2.87% core keeps policy restrictive and could push real yields and the long end higher.
 - Weak breadth at 34.0% above the 50-day and persistent SPY outflows could deepen the tactical rally's fragility.
+- Company research coverage is incomplete: AXON (INCOMPLETE\_4B). Completed company research and the daily market report remain valid; incomplete names are excluded.
 
 ## Undated research catalysts
 
