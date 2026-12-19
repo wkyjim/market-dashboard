@@ -1,47 +1,47 @@
 # AEGIS Public Market Report
 
-Research edition: 2026-12-19T11:53:17.806Z
+Research edition: 2026-12-19T13:39:39.131Z
 
 Market data as of: 2026-12-18
 
 ## Market regime
 
-- The base case keeps a defensive, range-bound backdrop with restrictive policy, sticky inflation, elevated real yields and wide HY spreads; narrow relief rallies are likely to remain rotation-driven.
+- A defensive, selective stance fits restrictive policy, sticky inflation and slowing activity; the S\&P 500's rebound needs sustained breadth and flow confirmation, while credit compensation remains attractive only if stress stays concentrated.
 
 ## Investment brief
 
-- Restrictive policy, sticky inflation and slowing activity keep real yields elevated and the long end steep, with HY OAS at 3.89% near its 252-day high.
-- A narrow equity rebound to 7,301.33 is offset by weak breadth at 41.45% above the 50-day, negative 60-day returns and SPY's -2.636 flow z-score.
-- The S\&P 500 closed at 7,301.33, up 1.46%, while VIX fell 14.6712% to 17.39; breadth and 60-day returns remain weak, so the rally is narrow.
-- Large-cap inflows such as IVV's $9.52bn 20-day inflow contrast with IBIT's -$4.339bn outflow and a -2.203 z-score, showing rotation toward large-cap/value equity and away from bonds and crypto.
-- Maintain a defensive posture: the accepted DEFENSIVE\_SLOWDOWN regime, weak breadth and wide HY spreads outweigh the narrow 1.46% equity rebound.
-- Prefer selective large-cap/value exposure and defensive sectors such as Communication Services and Real Estate, but treat these as relative-strength preferences, not valuation-driven calls.
+- Restrictive policy with sticky inflation and slowing activity: 2-year at 4.819% and 10-year at 4.976%, 2-year 0.679 pp above policy, flash PMI 51.3 and factory output 49.2.
+- Wide credit spreads and fragile flows: HY OAS 3.89% and IG OAS 1.03% at 99.6th/100th 252-day percentiles, while SPY's -2.64 flow z-score and IBIT's -$4.339 billion 20-day outflow signal risk-off.
+- S\&P 500 closed at 7301.33, up 1.46% on the day and 3.33% over five days, but only 41.45% of members were above their 50-day average; IVV led with a $9.52 billion 20-day inflow.
+- TLT and IEF flow z-scores were positive at 1.2234 and 1.3822, yet IBIT posted a -$4.339 billion 20-day outflow and SHY was at -0.7218, showing bifurcated bond-fund demand.
+- Credit OVERWEIGHT/SELECTIVE: wide HY and IG spreads at 99.6th/100th percentiles offer compensation, but stress concentrated in CCC and selected AI-related borrowers limits breadth.
+- Relative-strength rotation in Communication Services and Real Estate: XLC's 9.32% 20-day relative gain and XLRE's 11.55% 60-day relative gain are the clearest signals, though 5-day lags and missing valuation data temper conviction.
 
 ## Macro analysis
 
-- The latest macro data are mixed and dated. October CPI was 4.08% year over year (M01) and core CPI 2.87% (M02), while unemployment was 4.1% (M05) and payrolls rose 165,000 (M06). Q3 real GDP was 4.3% annualized (Q-MACRO-BEA-GDP-20261125), but the December flash composite PMI fell to 51.3 from 53.7, with factory output at 49.2 (Q-MACRO-REUTERS-PMI-20261216). The December 9 FOMC raised the target range to 4.00%-4.25% and called inflation elevated (Q-MACRO-FED-FOMC-20261209). The effective funds rate was 4.14% on 2026-12-16 (M09) and 4.14% on 2026-12-17 (OM01). Interpretation: policy remains restrictive, growth is decelerating, and inflation is still above target. Forward view: a slower growth path may ease pressure, but sticky inflation limits near-term easing.
-- The December 9 FOMC raised the target range to 4.00%-4.25% and called inflation elevated, while the effective funds rate was 4.14% on 2026-12-16 and 4.14% on 2026-12-17; the 2-year yield at 4.819% sits 0.679 pp above policy, and the ECB raised all three key rates by 25 bp on 2026-12-17 while the BOJ held near 1.25% on 2026-10-30, leaving a restrictive but data-dependent path with limited near-term easing unless inflation cools.
-- Financial conditions remain restrictive: the 2-year at 4.819% and 10-year at 4.976% with a 0.157 pp 10Y-2Y spread and a 0.550 pp 30Y-5Y steep segment, MOVE at 87.04, and the BIS linking higher real yields and tighter US conditions to broad dollar appreciation; HY OAS at 3.89% (99.6th percentile) and IG OAS at 1.03% (100th percentile) show wide compensation, while TLT and IEF flow z-scores of 1.223 and 1.382 contrast with SHY at -0.722.
+- The latest canonical data are October 2026: CPI headline inflation is 4.08% year over year (M01) while core CPI is 2.87% (M02), and unemployment is 4.1% (M05) with payrolls up 165,000 (M06). Q3 2026 real GDP rose 4.3% annualized, up from 2.2% in Q2 (Q-MACRO-BEA-GDP-20261125), but the December flash composite PMI fell to 51.3 from 53.7, with factory output at 49.2, the first contraction since May 2025 (Q-MACRO-REUTERS-PMI-20261216). The December 9 FOMC raised the target range by 25 basis points to 4.00%-4.25% and called inflation elevated without forward guidance (Q-MACRO-FED-FOMC-20261209). The effective federal funds rate was 4.14% on December 16 (M09) and 4.14% on December 17 (OM01), unchanged day over day. The mix is strong activity plus persistent inflation, with a timely growth slowdown; policy remains restrictive. Forward view: inflation keeps the Fed cautious, while PMI weakness argues against further tightening.
+- The December 9 FOMC raised the target range by 25 bp to 4.00%-4.25% with no forward guidance, while the effective fed funds rate was 4.14% on December 16 and 4.14% on December 17; October CPI was 4.08% headline and 2.87% core, with unemployment at 4.1% and payrolls up 165,000, and Q3 2026 real GDP rose 4.3% annualized before the December flash PMI fell to 51.3 and factory output to 49.2.
+- The 2-year yield at 4.819% and 10-year at 4.976% leave the 2-year 0.679 pp above policy, with a positively sloped curve (10Y-2Y 0.157 pp; 30Y-5Y 0.550 pp) and a 10-year near its 252nd percentile at 84.92%; the dollar index at 106.441 and wide HY OAS at 3.89% (99.6th percentile) point to tighter financial conditions and cheap credit compensation, while TLT/IEF flow z-scores of 1.2234/1.3822 contrast with SHY at -0.7218.
 
 ## Cross-asset outlook
 
-- equities: NEUTRAL — The 7,301.33 close and 1.46% daily gain contrast with negative 60-day returns, weak breadth at 41.45% above the 50-day, and SPY's -2.636 flow z-score, while BIS and Fed sources flag elevated valuations and a low equity risk premium.
-- rates: NEUTRAL — The 2-year at 4.819% and 10-year at 4.976% with a 0.157 pp 10Y-2Y spread and a 0.550 pp 30Y-5Y steep segment, plus MOVE at 87.04, support a range-bound, neutral duration view with the belly preferred over the long end.
-- credit: NEUTRAL — HY OAS at 3.89% is at a 99.6th percentile and IG OAS at 1.03% at the 100th, indicating wide spreads and cheap compensation, but selective weak-issuer stress and a one-day 18 bp online decline keep the risk-adjusted call neutral.
-- fx: OVERWEIGHT — The dollar at 106.441, up 5.29% over 60 days, with EUR/USD at 1.0671, USD/JPY at 161.779 and AUD/USD at 0.6462, reflects a rate-differential-driven dollar bias supported by elevated US yields and divergent ECB/BOJ paths.
-- energy: NEUTRAL — WTI at $81.05 and Brent at $88.23 are supported by disruption risk and inventory draws, but the EIA's Q4 stock build and 2027 Brent average of $85/b, plus XLE's -1.127 flow z-score, limit a broad overweight.
-- metals: UNDERWEIGHT — Gold at $3,675.10 and silver at $43.105 face real-rate/dollar pressure with the dollar at 106.441 and 83% January hike odds, while GLD's 0.232 flow z-score and $1.662bn one-day inflow provide only limited support.
-- crypto: UNDERWEIGHT — Bitcoin at $45,702.83 and Ether at $1,514.79 remain deeply negative over 20 and 60 days, with IBIT's -2.203 flow z-score and -$4.339bn 20-day outflow signaling persistent institutional selling.
+- equities: NEUTRAL — The S\&P 500 at 7301.33 and Nasdaq 100 at 27826.7617 rebounded but remain down over 60 days with weak breadth, while the Fed found valuations rich and the equity premium low.
+- rates: NEUTRAL — The 2-year at 4.819% and 10-year at 4.976% are restrictive with a positively sloped curve, but the 10-year's 84.92nd percentile limits further upside and TLT/IEF flows are positive.
+- credit: OVERWEIGHT — HY OAS at 3.89% and IG OAS at 1.03% are at 99.6th and 100th 252-day percentiles, providing wide compensation, though stress is concentrated in CCC and selected AI-related borrowers.
+- fx: UNDERWEIGHT — The dollar index at 106.441 and EUR/USD at 1.0671 reflect US rate and inflation advantages, with the ECB and BOJ paths gradual, but no direct FX valuation evidence is supplied.
+- energy: NEUTRAL — WTI at $81.05 and Brent at $88.23 are supported by supply-risk headlines and inventory draws, but the EIA expects Q4 2026 stock builds above 1 million b/d and 2027 Brent averaging $85/b, while gas at $3.571 is weak and XLE saw outflows.
+- metals: NEUTRAL — Gold at $3,675.10 and silver at $43.105 face dollar and real-rate pressure, but GLD's 20-day flow z-score is 0.232 and the WGC sees 10%-20% upside in a 2027 slowdown with another 10% downside risk.
+- crypto: UNDERWEIGHT — Bitcoin at $45,702.83 and Ether at $1,514.79 remain down sharply over 20 and 60 days, and IBIT's 20-day flow z-score is -2.20 with -$4.339 billion of net flows, indicating persistent institutional selling.
 
 ## Risks and monitoring
 
-- Sticky inflation could keep the Fed restrictive longer, pressuring duration and risk assets.
-- A repeat of bank-sector stress or a broader financial-system scare could revive risk-off and safe-haven demand.
+- Inflation remains elevated and could reaccelerate, keeping policy restrictive and pressuring duration and gold.
+- A broader credit break beyond CCC and selected AI-related borrowers would invalidate the selective-stress interpretation.
 
 ## Undated research catalysts
 
-- A sustained broad risk-on rally with improving breadth, positive 60-day returns and broadening ETF inflows would weaken the defensive-slowdown label.
-- A material decline in real yields or a sharp dollar reversal would improve gold, silver and rate-sensitive real estate.
+- A Fed pause or easing signal that reduces policy uncertainty.
+- A sustained 20-day relative gain in Communication Services, Real Estate or Utilities.
 
 ## Published investment ideas
 
