@@ -37,6 +37,10 @@ const state = { group: "", symbol: "^GSPC", chartPeriod: "90", sectorPeriod: "20
   window: "week", eventType: "", importance: "", symbolFilter: "", sort: {} };
 let payload;
 let loaded = false;
+let baseMarkets = [];
+let universeRefreshError = "";
+const UNIVERSE_SNAPSHOT = "assets/universe-markets.json";
+const UNIVERSE_REFRESH_MS = 15 * 60 * 1000;
 const publicMarkdown = "data/public-market-report.md";
 
 function localDay(instant, zone) {
@@ -240,6 +244,67 @@ function scenarioSection(data) {
     : `<div class="panel">${empty(data.scenarioReason || "No validated directional scenarios were published.")}</div>`;
 }
 
+function mergeUniverseMarkets(current, snapshot, base) {
+  const incoming = new Map((snapshot?.series ?? []).map(row => [row.symbol, row]));
+  const merged = (base ?? current.markets).map(row => {
+    const next = incoming.get(row.symbol);
+    return next ? { ...row, ...next, name: next.name || row.name, group: next.group || row.group,
+      unit: next.unit ?? row.unit, value: next.value, date: next.date,
+      change: next.change, changeUnit: next.changeUnit, points: next.points,
+      source: next.source ?? row.source, derivation: next.derivation,
+      observedAt: next.observedAt, sourceDate: next.sourceDate } : { ...row };
+  });
+  const present = new Set(merged.map(row => row.symbol));
+  for (const row of snapshot?.series ?? []) {
+    if (!present.has(row.symbol)) merged.push({ ...row });
+  }
+  return { ...current, markets: merged, marketsSnapshot: {
+    schema: snapshot.schema, generatedAt: snapshot.generatedAt, retrievedAt: snapshot.retrievedAt,
+    observationAsOf: snapshot.observationAsOf, api: snapshot.api, coverage: snapshot.coverage,
+    notes: snapshot.notes } };
+}
+
+function universeStatus(data) {
+  const snapshot = data.marketsSnapshot;
+  const button = '<button type="button" data-refresh-markets>Refresh snapshot</button>';
+  if (!snapshot) {
+    return `<div class="markets-refresh" role="status" aria-live="polite"><span>` +
+      `${universeRefreshError ? escape(universeRefreshError) + " " : ""}` +
+      `Showing the last published research observations; these are delayed, not live.</span>${button}</div>`;
+  }
+  const age = Date.now() - Date.parse(snapshot.retrievedAt);
+  const stale = !Number.isFinite(age) || age > 24 * 60 * 60 * 1000;
+  const unsupported = (snapshot.coverage?.unsupported ?? []).map(row => row.assetClass).filter(Boolean);
+  return `<div class="markets-refresh" role="status" aria-live="polite"><span>` +
+    `${stale ? '<span class="badge stale">Stale snapshot</span>' : '<span class="badge">Universe-DB snapshot</span>'} ` +
+    `Observed ${text(snapshot.observationAsOf)} · Retrieved ${text(dateTime(snapshot.retrievedAt))} HKT · ` +
+    `Daily/EOD, not real-time.` +
+    (unsupported.length ? ` Unavailable from Universe-DB: ${escape(unsupported.join(", "))}.` : "") +
+    `${universeRefreshError ? " " + escape(universeRefreshError) : ""}</span>${button}</div>`;
+}
+
+async function loadUniverseSnapshot({ renderAfter = true } = {}) {
+  if (!payload?.current || !document.querySelector("main")) return false;
+  universeRefreshError = "";
+  try {
+    const response = await fetch(`${UNIVERSE_SNAPSHOT}?v=${Date.now()}`, {
+      cache: "no-store", signal: AbortSignal.timeout(8000)
+    });
+    if (!response.ok) throw new Error("Unavailable");
+    const snapshot = await response.json();
+    if (snapshot.schema !== "aegis-universe-markets-v1" || !Array.isArray(snapshot.series)) {
+      throw new Error("Unsupported snapshot");
+    }
+    payload.current = mergeUniverseMarkets(payload.current, snapshot, baseMarkets);
+    if (renderAfter) render();
+    return true;
+  } catch {
+    universeRefreshError = "Universe-DB snapshot refresh failed; showing the previous snapshot or published fallback.";
+    if (renderAfter) render();
+    return false;
+  }
+}
+
 function marketsPage(data) {
   const groups = [...new Set(data.markets.map(row => row.group))];
   const rows = data.markets.filter(row => !state.group || row.group === state.group);
@@ -247,6 +312,7 @@ function marketsPage(data) {
   const canLoad = active?.date && globalThis.MARKET_DASHBOARD_CONFIG?.marketApiBaseUrl;
   const history = !canLoad || active.points.length >= 2 ? chart(active, state.chartPeriod) : "";
   return head("Global Markets", "Latest published observations across equities, rates, credit, FX, commodities and digital assets.") +
+    universeStatus(data) +
     `<div class="toolbar"><label>Asset class<select data-state="group">${option("", "All asset classes", state.group)}
     ${groups.map(group => option(group, group, state.group)).join("")}</select></label>
     <label>Instrument<select data-state="symbol">${rows.map(row => option(row.symbol, row.name, active?.symbol)).join("")}</select></label>
@@ -255,9 +321,13 @@ function marketsPage(data) {
     ${active?.source ? `<p class="fine">Source · ${link(active.source.url, active.source.name)}</p>` : ""}
     ${canLoad ? '<button type="button" data-history>Load market history</button>' : ""}
     <div role="status">${history}</div></div>` +
-    section("Market observations", `<div class="panel">${sortable("markets", "Change is from the prior available observation. Rates and spreads change in basis points.", ["Instrument","Asset class","Level","Change","Observed"],
-      rows.map(row => [[row.name], [row.group], [row.value, fmt(row.value) + " " + escape(row.unit)],
-        [row.change, move(row.change, row.changeUnit)], [row.date || null]]))}</div>`) +
+    section("Market observations", `<div class="panel">${sortable("markets", "Change is from the prior available observation. Rates and spreads change in basis points. Stale marks an older observation; unavailable values stay blank.", ["Instrument","Asset class","Level","Change","Observed"],
+      rows.map(row => {
+        const stale = data.marketsSnapshot?.observationAsOf && row.date && row.date < data.marketsSnapshot.observationAsOf;
+        return [[row.name], [row.group], [row.value, fmt(row.value) + " " + escape(row.unit)],
+          [row.change, move(row.change, row.changeUnit)],
+          [row.date || null, row.date ? `${escape(row.date)}${stale ? ' <span class="badge stale">Stale</span>' : ""}` : null]];
+      }))}</div>`) +
     section("Cross-asset research", `<div class="panel">${list(data.outlook)}</div>`);
 }
 
@@ -619,6 +689,13 @@ function historyPoints(rows) {
   return [...ordered].sort(([a], [b]) => a.localeCompare(b));
 }
 
+document.addEventListener("click", async event => {
+  const refresh = event.target.closest("[data-refresh-markets]");
+  if (!refresh) return;
+  refresh.disabled = true;
+  await loadUniverseSnapshot({ renderAfter: true });
+});
+
 document.addEventListener("submit", async event => {
   if (event.target.matches("[data-news-search]")) {
     event.preventDefault();
@@ -672,6 +749,8 @@ try {
 } catch {
   payload = null;
 }
+baseMarkets = payload?.current?.markets ?? [];
+await loadUniverseSnapshot({ renderAfter: false });
 loaded = true;
 $("#main").setAttribute("aria-busy", "false");
 const current = payload?.current;
@@ -679,3 +758,6 @@ $("#vintage").innerHTML = current ? `<span>Latest research<b>${escape(dateTime(c
   <span>Market data as of<b>${text(current.asOf)}</b></span><span>Market session<b>${text(current.session, "Published observations")}</b></span>`
   : "<span>Research dates unavailable</span>";
 render(location.hash === "#report");
+setInterval(() => {
+  if (!document.hidden && payload) loadUniverseSnapshot();
+}, UNIVERSE_REFRESH_MS);
