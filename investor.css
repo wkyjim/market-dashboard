@@ -78,6 +78,9 @@ summary { color: var(--gold); font-weight: 600; }
 details[open] > summary { margin-bottom: .7rem; }
 .toolbar { display: flex; align-items: end; flex-wrap: wrap; gap: .65rem; margin-block: .85rem; }
 .toolbar label { display: grid; gap: .2rem; font-size: .82rem; color: var(--muted); max-width: 100%; }
+.markets-refresh { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; margin-block: .65rem; color: var(--muted); font-size: .8rem; }
+.markets-refresh > span { flex: 1 1 24rem; }
+.markets-refresh button { flex: none; min-height: 36px; padding: .35rem .65rem; }
 .table-scroll { overflow-x: auto; scrollbar-width: thin; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
 table { width: 100%; border-collapse: collapse; font-size: .88rem; text-align: left; }
 table.wide { min-width: 1120px; }
@@ -113,4 +116,23 @@ td.numeric { white-space: nowrap; font-variant-numeric: tabular-nums; }
   .hero::before { background-size: auto 135%; opacity: .52; }
   .hero::after { background: linear-gradient(90deg, #101827 0%, #101827a9 100%); }
   .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Markets Phase 2D — interactive OHLCV + moving-average chart */
+.market-chart-panel .section-head { align-items: center; }
+.ma-toggles { display: flex; flex-wrap: wrap; gap: .35rem .75rem; align-items: center; }
+.ma-toggle { display: inline-flex; gap: .35rem; align-items: center; font-size: .8rem; color: var(--muted); cursor: pointer; }
+.ma-toggle input { min-height: 0; width: 16px; height: 16px; padding: 0; accent-color: var(--gold); }
+.ma-toggle small { color: var(--red); font-size: .7rem; }
+.market-chart-panel [data-history-reload] { min-height: 34px; padding: .3rem .6rem; font-size: .78rem; }
+.market-chart-status { margin-bottom: .55rem; }
+.market-chart-status.error { color: var(--red); }
+.market-chart-legend { margin-bottom: .45rem; font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; min-height: 1.2em; overflow-wrap: anywhere; }
+.market-chart { position: relative; width: 100%; height: 420px; border: 1px solid var(--line); border-radius: 8px; background: #0d1624; overflow: hidden; }
+.market-chart-tooltip { position: absolute; z-index: 3; min-width: 150px; padding: .45rem .55rem; border: 1px solid var(--line); border-radius: 6px; background: rgba(11,17,28,.94); box-shadow: 0 6px 18px rgba(0,0,0,.35); pointer-events: none; font-size: .74rem; }
+.market-chart-tooltip-row { display: flex; justify-content: space-between; gap: .75rem; font-variant-numeric: tabular-nums; }
+.market-chart-tooltip-row span { color: var(--muted); }
+.market-chart-tooltip-row strong { color: var(--ink); font-weight: 600; }
+@media (max-width: 670px) {
+  .market-chart { height: 320px; }
+  .market-chart-tooltip { font-size: .7rem; }
 }

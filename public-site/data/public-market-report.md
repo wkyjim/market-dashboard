@@ -10,7 +10,7 @@ Market data as of: 2026-12-18
 
 ## Investment brief
 
-- Restrictive policy with sticky inflation and slowing activity: 2-year at 4.819% and 10-year at 4.976%, 2-year 0.679 pp above policy, flash PMI 51.3 and factory output 49.2.
+- Restrictive policy with sticky inflation and slowing activity: 2-year at 4.819% and 10-year at 4.976%, 2-year 0.679% above policy, flash PMI 51.3 and factory output 49.2.
 - Wide credit spreads and fragile flows: HY OAS 3.89% and IG OAS 1.03% at 99.6th/100th 252-day percentiles, while SPY's -2.64 flow z-score and IBIT's -$4.339 billion 20-day outflow signal risk-off.
 - S\&P 500 closed at 7301.33, up 1.46% on the day and 3.33% over five days, but only 41.45% of members were above their 50-day average; IVV led with a $9.52 billion 20-day inflow.
 - TLT and IEF flow z-scores were positive at 1.2234 and 1.3822, yet IBIT posted a -$4.339 billion 20-day outflow and SHY was at -0.7218, showing bifurcated bond-fund demand.
@@ -21,7 +21,7 @@ Market data as of: 2026-12-18
 
 - The latest canonical data are October 2026: CPI headline inflation is 4.08% year over year (M01) while core CPI is 2.87% (M02), and unemployment is 4.1% (M05) with payrolls up 165,000 (M06). Q3 2026 real GDP rose 4.3% annualized, up from 2.2% in Q2 (Q-MACRO-BEA-GDP-20261125), but the December flash composite PMI fell to 51.3 from 53.7, with factory output at 49.2, the first contraction since May 2025 (Q-MACRO-REUTERS-PMI-20261216). The December 9 FOMC raised the target range by 25 basis points to 4.00%-4.25% and called inflation elevated without forward guidance (Q-MACRO-FED-FOMC-20261209). The effective federal funds rate was 4.14% on December 16 (M09) and 4.14% on December 17 (OM01), unchanged day over day. The mix is strong activity plus persistent inflation, with a timely growth slowdown; policy remains restrictive. Forward view: inflation keeps the Fed cautious, while PMI weakness argues against further tightening.
 - The December 9 FOMC raised the target range by 25 bp to 4.00%-4.25% with no forward guidance, while the effective fed funds rate was 4.14% on December 16 and 4.14% on December 17; October CPI was 4.08% headline and 2.87% core, with unemployment at 4.1% and payrolls up 165,000, and Q3 2026 real GDP rose 4.3% annualized before the December flash PMI fell to 51.3 and factory output to 49.2.
-- The 2-year yield at 4.819% and 10-year at 4.976% leave the 2-year 0.679 pp above policy, with a positively sloped curve (10Y-2Y 0.157 pp; 30Y-5Y 0.550 pp) and a 10-year near its 252nd percentile at 84.92%; the dollar index at 106.441 and wide HY OAS at 3.89% (99.6th percentile) point to tighter financial conditions and cheap credit compensation, while TLT/IEF flow z-scores of 1.2234/1.3822 contrast with SHY at -0.7218.
+- The 2-year yield at 4.819% and 10-year at 4.976% leave the 2-year 0.679% above policy, with a positively sloped curve (10Y-2Y 0.157%; 30Y-5Y 0.550%) and a 10-year near its 252nd percentile at 84.92%; the dollar index at 106.441 and wide HY OAS at 3.89% (99.6th percentile) point to tighter financial conditions and cheap credit compensation, while TLT/IEF flow z-scores of 1.2234/1.3822 contrast with SHY at -0.7218.
 
 ## Cross-asset outlook
 

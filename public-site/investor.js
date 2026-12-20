@@ -4,8 +4,16 @@ const text = (value, fallback = "Unavailable") => escape(value || fallback);
 const fmt = (value, digits = 2) => Number.isFinite(value)
   ? new Intl.NumberFormat("en-US", { maximumFractionDigits: digits }).format(value) : "—";
 const direction = n => n > 0 ? "pos" : n < 0 ? "neg" : "";
-const move = (n, unit = "%") => Number.isFinite(n)
-  ? `<span class="${direction(n)}">${n > 0 ? "+" : ""}${fmt(n)}${unit === "%" ? unit : " " + escape(unit)}</span>` : "—";
+// Legacy gateway payloads labelled curve spreads with a two-letter unit token or a
+// spelled-out wording. Spreads are quoted in %; normalise at merge and render time
+// so a stale payload can never surface the legacy label.
+const LEGACY_SPREAD_UNIT = /^(?:p{2}|percentage\s+points?)$/i;
+const unitLabel = unit => LEGACY_SPREAD_UNIT.test(String(unit ?? "").trim()) ? "%" : (unit ?? "");
+const move = (n, unit = "%") => {
+  const suffix = unitLabel(unit);
+  return Number.isFinite(n)
+    ? `<span class="${direction(n)}">${n > 0 ? "+" : ""}${fmt(n)}${suffix === "%" ? suffix : " " + escape(suffix)}</span>` : "—";
+};
 const list = rows => rows?.length ? `<ul class="text-list">${rows.map(row => `<li>${escape(row)}</li>`).join("")}</ul>` : empty();
 const empty = (message = "No published data available.") => `<p class="empty">${escape(message)}</p>`;
 // Structured tables print N/A for a missing value. They never print 0, "-" or an
@@ -32,7 +40,8 @@ const nav = { overview: "Overview", news: "News & Catalysts", markets: "Global M
   sectors: "Sectors & Flows", opportunities: "Opportunities", risk: "Risk Monitor",
   calendar: "Calendar", equity: "Equity Research", archive: "Research Archive" };
 const aliases = { "cross-asset": "markets", "short-positioning": "risk", report: "overview", explorer: "equity" };
-const state = { group: "", symbol: "^GSPC", chartPeriod: "90", sectorPeriod: "20", sector: "",
+const state = { group: "", symbol: "^GSPC", chartWindow: "max", ma: [20, 50],
+  sectorPeriod: "20", sector: "",
   ideaFilter: "", opportunityView: "published", newsFilter: "", newsQuery: "", timezone: "Asia/Hong_Kong",
   window: "week", eventType: "", importance: "", symbolFilter: "", sort: {} };
 let payload;
@@ -40,8 +49,14 @@ let loaded = false;
 let baseMarkets = [];
 let universeRefreshError = "";
 const UNIVERSE_GATEWAY = "https://markets.138.2.69.165.sslip.io/markets-snapshot";
+const HISTORY_GATEWAY = UNIVERSE_GATEWAY.replace(/\/markets-snapshot$/, "/markets-history");
 const UNIVERSE_SNAPSHOT = "assets/universe-markets.json";
 const UNIVERSE_REFRESH_MS = 15 * 60 * 1000;
+// Phase 2D interactive chart: market-chart.js exposes a global namespace so the
+// page still loads without a build step; lightweight-charts is vendored under assets/vendor.
+const marketChart = globalThis.AegisMarketChart;
+let chartController = null;
+const historyCache = new Map();
 const publicMarkdown = "data/public-market-report.md";
 
 function localDay(instant, zone) {
@@ -104,17 +119,17 @@ function chart(row, period, compact = false) {
     const y = max === min ? 90 : 168 - 156 * ((level - min) / (max - min));
     return `${x.toFixed(2)},${y.toFixed(2)}`;
   }).join(" ");
-  const label = `${row.name}, ${points.length} observations, from ${points[0][0]} to ${points.at(-1)[0]}. Low ${fmt(min)}, high ${fmt(max)} ${row.unit}.`;
+  const label = `${row.name}, ${points.length} observations, from ${points[0][0]} to ${points.at(-1)[0]}. Low ${fmt(min)}, high ${fmt(max)} ${unitLabel(row.unit)}.`;
   if (compact) return `<svg class="sparkline ${direction(row.change)}" viewBox="0 0 640 180" role="img" aria-label="${escape(label)}">
     <polyline class="chart-line" points="${line}"/></svg>`;
   return `<svg class="chart" viewBox="0 0 640 180" role="img" aria-label="${escape(label)}">
     <path class="chart-grid" d="M8 12H632 M8 90H632 M8 168H632"/><polyline class="chart-line" points="${line}"/></svg>
-    <div class="chart-labels"><span>${escape(points[0][0])}</span><span>${fmt(min)}–${fmt(max)} ${escape(row.unit)}</span><span>${escape(points.at(-1)[0])}</span></div>`;
+    <div class="chart-labels"><span>${escape(points[0][0])}</span><span>${fmt(min)}–${fmt(max)} ${escape(unitLabel(row.unit))}</span><span>${escape(points.at(-1)[0])}</span></div>`;
 }
 
 function quote(row, asOf) {
   return `<article class="quote"><span>${escape(row.name)}</span>
-    <strong>${fmt(row.value)} <small>${escape(row.unit)}</small></strong>
+    <strong>${fmt(row.value)} <small>${escape(unitLabel(row.unit))}</small></strong>
     <small>${move(row.change, row.changeUnit)}</small>
     ${chart(row, 30, true)}
     <time${row.date ? ` datetime="${escape(row.date)}"` : ""}>${text(row.date, "No observation")}${row.date && row.date < asOf ? " · Earlier observation" : ""}</time></article>`;
@@ -123,7 +138,7 @@ function quote(row, asOf) {
 function sectorHeat(items, period, interactive) {
   return `<div class="heatmap">${items.map(row => {
     const value = row.intervals[period].relative;
-    const contents = `<span>${escape(row.name)}</span><strong>${move(value, "pp")}</strong>`;
+    const contents = `<span>${escape(row.name)}</span><strong>${move(value, "%")}</strong>`;
     return interactive ? `<button type="button" class="tile ${direction(value)}" data-sector="${escape(row.name)}" aria-pressed="${String(row.name === state.sector)}">${contents}</button>`
       : `<a class="button tile ${direction(value)}" href="#sectors">${contents}</a>`;
   }).join("")}</div>`;
@@ -141,7 +156,7 @@ function eventRows(rows) {
     ${row.eps != null || row.revenue != null ? `<div class="fine">EPS consensus ${fmt(row.eps)} · Revenue consensus ${fmt(row.revenue)}</div>` : ""}`],
     [row.country || null], [row.importance || null], [row.status || null, text(({ tentative: "Tentative · rule-based", scheduled: "Scheduled",
       confirmed: "Confirmed", unconfirmed: "Unconfirmed" })[row.status], "Unconfirmed")],
-    ...[row.actual, row.consensus, row.previous].map(value => [value, value == null ? "—" : fmt(value) + " " + escape(row.unit)])
+    ...[row.actual, row.consensus, row.previous].map(value => [value, value == null ? "—" : fmt(value) + " " + escape(unitLabel(row.unit))])
   ]));
 }
 
@@ -228,7 +243,7 @@ function overview(data) {
     </article><article class="panel"><p class="kicker">Research outlook</p><h2>Market regime</h2>
     <p>${text(data.regime, "No published market regime.")}</p>${data.riskBands?.annual != null ? `<p class="fine">Annualized volatility ${fmt(data.riskBands.annual)}% · Risk estimate</p>` : ""}
     <a href="#risk">Open risk monitor →</a></article></div>
-    ${section("Sectors & flows", `<p class="fine">20-session performance relative to SPY, in percentage points ${data.asOf ? "· " + escape(data.asOf) : ""}</p>${sectorHeat(data.sectors, "20", false)}`, '<a href="#sectors">Sector drill-down →</a>')}
+    ${section("Sectors & flows", `<p class="fine">20-session performance relative to SPY, in % ${data.asOf ? "· " + escape(data.asOf) : ""}</p>${sectorHeat(data.sectors, "20", false)}`, '<a href="#sectors">Sector drill-down →</a>')}
     <div class="grid section"><article class="panel"><h2>Investment opportunities</h2>${ideaCards(data.ideas.filter(row => row.actionable).slice(0, 3))}<a href="#opportunities">View opportunities and watchlist →</a></article>
     <article class="panel"><h2>Key risks</h2>${list(data.risks.slice(0, 3))}</article></div>
     ${section("Latest headlines", newsCards(recentNews(data).slice(0, 8)), '<a href="#news">News &amp; catalysts →</a>')}
@@ -250,14 +265,14 @@ function mergeUniverseMarkets(current, snapshot, base, sourceLabel = "") {
   const merged = (base ?? current.markets).map(row => {
     const next = incoming.get(row.symbol);
     return next ? { ...row, ...next, name: next.name || row.name, group: next.group || row.group,
-      unit: next.unit ?? row.unit, value: next.value, date: next.date,
+      unit: unitLabel(next.unit ?? row.unit), value: next.value, date: next.date,
       change: next.change, changeUnit: next.changeUnit, points: next.points,
       source: next.source ?? row.source, derivation: next.derivation,
       observedAt: next.observedAt, sourceDate: next.sourceDate } : { ...row };
   });
   const present = new Set(merged.map(row => row.symbol));
   for (const row of snapshot?.series ?? []) {
-    if (!present.has(row.symbol)) merged.push({ ...row });
+    if (!present.has(row.symbol)) merged.push({ ...row, unit: unitLabel(row.unit) });
   }
   return { ...current, markets: merged, marketsSnapshot: {
     schema: snapshot.schema, generatedAt: snapshot.generatedAt, retrievedAt: snapshot.retrievedAt,
@@ -322,26 +337,156 @@ async function loadUniverseSnapshot({ renderAfter = true } = {}) {
   }
 }
 
+// --- Markets Phase 2D: interactive chart state, loading and lifecycle ---------
+function activeMaPeriods() {
+  const chosen = Array.isArray(state.ma) ? state.ma.map(Number) : [];
+  const all = marketChart?.MA_PERIODS ?? [20, 50, 100, 200];
+  return all.filter(period => chosen.includes(period));
+}
+
+function marketHistoryKey(symbol, window) {
+  return `${symbol}|${window}`;
+}
+
+// Gateway-first via /markets-history. When the gateway cannot serve the symbol
+// (not deployed yet, upstream gap, 404/503) fall back to the published snapshot
+// closes for that instrument, labelled as a static fallback. Nothing is invented.
+async function loadMarketHistory(symbol, window) {
+  const key = marketHistoryKey(symbol, window);
+  if (historyCache.has(key)) return historyCache.get(key);
+  let entry;
+  try {
+    const result = await marketChart.fetchMarketHistory({
+      gatewayBase: HISTORY_GATEWAY, symbol, window,
+      loadStatic: async () => {
+        const row = payload?.current?.markets.find(item => item.symbol === symbol);
+        if (!row?.points?.length) throw new Error(`No static history for ${symbol}`);
+        return marketChart.shapeStaticPoints({ symbol, name: row.name, group: row.group, unit: unitLabel(row.unit),
+          provenance: "Published snapshot closes" }, row.points);
+      }
+    });
+    entry = { shaped: result.shaped, sourceLabel: result.sourceLabel, origin: result.origin,
+      fallbackReason: result.fallbackReason, fetchedAt: Date.now(), error: "" };
+  } catch (error) {
+    entry = { shaped: null, sourceLabel: "", origin: "", fallbackReason: "",
+      fetchedAt: Date.now(), error: error?.message || "market_history_unavailable" };
+  }
+  if (entry.shaped) historyCache.set(key, entry);
+  return entry;
+}
+
+function disposeMarketChart() {
+  if (!chartController) return;
+  try { chartController.destroy(); } catch { /* the plot node may already be detached */ }
+  chartController = null;
+}
+
+function chartStatusHtml(entry, shaped) {
+  const mode = shaped.kind === "ohlcv" ? "Candlestick + volume" : "Close line";
+  const origin = entry.origin === "gateway"
+    ? `${entry.sourceLabel} · /markets-history`
+    : `${entry.sourceLabel} (published closes only)`;
+  const truncated = shaped.truncated ? " · Truncated by the gateway page cap" : "";
+  const fallback = entry.origin === "static"
+    ? ` · Live /markets-history unavailable (${entry.fallbackReason || "gateway error"}); showing the static fallback.`
+    : "";
+  return `${escape(mode)} · ${escape(origin)} · ${shaped.range.count} observations · ` +
+    `${escape(shaped.range.start)} to ${escape(shaped.range.end)} · window ${escape(shaped.window)}` +
+    `${escape(truncated)}${escape(fallback)} · Daily/EOD, not real-time.`;
+}
+
+function syncMaToggleAvailability(shaped) {
+  document.querySelectorAll("[data-ma-toggle]").forEach(input => {
+    const period = Number(input.dataset.maToggle);
+    const label = input.closest("label");
+    if (!label) return;
+    const enough = Boolean(shaped.maSufficient?.[period]);
+    const note = label.querySelector("[data-ma-na]");
+    if (!enough && !note) {
+      const small = document.createElement("small");
+      small.dataset.maNa = "";
+      small.textContent = "n/a";
+      label.appendChild(small);
+    } else if (enough && note) note.remove();
+    input.title = enough
+      ? `MA${period} uses the last ${period} observations`
+      : `n/a: ${shaped.range.count} observations is fewer than ${period}`;
+  });
+}
+
+async function activateMarketsChart() {
+  const status = $("[data-chart-status]");
+  const plot = $("[data-market-chart]");
+  const legend = $("[data-chart-legend]");
+  if (!status || !plot) return;
+  if (!marketChart) {
+    status.classList.add("error");
+    status.textContent = "The chart module did not load; market history cannot be drawn.";
+    return;
+  }
+  const symbol = state.symbol;
+  const window = state.chartWindow;
+  status.classList.remove("error");
+  status.textContent = "Loading daily history…";
+  const entry = await loadMarketHistory(symbol, window);
+  if (state.symbol !== symbol || state.chartWindow !== window) return;
+  if (!$("[data-market-chart]") || !plot.isConnected) return;
+  if (!entry.shaped) {
+    disposeMarketChart();
+    plot.hidden = true;
+    if (legend) { legend.hidden = true; legend.textContent = ""; }
+    status.classList.add("error");
+    status.textContent = symbol === "USD/CNH"
+      ? "USD/CNH is unavailable: no approved source series exists, and it is never mapped to an onshore or cross rate."
+      : `Daily history is unavailable for ${symbol} (${entry.error}). No data is fabricated or substituted.`;
+    return;
+  }
+  const shaped = entry.shaped;
+  try {
+    disposeMarketChart();
+    plot.hidden = false;
+    if (legend) legend.hidden = false;
+    chartController = marketChart.createMarketChart(plot, {
+      shaped, activePeriods: activeMaPeriods(), legend
+    });
+  } catch (error) {
+    plot.hidden = true;
+    status.classList.add("error");
+    status.textContent = "Interactive chart could not be initialised (the chart library is unavailable).";
+    return;
+  }
+  status.innerHTML = chartStatusHtml(entry, shaped);
+  syncMaToggleAvailability(shaped);
+}
+
 function marketsPage(data) {
   const groups = [...new Set(data.markets.map(row => row.group))];
   const rows = data.markets.filter(row => !state.group || row.group === state.group);
   const active = rows.find(row => row.symbol === state.symbol) ?? rows[0];
-  const canLoad = active?.date && globalThis.MARKET_DASHBOARD_CONFIG?.marketApiBaseUrl;
-  const history = !canLoad || active.points.length >= 2 ? chart(active, state.chartPeriod) : "";
+  if (active && active.symbol !== state.symbol) state.symbol = active.symbol;
+  const periods = activeMaPeriods();
+  const windows = marketChart?.HISTORY_WINDOWS ?? ["max"];
+  const windowLabels = { max: "Max available", "5y": "5 years", "3y": "3 years", "2y": "2 years", "1y": "1 year" };
+  const maToggles = (marketChart?.MA_PERIODS ?? [20, 50, 100, 200]).map(period =>
+    `<label class="ma-toggle"><input type="checkbox" data-ma-toggle="${period}"${periods.includes(period) ? " checked" : ""}><span>MA${period}</span></label>`).join("");
   return head("Global Markets", "Latest published observations across equities, rates, credit, FX, commodities and digital assets.") +
     universeStatus(data) +
     `<div class="toolbar"><label>Asset class<select data-state="group">${option("", "All asset classes", state.group)}
     ${groups.map(group => option(group, group, state.group)).join("")}</select></label>
     <label>Instrument<select data-state="symbol">${rows.map(row => option(row.symbol, row.name, active?.symbol)).join("")}</select></label>
-    <label>History window<select data-state="chartPeriod">${[7, 30, 90].map(days => option(days, days + " calendar days", state.chartPeriod)).join("")}</select></label></div>
-    <div class="panel"><h2>${text(active?.name, "Instrument history")}</h2>
+    <label>History window<select data-state="chartWindow">${windows.map(key => option(key, windowLabels[key] || key, state.chartWindow)).join("")}</select></label></div>
+    <div class="panel market-chart-panel"><div class="section-head"><h2>${text(active?.name, "Instrument history")}</h2>
+    <div class="ma-toggles" role="group" aria-label="Moving average overlays">${maToggles}</div>
+    <button type="button" data-history-reload>Reload history</button></div>
     ${active?.source ? `<p class="fine">Source · ${link(active.source.url, active.source.name)}</p>` : ""}
-    ${canLoad ? '<button type="button" data-history>Load market history</button>' : ""}
-    <div role="status">${history}</div></div>` +
+    <p class="fine">Daily/EOD observations, not real-time. MA20, MA50, MA100 and MA200 are computed in the browser from the returned history; a period with fewer observations than its window shows n/a and is not drawn.</p>
+    <div class="market-chart-status fine" role="status" aria-live="polite" data-chart-status>Loading daily history…</div>
+    <div class="market-chart-legend" data-chart-legend hidden></div>
+    <div class="market-chart" data-market-chart hidden></div></div>` +
     section("Market observations", `<div class="panel">${sortable("markets", "Change is from the prior available observation. Rates and spreads change in basis points. Stale marks an older observation; unavailable values stay blank.", ["Instrument","Asset class","Level","Change","Observed"],
       rows.map(row => {
         const stale = data.marketsSnapshot?.observationAsOf && row.date && row.date < data.marketsSnapshot.observationAsOf;
-        return [[row.name], [row.group], [row.value, fmt(row.value) + " " + escape(row.unit)],
+        return [[row.name], [row.group], [row.value, fmt(row.value) + " " + escape(unitLabel(row.unit))],
           [row.change, move(row.change, row.changeUnit)],
           [row.date || null, row.date ? `${escape(row.date)}${stale ? ' <span class="badge stale">Stale</span>' : ""}` : null]];
       }))}</div>`) +
@@ -384,9 +529,9 @@ function flowTablePanel(table) {
       : "") + `</p>` +
     sortable("flows",
       "ETF flows are fund creation and redemption activity in US dollars. Flow/AUM is the fraction of assets under management. z-scores compare the daily flow/AUM ratio with its own 20- and 60-observation history. A stale row keeps its own observation date. N/A is a value the source does not carry; it is never zero.",
-      ["Ticker", "Observed", "Flow 1D", "Flow 20D", "Flow 60D", "Flow/AUM 1D", "Flow/AUM 20D",
-        "z 20", "z 60", "Return 1D", "Return 20D", "Price", "Flow state", "Signal state"],
-      rows, "wide");
+    ["Ticker", "Observed", "Flow 1D", "Flow 20D", "Flow 60D", "Flow/AUM 1D", "Flow/AUM 20D",
+      "z 20", "z 60", "Return 1D", "Return 20D", "Price", "Flow state", "Signal state"],
+    rows, "wide");
 }
 
 function breadthTablePanel(table) {
@@ -457,7 +602,7 @@ function sectorPage(data) {
   return head("Sectors & Flows", "Compare sector ETF performance proxies with SPY. Reported fundamentals describe sector constituents.") +
     `<div class="toolbar"><label>Return window<select data-state="sectorPeriod">${[1, 5, 20, 60].map(days =>
       option(days, days + (days === 1 ? " session" : " sessions"), period)).join("")}</select></label></div>
-    <div class="panel"><h2>Sector rotation</h2><p class="fine">Returns relative to SPY, in percentage points.</p>
+    <div class="panel"><h2>Sector rotation</h2><p class="fine">Returns relative to SPY, in %.</p>
     ${data.sectors.length ? sectorHeat(data.sectors, period, true) : empty()}</div>` +
     (active ? section(active.name, `<div class="grid"><article class="panel">
       <p class="kicker">${text(active.etf, "Sector research")}</p><h3>${text(active.stance || active.relativePosition, active.name)}</h3>
@@ -469,7 +614,7 @@ function sectorPage(data) {
     section("Sector comparison", `<div class="panel">${sortable("sectors", "Absolute and relative returns use the selected session window.", [
       "Sector","ETF","Absolute","vs SPY","Revenue growth","Earnings growth","Operating margin"
     ], data.sectors.map(row => [[row.name], [row.etf || null], [row.intervals[period].absolute, move(row.intervals[period].absolute)],
-      [row.intervals[period].relative, move(row.intervals[period].relative, "pp")],
+      [row.intervals[period].relative, move(row.intervals[period].relative, "%")],
       ...[row.revenueGrowth, row.earningsGrowth, row.operatingMargin].map(n => [n, n == null ? "—" : fmt(n) + "%"])
     ]))}</div>`) +
     section("ETF flows and breadth", flowsBreadthSection(data));
@@ -633,8 +778,10 @@ function render(navigate = false) {
     if (anchor.hash === "#" + page) anchor.setAttribute("aria-current", "page");
     else anchor.removeAttribute("aria-current");
   });
+  disposeMarketChart();
   $("#main").innerHTML = payload ? pages[page](payload.current) :
     head(nav[page], "The investor data feed is currently unavailable.") + empty("Try again when a research edition is available.");
+  if (page === "markets") activateMarketsChart();
   if (hash === "report") {
     const report = $("#daily-research");
     if (report) {
@@ -648,22 +795,10 @@ function render(navigate = false) {
 }
 
 document.addEventListener("click", async event => {
-  const history = event.target.closest("[data-history]");
-  if (history) {
-    const symbol = $("[data-state=symbol]").value;
-    const row = payload.current.markets.find(item => item.symbol === symbol);
-    const result = history.nextElementSibling;
-    try {
-      history.disabled = true;
-      result.innerHTML = empty("Loading historical observations…");
-      const start = shiftDay(row.date, -Number(state.chartPeriod));
-      const path = "/macro/history/" + encodeURIComponent(row.symbol) + "?start_date=" + start + "&end_date=" + row.date + "&limit=100";
-      const points = historyPoints(await marketData(path)).filter(([day]) => day >= start && day <= row.date);
-      result.innerHTML = chart({ ...row, points }, state.chartPeriod) +
-        (points.length >= 2 ? '<p class="fine">Source · AEGIS market history API</p>' : "");
-    } catch {
-      result.innerHTML = empty("Market history is unavailable for this instrument.");
-    } finally { history.disabled = false; }
+  const reload = event.target.closest("[data-history-reload]");
+  if (reload) {
+    historyCache.delete(marketHistoryKey(state.symbol, state.chartWindow));
+    await activateMarketsChart();
     return;
   }
   const action = event.target.closest("[data-sort],[data-sector]");
@@ -682,6 +817,15 @@ document.addEventListener("click", async event => {
 });
 
 document.addEventListener("change", event => {
+  const toggle = event.target.closest?.("[data-ma-toggle]");
+  if (toggle) {
+    const period = Number(toggle.dataset.maToggle);
+    const chosen = new Set(activeMaPeriods());
+    if (toggle.checked) chosen.add(period); else chosen.delete(period);
+    state.ma = [...chosen].sort((a, b) => a - b);
+    chartController?.setActiveMAs(state.ma);
+    return;
+  }
   const key = event.target.dataset.state;
   if (!Object.hasOwn(state, key)) return;
   state[key] = event.target.value;
