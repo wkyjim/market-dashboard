@@ -16,6 +16,7 @@
   var MA_PERIODS = Object.freeze([20, 50, 100, 200]);
   var HISTORY_WINDOWS = Object.freeze(["1y", "2y", "3y", "5y", "max"]);
   var MA_COLORS = Object.freeze({ 20: "#f59e0b", 50: "#a78bfa", 100: "#f472b6", 200: "#34d399" });
+  var EQUITY_TICKER_PATTERN = /^[A-Z][A-Z0-9.-]{0,11}$/;
   var DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
   function toNumber(value) {
@@ -262,6 +263,18 @@
     return origin + "?symbol=" + encodeURIComponent(clean) + "&window=" + encodeURIComponent(requested);
   }
 
+  /* Company equity history uses the gateway's `/equities-history` route which
+   * takes a strict uppercase ticker instead of a markets-history symbol. */
+  function buildEquityHistoryUrl(base, ticker, window) {
+    var origin = String(base || "").replace(/\/+$/, "");
+    if (!origin) throw new Error("Equity history gateway base URL is not configured");
+    var clean = String(ticker || "").trim();
+    if (!EQUITY_TICKER_PATTERN.test(clean)) throw new Error("A valid uppercase ticker is required");
+    var requested = window == null || window === "" ? "max" : String(window);
+    if (HISTORY_WINDOWS.indexOf(requested) === -1) throw new Error("Unsupported history window: " + requested);
+    return origin + "?ticker=" + encodeURIComponent(clean) + "&window=" + encodeURIComponent(requested);
+  }
+
   function gatewaySourceLabel(header) {
     if (header === "cache") return "Gateway cache";
     if (header === "stale-cache") return "Gateway stale cache";
@@ -312,6 +325,32 @@
       }
     }
     throw gatewayError || new Error("market_history_unavailable");
+  }
+
+  /* Company history fetch: same gateway headers/shaping as markets history,
+   * with no static snapshot fallback (company bars are never published in the
+   * static snapshot, so failures surface honestly instead of fabricating). */
+  async function fetchEquityHistory(options) {
+    var fetchImpl = options.fetchImpl || global.fetch;
+    var url = buildEquityHistoryUrl(options.gatewayBase, options.ticker, options.window);
+    var timeoutMs = options.timeoutMs == null ? 8000 : options.timeoutMs;
+    var signal = typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(timeoutMs) : undefined;
+    var response = await fetchImpl(url, { cache: "no-store", signal: signal });
+    if (!response.ok) {
+      var code = "";
+      try { code = (await response.json()).error || ""; } catch (_) { code = ""; }
+      var error = new Error(code || ("HTTP " + response.status));
+      error.status = response.status;
+      error.code = code;
+      throw error;
+    }
+    var body = await response.json();
+    var header = typeof response.headers?.get === "function" ? response.headers.get("x-markets-source") : null;
+    return {
+      shaped: shapeHistory(body),
+      sourceLabel: gatewaySourceLabel(header),
+      origin: "gateway"
+    };
   }
 
   /* Normalises lightweight-charts time values (ISO string, BusinessDay object
@@ -505,7 +544,9 @@
     tooltipRows: tooltipRows,
     legendText: legendText,
     buildHistoryUrl: buildHistoryUrl,
+    buildEquityHistoryUrl: buildEquityHistoryUrl,
     fetchMarketHistory: fetchMarketHistory,
+    fetchEquityHistory: fetchEquityHistory,
     timeKey: timeKey,
     formatValue: formatValue,
     formatVolume: formatVolume,

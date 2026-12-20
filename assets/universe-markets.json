@@ -2471,7 +2471,6 @@
       "datasetId": "public.economic_indicators",
       "sourceSeries": [
         "ECB:EXR:D.AUD.EUR.SP00.A",
-        "ECB:EXR:D.CNY.EUR.SP00.A",
         "ECB:EXR:D.GBP.EUR.SP00.A",
         "ECB:EXR:D.JPY.EUR.SP00.A",
         "ECB:EXR:D.USD.EUR.SP00.A"
@@ -2479,7 +2478,7 @@
       "observedAt": "2026-12-20T02:12:36.928Z",
       "sourceDate": "2026-12-18",
       "derivation": "derived from ECB EUR reference crosses; not a direct pair quote",
-      "methods": "EUR/USD=USD/EUR; GBP/USD=(USD/EUR)/(GBP/EUR); USD/JPY=(JPY/EUR)/(USD/EUR); AUD/USD=(USD/EUR)/(AUD/EUR); USD/CNY=(CNY/EUR)/(USD/EUR)"
+      "methods": "EUR/USD=USD/EUR; GBP/USD=(USD/EUR)/(GBP/EUR); USD/JPY=(JPY/EUR)/(USD/EUR); AUD/USD=(USD/EUR)/(AUD/EUR)"
     },
     {
       "symbol": "GBPUSD=X",
@@ -2519,7 +2518,6 @@
       "datasetId": "public.economic_indicators",
       "sourceSeries": [
         "ECB:EXR:D.AUD.EUR.SP00.A",
-        "ECB:EXR:D.CNY.EUR.SP00.A",
         "ECB:EXR:D.GBP.EUR.SP00.A",
         "ECB:EXR:D.JPY.EUR.SP00.A",
         "ECB:EXR:D.USD.EUR.SP00.A"
@@ -2527,7 +2525,7 @@
       "observedAt": "2026-12-20T02:12:36.928Z",
       "sourceDate": "2026-12-18",
       "derivation": "derived from ECB EUR reference crosses; not a direct pair quote",
-      "methods": "EUR/USD=USD/EUR; GBP/USD=(USD/EUR)/(GBP/EUR); USD/JPY=(JPY/EUR)/(USD/EUR); AUD/USD=(USD/EUR)/(AUD/EUR); USD/CNY=(CNY/EUR)/(USD/EUR)"
+      "methods": "EUR/USD=USD/EUR; GBP/USD=(USD/EUR)/(GBP/EUR); USD/JPY=(JPY/EUR)/(USD/EUR); AUD/USD=(USD/EUR)/(AUD/EUR)"
     },
     {
       "symbol": "JPY=X",
@@ -2567,7 +2565,6 @@
       "datasetId": "public.economic_indicators",
       "sourceSeries": [
         "ECB:EXR:D.AUD.EUR.SP00.A",
-        "ECB:EXR:D.CNY.EUR.SP00.A",
         "ECB:EXR:D.GBP.EUR.SP00.A",
         "ECB:EXR:D.JPY.EUR.SP00.A",
         "ECB:EXR:D.USD.EUR.SP00.A"
@@ -2575,7 +2572,7 @@
       "observedAt": "2026-12-20T02:12:36.928Z",
       "sourceDate": "2026-12-18",
       "derivation": "derived from ECB EUR reference crosses; not a direct pair quote",
-      "methods": "EUR/USD=USD/EUR; GBP/USD=(USD/EUR)/(GBP/EUR); USD/JPY=(JPY/EUR)/(USD/EUR); AUD/USD=(USD/EUR)/(AUD/EUR); USD/CNY=(CNY/EUR)/(USD/EUR)"
+      "methods": "EUR/USD=USD/EUR; GBP/USD=(USD/EUR)/(GBP/EUR); USD/JPY=(JPY/EUR)/(USD/EUR); AUD/USD=(USD/EUR)/(AUD/EUR)"
     },
     {
       "symbol": "AUDUSD=X",
@@ -2615,7 +2612,6 @@
       "datasetId": "public.economic_indicators",
       "sourceSeries": [
         "ECB:EXR:D.AUD.EUR.SP00.A",
-        "ECB:EXR:D.CNY.EUR.SP00.A",
         "ECB:EXR:D.GBP.EUR.SP00.A",
         "ECB:EXR:D.JPY.EUR.SP00.A",
         "ECB:EXR:D.USD.EUR.SP00.A"
@@ -2623,55 +2619,7 @@
       "observedAt": "2026-12-20T02:12:36.928Z",
       "sourceDate": "2026-12-18",
       "derivation": "derived from ECB EUR reference crosses; not a direct pair quote",
-      "methods": "EUR/USD=USD/EUR; GBP/USD=(USD/EUR)/(GBP/EUR); USD/JPY=(JPY/EUR)/(USD/EUR); AUD/USD=(USD/EUR)/(AUD/EUR); USD/CNY=(CNY/EUR)/(USD/EUR)"
-    },
-    {
-      "symbol": "USDCNY=X",
-      "name": "USD/CNY (ECB reference)",
-      "group": "FX",
-      "unit": "",
-      "value": 6.703756,
-      "date": "2026-12-18",
-      "change": -0.0196,
-      "changeUnit": "%",
-      "points": [
-        [
-          "2026-12-14",
-          6.692022
-        ],
-        [
-          "2026-12-15",
-          6.698593
-        ],
-        [
-          "2026-12-16",
-          6.71179
-        ],
-        [
-          "2026-12-17",
-          6.70507
-        ],
-        [
-          "2026-12-18",
-          6.703756
-        ]
-      ],
-      "source": {
-        "name": "European Central Bank via Universe-DB",
-        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
-      },
-      "datasetId": "public.economic_indicators",
-      "sourceSeries": [
-        "ECB:EXR:D.AUD.EUR.SP00.A",
-        "ECB:EXR:D.CNY.EUR.SP00.A",
-        "ECB:EXR:D.GBP.EUR.SP00.A",
-        "ECB:EXR:D.JPY.EUR.SP00.A",
-        "ECB:EXR:D.USD.EUR.SP00.A"
-      ],
-      "observedAt": "2026-12-20T02:12:36.928Z",
-      "sourceDate": "2026-12-18",
-      "derivation": "derived from ECB EUR reference crosses; not a direct pair quote",
-      "methods": "EUR/USD=USD/EUR; GBP/USD=(USD/EUR)/(GBP/EUR); USD/JPY=(JPY/EUR)/(USD/EUR); AUD/USD=(USD/EUR)/(AUD/EUR); USD/CNY=(CNY/EUR)/(USD/EUR)"
+      "methods": "EUR/USD=USD/EUR; GBP/USD=(USD/EUR)/(GBP/EUR); USD/JPY=(JPY/EUR)/(USD/EUR); AUD/USD=(USD/EUR)/(AUD/EUR)"
     },
     {
       "symbol": "DFF",
@@ -2705,7 +2653,9 @@
         "url": "https://fred.stlouisfed.org/series/DFF"
       },
       "datasetId": "public.economic_indicators",
-      "sourceSeries": "DFF",
+      "sourceSeries": [
+        "DFF"
+      ],
       "observedAt": "2026-12-18T00:27:08.323Z",
       "sourceDate": "2026-12-16",
       "derivation": "direct official policy rate"

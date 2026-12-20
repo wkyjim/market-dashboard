@@ -41,6 +41,7 @@ const nav = { overview: "Overview", news: "News & Catalysts", markets: "Global M
   calendar: "Calendar", equity: "Equity Research", archive: "Research Archive" };
 const aliases = { "cross-asset": "markets", "short-positioning": "risk", report: "overview", explorer: "equity" };
 const state = { group: "", symbol: "^GSPC", chartWindow: "max", ma: [20, 50],
+  equitySymbol: "", equityWindow: "max", equityMa: [20, 50],
   sectorPeriod: "20", sector: "",
   ideaFilter: "", opportunityView: "published", newsFilter: "", newsQuery: "", timezone: "Asia/Hong_Kong",
   window: "week", eventType: "", importance: "", symbolFilter: "", sort: {} };
@@ -50,13 +51,16 @@ let baseMarkets = [];
 let universeRefreshError = "";
 const UNIVERSE_GATEWAY = "https://markets.138.2.69.165.sslip.io/markets-snapshot";
 const HISTORY_GATEWAY = UNIVERSE_GATEWAY.replace(/\/markets-snapshot$/, "/markets-history");
+const EQUITY_HISTORY_GATEWAY = UNIVERSE_GATEWAY.replace(/\/markets-snapshot$/, "/equities-history");
 const UNIVERSE_SNAPSHOT = "assets/universe-markets.json";
 const UNIVERSE_REFRESH_MS = 15 * 60 * 1000;
 // Phase 2D interactive chart: market-chart.js exposes a global namespace so the
 // page still loads without a build step; lightweight-charts is vendored under assets/vendor.
 const marketChart = globalThis.AegisMarketChart;
 let chartController = null;
+let equityChartController = null;
 const historyCache = new Map();
+const equityHistoryCache = new Map();
 const publicMarkdown = "data/public-market-report.md";
 
 function localDay(instant, zone) {
@@ -237,7 +241,7 @@ function overview(data) {
     <a href="#markets">Explore global markets</a></div></div></section>
     ${data.stale || old ? `<p class="callout section">Historical edition · Market data as of ${text(data.asOf)}.</p>` : ""}
     ${section("Global market tape", `<div class="strip">${featured.map(row => quote(row, data.asOf)).join("")}</div>
-    ${details("More market observations", `<div class="strip">${data.markets.filter(row => !featured.includes(row)).map(row => quote(row, data.asOf)).join("")}</div>`)}`, '<a href="#markets">All markets →</a>')}
+    ${details("More market snapshot rows", `<div class="strip">${data.markets.filter(row => !featured.includes(row)).map(row => quote(row, data.asOf)).join("")}</div>`)}`, '<a href="#markets">All markets →</a>')}
     <div class="grid section"><article class="panel"><p class="kicker">Daily research</p><h2>Investment brief</h2>
     ${data.brief.length ? `<p>${escape(data.brief[0])}</p>` + (data.brief.length > 1 ? details("Read the full brief", list(data.brief.slice(1))) : "") : empty()}
     </article><article class="panel"><p class="kicker">Research outlook</p><h2>Market regime</h2>
@@ -436,9 +440,7 @@ async function activateMarketsChart() {
     plot.hidden = true;
     if (legend) { legend.hidden = true; legend.textContent = ""; }
     status.classList.add("error");
-    status.textContent = symbol === "USD/CNH"
-      ? "USD/CNH is unavailable: no approved source series exists, and it is never mapped to an onshore or cross rate."
-      : `Daily history is unavailable for ${symbol} (${entry.error}). No data is fabricated or substituted.`;
+    status.textContent = `Daily history is unavailable for ${symbol} (${entry.error}). No data is fabricated or substituted.`;
     return;
   }
   const shaped = entry.shaped;
@@ -457,6 +459,132 @@ async function activateMarketsChart() {
   }
   status.innerHTML = chartStatusHtml(entry, shaped);
   syncMaToggleAvailability(shaped);
+}
+
+// --- Markets Phase 2.1C: Equity Research company history chart ----------------
+function activeEquityMaPeriods() {
+  const chosen = Array.isArray(state.equityMa) ? state.equityMa.map(Number) : [];
+  const all = marketChart?.MA_PERIODS ?? [20, 50, 100, 200];
+  return all.filter(period => chosen.includes(period));
+}
+
+function equityHistoryKey(ticker, window) {
+  return `${ticker}|${window}`;
+}
+
+// Company history comes from the authenticated markets gateway `/equities-history`
+// route (Universe-DB public.us_equities), never from neon-api and never from the
+// published snapshot. Failures are surfaced verbatim; no points are invented.
+async function loadEquityHistory(ticker, window) {
+  const key = equityHistoryKey(ticker, window);
+  if (equityHistoryCache.has(key)) return equityHistoryCache.get(key);
+  let entry;
+  try {
+    const result = await marketChart.fetchEquityHistory({
+      gatewayBase: EQUITY_HISTORY_GATEWAY, ticker, window
+    });
+    entry = { shaped: result.shaped, sourceLabel: result.sourceLabel, fetchedAt: Date.now(), error: "" };
+  } catch (error) {
+    entry = { shaped: null, sourceLabel: "", fetchedAt: Date.now(),
+      error: error?.message || "equity_history_unavailable" };
+  }
+  if (entry.shaped) equityHistoryCache.set(key, entry);
+  return entry;
+}
+
+function disposeEquityChart() {
+  if (!equityChartController) return;
+  try { equityChartController.destroy(); } catch { /* the plot node may already be detached */ }
+  equityChartController = null;
+}
+
+function equityChartStatusHtml(entry, shaped) {
+  const mode = shaped.kind === "ohlcv" ? "Candlestick + volume" : "Close line";
+  const truncated = shaped.truncated ? " · Truncated by the gateway page cap" : "";
+  return `${escape(mode)} · ${escape(entry.sourceLabel)} · /equities-history · ` +
+    `${shaped.range.count} observations · ${escape(shaped.range.start)} to ${escape(shaped.range.end)} · ` +
+    `window ${escape(shaped.window)}${escape(truncated)} · Coverage: stored Universe-DB ` +
+    `public.us_equities history (Massive daily bars); only returned sessions are plotted and no ` +
+    `points are fabricated. Daily/EOD, not intraday.`;
+}
+
+function syncEquityMaToggleAvailability(shaped) {
+  document.querySelectorAll("[data-equity-ma-toggle]").forEach(input => {
+    const period = Number(input.dataset.equityMaToggle);
+    const label = input.closest("label");
+    if (!label) return;
+    const enough = Boolean(shaped.maSufficient?.[period]);
+    const note = label.querySelector("[data-equity-ma-na]");
+    if (!enough && !note) {
+      const small = document.createElement("small");
+      small.dataset.equityMaNa = "";
+      small.textContent = "n/a";
+      label.appendChild(small);
+    } else if (enough && note) note.remove();
+    input.title = enough
+      ? `MA${period} uses the last ${period} observations`
+      : `n/a: ${shaped.range.count} observations is fewer than ${period}`;
+  });
+}
+
+function equityChartMarkup(symbol) {
+  const periods = activeEquityMaPeriods();
+  const windows = marketChart?.HISTORY_WINDOWS ?? ["max"];
+  const windowLabels = { max: "Max available", "5y": "5 years", "3y": "3 years", "2y": "2 years", "1y": "1 year" };
+  const maToggles = (marketChart?.MA_PERIODS ?? [20, 50, 100, 200]).map(period =>
+    `<label class="ma-toggle"><input type="checkbox" data-equity-ma-toggle="${period}"${periods.includes(period) ? " checked" : ""}><span>MA${period}</span></label>`).join("");
+  return `<h3>${escape(symbol)} · Company market history</h3>
+    <div class="toolbar"><label>History window<select data-equity-window>${windows.map(key => option(key, windowLabels[key] || key, state.equityWindow)).join("")}</select></label>
+    <button type="button" data-equity-history-reload>Reload history</button></div>
+    <div class="ma-toggles" role="group" aria-label="Moving average overlays">${maToggles}</div>
+    <p class="fine">Daily/EOD OHLCV candles and volume from Universe-DB public.us_equities via the authenticated markets gateway. MA20, MA50, MA100 and MA200 are computed in the browser from the returned history; a period with fewer observations than its window shows n/a and is not drawn.</p>
+    <div class="market-chart-status fine" role="status" aria-live="polite" data-equity-chart-status>Loading daily history…</div>
+    <div class="market-chart-legend" data-equity-chart-legend hidden></div>
+    <div class="market-chart" data-equity-market-chart hidden></div>`;
+}
+
+async function activateEquityChart() {
+  const status = $("[data-equity-chart-status]");
+  const plot = $("[data-equity-market-chart]");
+  const legend = $("[data-equity-chart-legend]");
+  if (!status || !plot) return;
+  if (!marketChart) {
+    status.classList.add("error");
+    status.textContent = "The chart module did not load; company history cannot be drawn.";
+    return;
+  }
+  const symbol = state.equitySymbol;
+  const window = state.equityWindow;
+  if (!symbol) return;
+  status.classList.remove("error");
+  status.textContent = "Loading daily history…";
+  const entry = await loadEquityHistory(symbol, window);
+  if (state.equitySymbol !== symbol || state.equityWindow !== window) return;
+  if (!$("[data-equity-market-chart]") || !plot.isConnected) return;
+  if (!entry.shaped) {
+    disposeEquityChart();
+    plot.hidden = true;
+    if (legend) { legend.hidden = true; legend.textContent = ""; }
+    status.classList.add("error");
+    status.textContent = `Company history is unavailable for ${symbol} (${entry.error}). No data is fabricated or substituted.`;
+    return;
+  }
+  const shaped = entry.shaped;
+  try {
+    disposeEquityChart();
+    plot.hidden = false;
+    if (legend) legend.hidden = false;
+    equityChartController = marketChart.createMarketChart(plot, {
+      shaped, activePeriods: activeEquityMaPeriods(), legend
+    });
+  } catch {
+    plot.hidden = true;
+    status.classList.add("error");
+    status.textContent = "Interactive chart could not be initialised (the chart library is unavailable).";
+    return;
+  }
+  status.innerHTML = equityChartStatusHtml(entry, shaped);
+  syncEquityMaToggleAvailability(shaped);
 }
 
 function marketsPage(data) {
@@ -483,7 +611,7 @@ function marketsPage(data) {
     <div class="market-chart-status fine" role="status" aria-live="polite" data-chart-status>Loading daily history…</div>
     <div class="market-chart-legend" data-chart-legend hidden></div>
     <div class="market-chart" data-market-chart hidden></div></div>` +
-    section("Market observations", `<div class="panel">${sortable("markets", "Change is from the prior available observation. Rates and spreads change in basis points. Stale marks an older observation; unavailable values stay blank.", ["Instrument","Asset class","Level","Change","Observed"],
+    section("Market Snapshot", `<div class="panel">${sortable("markets", "Change is from the prior available observation. Rates and spreads change in basis points. Stale marks an older observation; unavailable values stay blank.", ["Instrument","Asset class","Level","Change","Observed"],
       rows.map(row => {
         const stale = data.marketsSnapshot?.observationAsOf && row.date && row.date < data.marketsSnapshot.observationAsOf;
         return [[row.name], [row.group], [row.value, fmt(row.value) + " " + escape(unitLabel(row.unit))],
@@ -779,9 +907,17 @@ function render(navigate = false) {
     else anchor.removeAttribute("aria-current");
   });
   disposeMarketChart();
+  disposeEquityChart();
   $("#main").innerHTML = payload ? pages[page](payload.current) :
     head(nav[page], "The investor data feed is currently unavailable.") + empty("Try again when a research edition is available.");
   if (page === "markets") activateMarketsChart();
+  if (page === "equity" && state.equitySymbol) {
+    const result = $(".lookup-result");
+    if (result) {
+      result.innerHTML = equityChartMarkup(state.equitySymbol);
+      activateEquityChart();
+    }
+  }
   if (hash === "report") {
     const report = $("#daily-research");
     if (report) {
@@ -795,6 +931,12 @@ function render(navigate = false) {
 }
 
 document.addEventListener("click", async event => {
+  const equityReload = event.target.closest("[data-equity-history-reload]");
+  if (equityReload) {
+    equityHistoryCache.delete(equityHistoryKey(state.equitySymbol, state.equityWindow));
+    await activateEquityChart();
+    return;
+  }
   const reload = event.target.closest("[data-history-reload]");
   if (reload) {
     historyCache.delete(marketHistoryKey(state.symbol, state.chartWindow));
@@ -817,6 +959,21 @@ document.addEventListener("click", async event => {
 });
 
 document.addEventListener("change", event => {
+  const equityToggle = event.target.closest?.("[data-equity-ma-toggle]");
+  if (equityToggle) {
+    const period = Number(equityToggle.dataset.equityMaToggle);
+    const chosen = new Set(activeEquityMaPeriods());
+    if (equityToggle.checked) chosen.add(period); else chosen.delete(period);
+    state.equityMa = [...chosen].sort((a, b) => a - b);
+    equityChartController?.setActiveMAs(state.equityMa);
+    return;
+  }
+  const equityWindow = event.target.closest?.("[data-equity-window]");
+  if (equityWindow) {
+    state.equityWindow = event.target.value;
+    activateEquityChart();
+    return;
+  }
   const toggle = event.target.closest?.("[data-ma-toggle]");
   if (toggle) {
     const period = Number(toggle.dataset.maToggle);
@@ -840,16 +997,6 @@ async function marketData(path) {
   return (await response.json()).data;
 }
 
-function historyPoints(rows) {
-  const ordered = new Map();
-  for (const row of Array.isArray(rows) ? rows : []) {
-    if (/^\d{4}-\d{2}-\d{2}$/.test(row.date) && Number.isFinite(row.close) && Number.isFinite(Date.parse(row.date))) {
-      ordered.set(row.date, row.close);
-    }
-  }
-  return [...ordered].sort(([a], [b]) => a.localeCompare(b));
-}
-
 document.addEventListener("click", async event => {
   const refresh = event.target.closest("[data-refresh-markets]");
   if (!refresh) return;
@@ -870,26 +1017,30 @@ document.addEventListener("submit", async event => {
   event.preventDefault();
   const result = event.target.nextElementSibling;
   const symbol = String(new FormData(event.target).get("ticker")).trim().toUpperCase();
+  if (!/^[A-Z][A-Z0-9.-]{0,11}$/.test(symbol)) {
+    result.innerHTML = empty("Enter a valid ticker (letters, digits, dot or hyphen).");
+    return;
+  }
+  if (kind === "equity") {
+    state.equitySymbol = symbol;
+    state.equityWindow = "max";
+    result.innerHTML = equityChartMarkup(symbol);
+    await activateEquityChart();
+    return;
+  }
   const base = globalThis.MARKET_DASHBOARD_CONFIG?.marketApiBaseUrl;
-  if (!/^[A-Z][A-Z0-9.-]{0,11}$/.test(symbol) || typeof base !== "string" || !base) {
+  if (typeof base !== "string" || !base) {
     result.innerHTML = empty("Market data lookup is unavailable in this edition.");
     return;
   }
-  result.innerHTML = empty("Loading market observations…");
+  result.innerHTML = empty("Loading market snapshot…");
   try {
-    const path = kind === "short" ? "/short-analytics/latest/" + encodeURIComponent(symbol) :
-      "/equities/history/" + encodeURIComponent(symbol) + "?limit=90";
-    const data = await marketData(path);
-    if (kind === "short") {
-      if (!data || data.ticker !== symbol) throw new Error("Unavailable");
-      result.innerHTML = `<h3>${escape(symbol)} · Published short positioning</h3>
-        <p>Short interest ${fmt(data.short_interest, 0)} · Days to cover ${fmt(data.days_to_cover)}
-        · Short interest change ${move(data.si_change_pct_latest)}</p>
-        <p class="fine">Settlement ${text(data.latest_si_settlement_date)} · Publication ${text(data.latest_si_publication_date)}</p>`;
-    } else {
-      const points = historyPoints(data);
-      result.innerHTML = `<h3>${escape(symbol)} · Historical closes</h3>${chart({ name: symbol, points, unit: "" }, 90)}`;
-    }
+    const data = await marketData("/short-analytics/latest/" + encodeURIComponent(symbol));
+    if (!data || data.ticker !== symbol) throw new Error("Unavailable");
+    result.innerHTML = `<h3>${escape(symbol)} · Published short positioning</h3>
+      <p>Short interest ${fmt(data.short_interest, 0)} · Days to cover ${fmt(data.days_to_cover)}
+      · Short interest change ${move(data.si_change_pct_latest)}</p>
+      <p class="fine">Settlement ${text(data.latest_si_settlement_date)} · Publication ${text(data.latest_si_publication_date)}</p>`;
   } catch {
     result.innerHTML = empty("No observations are available for that ticker.");
   }
