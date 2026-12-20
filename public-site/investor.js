@@ -39,6 +39,7 @@ let payload;
 let loaded = false;
 let baseMarkets = [];
 let universeRefreshError = "";
+const UNIVERSE_GATEWAY = "https://markets.138.2.69.165.sslip.io/markets-snapshot";
 const UNIVERSE_SNAPSHOT = "assets/universe-markets.json";
 const UNIVERSE_REFRESH_MS = 15 * 60 * 1000;
 const publicMarkdown = "data/public-market-report.md";
@@ -244,7 +245,7 @@ function scenarioSection(data) {
     : `<div class="panel">${empty(data.scenarioReason || "No validated directional scenarios were published.")}</div>`;
 }
 
-function mergeUniverseMarkets(current, snapshot, base) {
+function mergeUniverseMarkets(current, snapshot, base, sourceLabel = "") {
   const incoming = new Map((snapshot?.series ?? []).map(row => [row.symbol, row]));
   const merged = (base ?? current.markets).map(row => {
     const next = incoming.get(row.symbol);
@@ -261,7 +262,7 @@ function mergeUniverseMarkets(current, snapshot, base) {
   return { ...current, markets: merged, marketsSnapshot: {
     schema: snapshot.schema, generatedAt: snapshot.generatedAt, retrievedAt: snapshot.retrievedAt,
     observationAsOf: snapshot.observationAsOf, api: snapshot.api, coverage: snapshot.coverage,
-    notes: snapshot.notes } };
+    notes: snapshot.notes, sourceLabel } };
 }
 
 function universeStatus(data) {
@@ -275,31 +276,47 @@ function universeStatus(data) {
   const age = Date.now() - Date.parse(snapshot.retrievedAt);
   const stale = !Number.isFinite(age) || age > 24 * 60 * 60 * 1000;
   const unsupported = (snapshot.coverage?.unsupported ?? []).map(row => row.assetClass).filter(Boolean);
+  const source = snapshot.sourceLabel || "Universe-DB snapshot";
   return `<div class="markets-refresh" role="status" aria-live="polite"><span>` +
-    `${stale ? '<span class="badge stale">Stale snapshot</span>' : '<span class="badge">Universe-DB snapshot</span>'} ` +
+    `${stale ? '<span class="badge stale">Stale snapshot</span>' : `<span class="badge">${escape(source)}</span>`} ` +
     `Observed ${text(snapshot.observationAsOf)} · Retrieved ${text(dateTime(snapshot.retrievedAt))} HKT · ` +
-    `Daily/EOD, not real-time.` +
+    `${escape(source)} · Daily/EOD, not real-time.` +
     (unsupported.length ? ` Unavailable from Universe-DB: ${escape(unsupported.join(", "))}.` : "") +
     `${universeRefreshError ? " " + escape(universeRefreshError) : ""}</span>${button}</div>`;
+}
+
+async function fetchUniverseSnapshot(url, kind) {
+  const response = await fetch(`${url}${url.includes("?") ? "&" : "?"}v=${Date.now()}`, {
+    cache: "no-store", signal: AbortSignal.timeout(8000)
+  });
+  if (!response.ok) throw new Error("Unavailable");
+  const snapshot = await response.json();
+  if (snapshot.schema !== "aegis-universe-markets-v1" || !Array.isArray(snapshot.series)) {
+    throw new Error("Unsupported snapshot");
+  }
+  const header = response.headers.get("x-markets-source");
+  const sourceLabel = kind === "gateway"
+    ? (header === "cache" ? "Gateway cache" : "Live gateway")
+    : "Static fallback";
+  return { snapshot, sourceLabel };
 }
 
 async function loadUniverseSnapshot({ renderAfter = true } = {}) {
   if (!payload?.current || !document.querySelector("main")) return false;
   universeRefreshError = "";
   try {
-    const response = await fetch(`${UNIVERSE_SNAPSHOT}?v=${Date.now()}`, {
-      cache: "no-store", signal: AbortSignal.timeout(8000)
-    });
-    if (!response.ok) throw new Error("Unavailable");
-    const snapshot = await response.json();
-    if (snapshot.schema !== "aegis-universe-markets-v1" || !Array.isArray(snapshot.series)) {
-      throw new Error("Unsupported snapshot");
+    let result;
+    try {
+      result = await fetchUniverseSnapshot(UNIVERSE_GATEWAY, "gateway");
+    } catch {
+      result = await fetchUniverseSnapshot(UNIVERSE_SNAPSHOT, "static");
+      universeRefreshError = "Live gateway unavailable; showing the static fallback snapshot.";
     }
-    payload.current = mergeUniverseMarkets(payload.current, snapshot, baseMarkets);
+    payload.current = mergeUniverseMarkets(payload.current, result.snapshot, baseMarkets, result.sourceLabel);
     if (renderAfter) render();
     return true;
   } catch {
-    universeRefreshError = "Universe-DB snapshot refresh failed; showing the previous snapshot or published fallback.";
+    universeRefreshError = "Universe-DB live gateway and static snapshot are unavailable; showing the last published research observations.";
     if (renderAfter) render();
     return false;
   }
