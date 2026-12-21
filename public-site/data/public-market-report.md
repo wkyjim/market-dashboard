@@ -1,47 +1,49 @@
 # AEGIS Public Market Report
 
-Research edition: 2026-12-19T13:39:39.131Z
+Research edition: 2026-12-21T12:46:32.163Z
 
 Market data as of: 2026-12-18
 
 ## Market regime
 
-- A defensive, selective stance fits restrictive policy, sticky inflation and slowing activity; the S\&P 500's rebound needs sustained breadth and flow confirmation, while credit compensation remains attractive only if stress stays concentrated.
+- Tactically, a narrow AI-led rebound with weak breadth and persistent outflows favors selective quality, low-volatility, equal-weight and defensive exposure; no broad risk-on confirmation.
 
 ## Investment brief
 
-- Restrictive policy with sticky inflation and slowing activity: 2-year at 4.819% and 10-year at 4.976%, 2-year 0.679% above policy, flash PMI 51.3 and factory output 49.2.
-- Wide credit spreads and fragile flows: HY OAS 3.89% and IG OAS 1.03% at 99.6th/100th 252-day percentiles, while SPY's -2.64 flow z-score and IBIT's -$4.339 billion 20-day outflow signal risk-off.
-- S\&P 500 closed at 7301.33, up 1.46% on the day and 3.33% over five days, but only 41.45% of members were above their 50-day average; IVV led with a $9.52 billion 20-day inflow.
-- TLT and IEF flow z-scores were positive at 1.2234 and 1.3822, yet IBIT posted a -$4.339 billion 20-day outflow and SHY was at -0.7218, showing bifurcated bond-fund demand.
-- Credit OVERWEIGHT/SELECTIVE: wide HY and IG spreads at 99.6th/100th percentiles offer compensation, but stress concentrated in CCC and selected AI-related borrowers limits breadth.
-- Relative-strength rotation in Communication Services and Real Estate: XLC's 9.32% 20-day relative gain and XLRE's 11.55% 60-day relative gain are the clearest signals, though 5-day lags and missing valuation data temper conviction.
+- Restrictive policy and sticky inflation keep yields elevated and the dollar strong.
+- Slowing activity, weak breadth and persistent ETF outflows offset a narrow AI-led rebound.
+- Wide HY spreads at the 99.6th percentile offer cheap carry but selective stress argues against broad risk.
+- S\&P 500 at 7,301.33 with only 41.45% above its 50-day average; a 1.46% daily rise was a narrow large-cap relief rally.
+- HY OAS at 3.89% and a 10-year real yield of 2.86% support risk-off, while IVV's $9.52bn inflow contrasts with IBIT's -$4.339bn outflow.
+- Crude at $81.05 and Brent at $88.23 rose, but Henry Hub fell to $3.571 and XLE flows were negative.
+- Wide HY spreads at the 99.6th percentile offer cheap carry compensation if selective stress does not broaden.
+- A faster disinflation or dovish Fed/ECB repricing could weaken the dollar and support gold and other real assets.
 
 ## Macro analysis
 
-- The latest canonical data are October 2026: CPI headline inflation is 4.08% year over year (M01) while core CPI is 2.87% (M02), and unemployment is 4.1% (M05) with payrolls up 165,000 (M06). Q3 2026 real GDP rose 4.3% annualized, up from 2.2% in Q2 (Q-MACRO-BEA-GDP-20261125), but the December flash composite PMI fell to 51.3 from 53.7, with factory output at 49.2, the first contraction since May 2025 (Q-MACRO-REUTERS-PMI-20261216). The December 9 FOMC raised the target range by 25 basis points to 4.00%-4.25% and called inflation elevated without forward guidance (Q-MACRO-FED-FOMC-20261209). The effective federal funds rate was 4.14% on December 16 (M09) and 4.14% on December 17 (OM01), unchanged day over day. The mix is strong activity plus persistent inflation, with a timely growth slowdown; policy remains restrictive. Forward view: inflation keeps the Fed cautious, while PMI weakness argues against further tightening.
-- The December 9 FOMC raised the target range by 25 bp to 4.00%-4.25% with no forward guidance, while the effective fed funds rate was 4.14% on December 16 and 4.14% on December 17; October CPI was 4.08% headline and 2.87% core, with unemployment at 4.1% and payrolls up 165,000, and Q3 2026 real GDP rose 4.3% annualized before the December flash PMI fell to 51.3 and factory output to 49.2.
-- The 2-year yield at 4.819% and 10-year at 4.976% leave the 2-year 0.679% above policy, with a positively sloped curve (10Y-2Y 0.157%; 30Y-5Y 0.550%) and a 10-year near its 252nd percentile at 84.92%; the dollar index at 106.441 and wide HY OAS at 3.89% (99.6th percentile) point to tighter financial conditions and cheap credit compensation, while TLT/IEF flow z-scores of 1.2234/1.3822 contrast with SHY at -0.7218.
+- The latest database macro print is October 2026: CPI headline is 4.08% year over year (M01) and core CPI 2.87% (M02), while unemployment is 4.1% (M05) and payrolls rose 165.0 thousand (M06). Q3 2026 real GDP was 4.3% annualized, with PCE prices at 2.1% and core PCE at 2.5% (Q-MACRO-BEA-GDP-20261125). The December 9 FOMC raised the target range to 4.00%-4.25% and called inflation elevated (Q-MACRO-FED-FOMC-20261209). The effective federal funds rate is 4.14% (M09, OM01). The December flash composite PMI fell to 51.3 from 53.7, with factory output at 49.2, the first contraction since May 2025 (Q-MACRO-REUTERS-PMI-20261216). This is a growth-inflation mix: strong Q3 activity but a sharp December slowdown and persistent inflation. The policy impulse is restrictive; the key question is whether the PMI slowdown feeds into weaker hiring and inflation. The October data are stale relative to the December policy and PMI observations.
+- The December 9 FOMC raised the target range to 4.00%-4.25% and called inflation elevated, while the effective fed funds rate was 4.14% on 2026-12-16; October CPI was 4.08% headline and 2.87% core, and the December flash PMI fell to 51.3 from 53.7 with factory output at 49.2, so policy remains restrictive and the key question is whether the PMI slowdown feeds into hiring and inflation.
+- The 2-year at 4.819% and 10-year at 4.976% leave the 2-year 0.679% above policy, the 10-year real yield was 2.86% and the 10-year breakeven 2.14% near its 252-day median of 2.32%, and the MOVE index was 87.0404, indicating restrictive conditions with low rate volatility; HY OAS was 3.89% at the 99.6th percentile and IG OAS 1.03% at the 100th percentile, so credit compensation is cheap even as ETF flows show large-cap and money-market inflows alongside crypto and quality outflows.
 
 ## Cross-asset outlook
 
-- equities: NEUTRAL — The S\&P 500 at 7301.33 and Nasdaq 100 at 27826.7617 rebounded but remain down over 60 days with weak breadth, while the Fed found valuations rich and the equity premium low.
-- rates: NEUTRAL — The 2-year at 4.819% and 10-year at 4.976% are restrictive with a positively sloped curve, but the 10-year's 84.92nd percentile limits further upside and TLT/IEF flows are positive.
-- credit: OVERWEIGHT — HY OAS at 3.89% and IG OAS at 1.03% are at 99.6th and 100th 252-day percentiles, providing wide compensation, though stress is concentrated in CCC and selected AI-related borrowers.
-- fx: UNDERWEIGHT — The dollar index at 106.441 and EUR/USD at 1.0671 reflect US rate and inflation advantages, with the ECB and BOJ paths gradual, but no direct FX valuation evidence is supplied.
-- energy: NEUTRAL — WTI at $81.05 and Brent at $88.23 are supported by supply-risk headlines and inventory draws, but the EIA expects Q4 2026 stock builds above 1 million b/d and 2027 Brent averaging $85/b, while gas at $3.571 is weak and XLE saw outflows.
-- metals: NEUTRAL — Gold at $3,675.10 and silver at $43.105 face dollar and real-rate pressure, but GLD's 20-day flow z-score is 0.232 and the WGC sees 10%-20% upside in a 2027 slowdown with another 10% downside risk.
-- crypto: UNDERWEIGHT — Bitcoin at $45,702.83 and Ether at $1,514.79 remain down sharply over 20 and 60 days, and IBIT's 20-day flow z-score is -2.20 with -$4.339 billion of net flows, indicating persistent institutional selling.
+- equities: NEUTRAL — A narrow relief rally with weak breadth and SPY outflows argues against a broad overweight, while rich valuations and a low equity risk premium cap upside.
+- rates: NEUTRAL — Restrictive policy, a 4.976% 10-year and a 2.86% real yield near their medians support neutral duration with the belly preferred.
+- credit: NEUTRAL — Wide HY and IG spreads at extreme percentiles offer compensation, but selective stress, an issuance slump and absent default data keep risk-adjusted appeal uncertain.
+- fx: OVERWEIGHT — A 106.441 dollar and a 2-year 0.679% above policy support a strong-dollar bias, though stale foreign yields and positioning limit confidence.
+- energy: NEUTRAL — Crude at $81.05 and Brent at $88.23 with supply disruptions and inventory draws is offset by gas weakness, XLE outflows and an IEA surplus forecast.
+- metals: UNDERWEIGHT — Gold at $3,675.10 and silver at $43.105 face a 106.441 dollar and a 2.86% real yield, with a January rate-hike risk, though GLD inflows are modest.
+- crypto: UNDERWEIGHT — Bitcoin at $47,046.84 and Ether at $1,563.36 remain down over 20 and 60 days, and IBIT's -2.20 flow z-score with -$4.339bn 20-day flows keep downside risk elevated.
 
 ## Risks and monitoring
 
-- Inflation remains elevated and could reaccelerate, keeping policy restrictive and pressuring duration and gold.
-- A broader credit break beyond CCC and selected AI-related borrowers would invalidate the selective-stress interpretation.
+- A sharper growth slowdown than the December flash PMI suggests, with weaker payrolls and spending, could force a policy reassessment.
+- Sticky inflation preventing policy easing and keeping rates restrictive could pressure valuations and the low equity risk premium.
 
 ## Undated research catalysts
 
-- A Fed pause or easing signal that reduces policy uncertainty.
-- A sustained 20-day relative gain in Communication Services, Real Estate or Utilities.
+- A faster disinflation print or a dovish Fed/ECB repricing would weaken the dollar and support gold and real assets.
+- Improved breadth and less negative SPY/IBIT flow z-scores would resolve the equity rebound-versus-weak-flows divergence.
 
 ## Published investment ideas
 
@@ -49,7 +51,7 @@ No investment-ready ideas were published in this edition.
 
 ## ETF flows
 
-Coverage: 65 master tickers · 61 with flow support (44 current, 17 stale) · 4 unsupported (QQQ, RSP, VEA, VWO). Observation date: 2026-12-18; 61 rows published, including 17 stale rows shown at their own observation date (CIBR, DIA, GRID, JNK, SPY, XAR, XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY)
+Coverage: 65 master tickers · 61 with flow support (46 current, 15 stale) · 4 unsupported (QQQ, RSP, VEA, VWO). Observation date: 2026-12-18; 61 rows published, including 15 stale rows shown at their own observation date (DIA, JNK, SPY, XAR, XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY)
 
 Flow is in US dollars. Flow/AUM is the rolling 20- or 60-session sum of the daily flow/AUM fraction. Returns and the price change are percent. z-scores are standard deviations of the daily flow/AUM ratio over a 20- or 60-observation window. N/A means the source has no value and is never zero; a zero flow is only published when the source proves no creation or redemption. Rolling windows: unverified short lookback for EEM, NLR
 
@@ -57,7 +59,7 @@ Flow is in US dollars. Flow/AUM is the rolling 20- or 60-session sum of the dail
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | ACWI | 2026-12-18 | 178,678,774.8 | 940,788,199.6 | 1,925,729,341 | 2,698,010,936.4 | 0.0054 | 0.0593 | 0.46 | 1.04 | 1 | 0.86 | 149.01 | 1 | Accumulation | inflow | issuer: BlackRock historical | no |
 | AGG | 2026-12-18 | 0 | 817,904,291.9 | 885,936,256.8 | 1,737,762,772.6 | 0 | 0.0064 | -0.43 | -0.23 | -0.28 | -0.02 | 95.54 | -0.28 | Quiet Accumulation | inflow | issuer: BlackRock historical | no |
-| CIBR | 2026-12-17 | 178,607,652.62 | 170,190,639.78 | 992,147,759.52 | 1,861,655,468.71 | 0.009 | 0.0549 | 1.61 | 2.24 | 2.85 | 16.18 | 111.6 | 2.85 | Accumulation | inflow | issuer: First Trust price history | yes |
+| CIBR | 2026-12-18 | 719,197,798.75 | 888,286,897.84 | 1,623,413,800.76 | 2,550,065,718.59 | 0.0114 | 0.0624 | 1.87 | 2.69 | 4.27 | 20.76 | 116.36 | 4.27 | Accumulation | inflow | issuer: First Trust price history | no |
 | DGRO | 2026-12-18 | 46,709,943.6 | 1,300,747,503.7 | 1,499,823,333.15 | 2,020,434,369.55 | 0.001 | 0.0233 | -0.04 | 0.23 | 1.21 | -0.52 | 77.89 | 1.21 | Buying Weakness | N/A | issuer: BlackRock historical | no |
 | DIA | 2026-12-17 | 220,581,393.75 | 717,273,510.05 | 1,698,591,355.1 | 1,582,904,552.75 | 0.0051 | 0.0384 | 0.57 | 0.54 | 2.25 | -2.29 | 490.23 | 2.25 | Buying Weakness | N/A | issuer: State Street / SPDR navhist | yes |
 | DYNF | 2026-12-18 | 142,018,954 | 209,840,984.05 | 494,097,590.4 | 2,997,216,900.6 | 0.0035 | 0.0164 | 1.2 | 1.28 | 1.62 | 2.07 | 64.61 | 1.62 | Accumulation | neutral | issuer: BlackRock historical | no |
@@ -65,7 +67,7 @@ Flow is in US dollars. Flow/AUM is the rolling 20- or 60-session sum of the dail
 | EFA | 2026-12-18 | 0 | 803,377,105.2 | 1,810,178,967 | 2,121,796,812 | 0 | 0.022 | -0.49 | -0.3 | 0.33 | -1.13 | 97.66 | 0.33 | Buying Weakness | inflow | issuer: BlackRock historical | no |
 | GLD | 2026-12-18 | 1,661,744,155 | 652,270,355.8 | 173,150,079.8 | -1,766,958,617.5 | 0.0095 | -0.0028 | 2.96 | 3.48 | -1.53 | -0.36 | 333.99 | -1.53 | Distribution | inflow | issuer: State Street / SPDR navhist | no |
 | GOVT | 2026-12-18 | 37,545,123.9 | 88,535,540.1 | -221,379,230.7 | -3,565,103,102.2 | 0.001 | -0.0057 | 0.58 | 0.41 | -0.27 | -0.16 | 22.09 | -0.27 | Distribution | N/A | issuer: BlackRock historical | no |
-| GRID | 2026-12-17 | -63,597,378.41 | -138,485,096.8 | -399,805,599.85 | -409,144,816.51 | -0.0065 | -0.04 | -2.05 | -1.19 | 3.58 | 1.77 | 157.92 | 3.58 | Price Up / Flow Out | N/A | issuer: First Trust price history | yes |
+| GRID | 2026-12-18 | -15,579,809.61 | -154,424,045.5 | -400,312,581.51 | -451,419,987.97 | -0.0015 | -0.04 | 0.21 | -0.2 | 0.69 | 4.32 | 159.01 | 0.69 | Price Up / Flow Out | N/A | issuer: First Trust price history | no |
 | HYG | 2026-12-18 | -265,488,727 | 251,126,279.7 | 1,296,081,990.1 | 2,989,189,906.1 | -0.0146 | 0.0763 | -1.53 | -1.13 | -0.29 | -0.64 | 76.04 | -0.29 | Buying Weakness | neutral | issuer: BlackRock historical | no |
 | IAU | 2026-12-18 | 0 | -41,655,858 | -80,871,048.25 | -445,003,500.35 | 0 | -0.0015 | 0.09 | 0.19 | -1.54 | -0.32 | 68.5 | -1.54 | Distribution | neutral | issuer: BlackRock historical | no |
 | IBIT | 2026-12-18 | -36,107,226.4 | -524,529,858.6 | -4,339,171,734.48 | -5,412,961,643.24 | -0.0011 | -0.0981 | 0.75 | 0.22 | -0.88 | -26.4 | 25.82 | -0.88 | Distribution | outflow | issuer: BlackRock historical | no |
