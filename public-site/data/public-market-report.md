@@ -1,49 +1,47 @@
 # AEGIS Public Market Report
 
-Research edition: 2026-12-21T12:46:32.163Z
+Research edition: 2026-12-21T13:16:20.946Z
 
 Market data as of: 2026-12-18
 
 ## Market regime
 
-- Tactically, a narrow AI-led rebound with weak breadth and persistent outflows favors selective quality, low-volatility, equal-weight and defensive exposure; no broad risk-on confirmation.
+- A cautious, quality- and large-cap-biased stance fits the narrow rebound, weak breadth and restrictive backdrop; rate-sensitive sectors need disinflation to improve.
 
 ## Investment brief
 
-- Restrictive policy and sticky inflation keep yields elevated and the dollar strong.
-- Slowing activity, weak breadth and persistent ETF outflows offset a narrow AI-led rebound.
-- Wide HY spreads at the 99.6th percentile offer cheap carry but selective stress argues against broad risk.
-- S\&P 500 at 7,301.33 with only 41.45% above its 50-day average; a 1.46% daily rise was a narrow large-cap relief rally.
-- HY OAS at 3.89% and a 10-year real yield of 2.86% support risk-off, while IVV's $9.52bn inflow contrasts with IBIT's -$4.339bn outflow.
-- Crude at $81.05 and Brent at $88.23 rose, but Henry Hub fell to $3.571 and XLE flows were negative.
-- Wide HY spreads at the 99.6th percentile offer cheap carry compensation if selective stress does not broaden.
-- A faster disinflation or dovish Fed/ECB repricing could weaken the dollar and support gold and other real assets.
+- Restrictive, inflation-sensitive policy: Dec 9 FOMC raised the target range to 4.00%-4.25% and called inflation elevated; the effective funds rate was 4.14% on 2026-12-16.
+- Slowing near-term activity: December flash composite PMI fell to 51.3 from 53.7 and factory output fell to 49.2, while Q3 GDP strength and stable labor conditions contrast.
+- Narrow large-cap rebound: S\&P 500 up 1.75% over 20 days, but only 41.45% above 50-day and 50.1% above 200-day averages, with 0.0% new highs and 0.21% new lows on 2026-12-18.
+- Wide credit and high long-end yields: HY OAS at a 99.6th percentile, 10-year at 4.976%, 30-year at 5.374%, and MOVE low at 87.04; HYG/LQD flow z-scores were near neutral.
+- Neutral equities: large-cap inflows and a 1.75% 20-day return contrast with weak breadth and rich valuations, so a neutral stance fits the narrow rebound.
+- Neutral credit: wide HY and IG spreads at extreme percentiles leave little cushion, but neutral flows and concentrated CCC/BB stress support neutrality.
 
 ## Macro analysis
 
-- The latest database macro print is October 2026: CPI headline is 4.08% year over year (M01) and core CPI 2.87% (M02), while unemployment is 4.1% (M05) and payrolls rose 165.0 thousand (M06). Q3 2026 real GDP was 4.3% annualized, with PCE prices at 2.1% and core PCE at 2.5% (Q-MACRO-BEA-GDP-20261125). The December 9 FOMC raised the target range to 4.00%-4.25% and called inflation elevated (Q-MACRO-FED-FOMC-20261209). The effective federal funds rate is 4.14% (M09, OM01). The December flash composite PMI fell to 51.3 from 53.7, with factory output at 49.2, the first contraction since May 2025 (Q-MACRO-REUTERS-PMI-20261216). This is a growth-inflation mix: strong Q3 activity but a sharp December slowdown and persistent inflation. The policy impulse is restrictive; the key question is whether the PMI slowdown feeds into weaker hiring and inflation. The October data are stale relative to the December policy and PMI observations.
-- The December 9 FOMC raised the target range to 4.00%-4.25% and called inflation elevated, while the effective fed funds rate was 4.14% on 2026-12-16; October CPI was 4.08% headline and 2.87% core, and the December flash PMI fell to 51.3 from 53.7 with factory output at 49.2, so policy remains restrictive and the key question is whether the PMI slowdown feeds into hiring and inflation.
-- The 2-year at 4.819% and 10-year at 4.976% leave the 2-year 0.679% above policy, the 10-year real yield was 2.86% and the 10-year breakeven 2.14% near its 252-day median of 2.32%, and the MOVE index was 87.0404, indicating restrictive conditions with low rate volatility; HY OAS was 3.89% at the 99.6th percentile and IG OAS 1.03% at the 100th percentile, so credit compensation is cheap even as ETF flows show large-cap and money-market inflows alongside crypto and quality outflows.
+- The latest canonical data are October 2026: CPI headline is 4.08% year over year (M01) and core CPI 2.87% (M02), while unemployment is 4.1% (M05) and payrolls rose 165.0 thousand (M06). Industrial production is 1.66% year over year (M03) and retail sales 6.82% (M04); sentiment is 48.0 (M08). The December 9 FOMC raised the target range to 4.00%-4.25% and called inflation elevated (Q-MACRO-FED-FOMC-20261209). BEA reported Q3 real GDP growth of 4.3% annualized, with PCE prices at 2.1% and core PCE at 2.5% (Q-MACRO-BEA-GDP-20261125). The December flash composite PMI fell to 51.3 from 53.7, and factory output fell to 49.2 (Q-MACRO-REUTERS-PMI-20261216). The effective funds rate was 4.14% on 2026-12-16 (M09). Interpretation: strong Q3 activity and tight labor coexist with elevated inflation and a sharp December activity slowdown; the policy impulse is restrictive, and the mix favors caution over a clean soft-landing call.
+- The December 9 FOMC raised the target range to 4.00%-4.25% and called inflation elevated, while the effective funds rate was 4.14% on 2026-12-16; October CPI was 4.08% headline and 2.87% core, and the 2-year at 4.819% sits 0.679% above policy, implying a restrictive expected path.
+- Tight U.S. financial conditions and higher real yields support the dollar, while wide HY/IG spreads at extreme percentiles leave little valuation cushion; TLT and IEF flow z-scores are positive but MOVE is low at 87.04.
 
 ## Cross-asset outlook
 
-- equities: NEUTRAL — A narrow relief rally with weak breadth and SPY outflows argues against a broad overweight, while rich valuations and a low equity risk premium cap upside.
-- rates: NEUTRAL — Restrictive policy, a 4.976% 10-year and a 2.86% real yield near their medians support neutral duration with the belly preferred.
-- credit: NEUTRAL — Wide HY and IG spreads at extreme percentiles offer compensation, but selective stress, an issuance slump and absent default data keep risk-adjusted appeal uncertain.
-- fx: OVERWEIGHT — A 106.441 dollar and a 2-year 0.679% above policy support a strong-dollar bias, though stale foreign yields and positioning limit confidence.
-- energy: NEUTRAL — Crude at $81.05 and Brent at $88.23 with supply disruptions and inventory draws is offset by gas weakness, XLE outflows and an IEA surplus forecast.
-- metals: UNDERWEIGHT — Gold at $3,675.10 and silver at $43.105 face a 106.441 dollar and a 2.86% real yield, with a January rate-hike risk, though GLD inflows are modest.
-- crypto: UNDERWEIGHT — Bitcoin at $47,046.84 and Ether at $1,563.36 remain down over 20 and 60 days, and IBIT's -2.20 flow z-score with -$4.339bn 20-day flows keep downside risk elevated.
+- equities: NEUTRAL — Large-cap inflows and a 1.75% 20-day return contrast with weak breadth and elevated valuations, so a neutral stance fits the narrow rebound.
+- rates: NEUTRAL — The 10-year at 4.976% and 30-year at 5.374% keep the long end attractive, but a hot-inflation scenario and a 0.157% 10Y-2Y spread limit urgency.
+- credit: NEUTRAL — Wide HY and IG spreads at extreme percentiles leave little cushion, but neutral flows and concentrated CCC/BB stress support a neutral stance.
+- fx: OVERWEIGHT — The dollar-supported, rate-differential regime favors the dollar, with the index at 106.441 and EUR/USD at 1.0671.
+- energy: NEUTRAL — Crude is range-bound with WTI at 81.05 and Brent at 88.23, while XLE outflows signal equity-sector weakness distinct from commodity prices.
+- metals: UNDERWEIGHT — Gold at 3675.10 and silver at 43.105 face real-rate and dollar pressure, with the dollar up 5.29% over 60 days.
+- crypto: UNDERWEIGHT — Bitcoin at 46406.33 and Ether at 1540.16 are in downtrends, with IBIT's -4.339 billion 20-day flow and -2.20 z-score signaling persistent outflows.
 
 ## Risks and monitoring
 
-- A sharper growth slowdown than the December flash PMI suggests, with weaker payrolls and spending, could force a policy reassessment.
-- Sticky inflation preventing policy easing and keeping rates restrictive could pressure valuations and the low equity risk premium.
+- Hot inflation could push real yields higher and hurt duration, especially at the long end.
+- A broader equity-valuation correction or bank-sector stress could revive safe-haven demand and lower yields.
 
 ## Undated research catalysts
 
-- A faster disinflation print or a dovish Fed/ECB repricing would weaken the dollar and support gold and real assets.
-- Improved breadth and less negative SPY/IBIT flow z-scores would resolve the equity rebound-versus-weak-flows divergence.
+- A durable disinflation print and a Fed signal of a less restrictive path would weaken the restrictive regime and support rate-sensitive sectors.
+- Stabilization of the December PMI slowdown and resilient retail sales would improve near-term activity and earnings expectations.
 
 ## Published investment ideas
 
