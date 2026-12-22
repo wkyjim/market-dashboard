@@ -33,13 +33,13 @@ jobs:
           fi
       - name: Build public runtime configuration
         env:
-          MARKET_API_BASE_URL: https://api.138.2.69.165.sslip.io
+          MARKET_API_BASE_URL: https://markets.138.2.69.165.sslip.io
         run: |
           node scripts/build-runtime-config.mjs
           cp config.js public-site/config.js
       - name: Assemble approved public-only artifact
         env:
-          MARKET_API_BASE_URL: https://api.138.2.69.165.sslip.io
+          MARKET_API_BASE_URL: https://markets.138.2.69.165.sslip.io
         run: |
           set +e
           output=$(python3 handoff/daily_publication.py assemble public-site _site --require-market-api 2>&1)
