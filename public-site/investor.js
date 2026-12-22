@@ -54,11 +54,17 @@ const HISTORY_GATEWAY = UNIVERSE_GATEWAY.replace(/\/markets-snapshot$/, "/market
 const EQUITY_HISTORY_GATEWAY = UNIVERSE_GATEWAY.replace(/\/markets-snapshot$/, "/equities-history");
 const SECTORS_ROTATION_GATEWAY = UNIVERSE_GATEWAY.replace(/\/markets-snapshot$/, "/sectors-rotation");
 const BREADTH_GATEWAY = UNIVERSE_GATEWAY.replace(/\/markets-snapshot$/, "/breadth");
+const ETF_FLOWS_GATEWAY = UNIVERSE_GATEWAY.replace(/\/markets-snapshot$/, "/etf-flows");
+const POSITIONING_GATEWAY = UNIVERSE_GATEWAY.replace(/\/markets-snapshot$/, "/positioning");
 const SHORT_ANALYTICS_GATEWAY = UNIVERSE_GATEWAY.replace(/\/markets-snapshot$/, "/short-analytics/latest");
 let sectorsRotationLive = null;
 let breadthLive = null;
+let etfFlowsLive = null;
+let positioningLive = null;
 let sectorsFlowsFetchedAt = 0;
 let sectorsFlowsInFlight = null;
+let positioningFetchedAt = 0;
+let positioningInFlight = null;
 const UNIVERSE_SNAPSHOT = "assets/universe-markets.json";
 const UNIVERSE_REFRESH_MS = 15 * 60 * 1000;
 // Phase 2D interactive chart: market-chart.js exposes a global namespace so the
@@ -152,7 +158,7 @@ function quote(row, asOf) {
 
 function sectorHeat(items, period, interactive) {
   return `<div class="heatmap">${items.map(row => {
-    const value = row.intervals[period].relative;
+    const value = row.intervals?.[period]?.relative ?? null;
     const contents = `<span>${escape(row.name)}</span><strong>${move(value, "%")}</strong>`;
     return interactive ? `<button type="button" class="tile ${direction(value)}" data-sector="${escape(row.name)}" aria-pressed="${String(row.name === state.sector)}">${contents}</button>`
       : `<a class="button tile ${direction(value)}" href="#sectors">${contents}</a>`;
@@ -258,7 +264,7 @@ function overview(data) {
     </article><article class="panel"><p class="kicker">Research outlook</p><h2>Market regime</h2>
     <p>${text(data.regime, "No published market regime.")}</p>${data.riskBands?.annual != null ? `<p class="fine">Annualized volatility ${fmt(data.riskBands.annual)}% · Risk estimate</p>` : ""}
     <a href="#risk">Open risk monitor →</a></article></div>
-    ${section("Sectors & flows", `<p class="fine">20-session performance relative to SPY, in % ${data.asOf ? "· " + escape(data.asOf) : ""}</p>${sectorHeat(data.sectors, "20", false)}`, '<a href="#sectors">Sector drill-down →</a>')}
+    ${section("Sectors & flows", `<p class="fine">20-session performance relative to SPY, in % · ${escape(sectorHeatLabel(data, sectorsRotationLive))}</p>${sectorHeat(mergeSectorRotation(data, sectorsRotationLive), "20", false)}`, '<a href="#sectors">Sector drill-down →</a>')}
     <div class="grid section"><article class="panel"><h2>Investment opportunities</h2>${ideaCards(data.ideas.filter(row => row.actionable).slice(0, 3))}<a href="#opportunities">View opportunities and watchlist →</a></article>
     <article class="panel"><h2>Key risks</h2>${list(data.risks.slice(0, 3))}</article></div>
     ${section("Latest headlines", newsCards(recentNews(data).slice(0, 8)), '<a href="#news">News &amp; catalysts →</a>')}
@@ -382,6 +388,72 @@ function mergeSectorRotation(data, live) {
   return merged;
 }
 
+// Overview heatmap label. When the live /sectors-rotation payload answers it is
+// labelled with its own observation date; the published fallback is labelled
+// with the sector aggregation's real observation date (never the edition asOf,
+// which can be days later than the static intervals).
+function sectorHeatLabel(data, live) {
+  const payload = live?.ok ? live.payload : null;
+  if (payload?.observationAsOf) {
+    return `Sector returns as of ${payload.observationAsOf} · Daily/EOD, not real-time.`;
+  }
+  const observed = [...new Set((data?.sectors ?? []).map(row => row?.observationDate).filter(Boolean))]
+    .sort().at(-1);
+  const dated = observed ? `Sector intervals observed ${observed}` : "Sector interval date unavailable";
+  return live?.error
+    ? `Published snapshot · ${dated} · live sector route unavailable.`
+    : `Published snapshot · ${dated}.`;
+}
+
+// Positioning list (#risk). The published snapshot is the fallback; a missing
+// flow amount is never rendered as "(None)" because the source has no flow_20d
+// column for the signal layer.
+function positioningFallbackRows(data) {
+  return (data?.positioning ?? []).map(row => String(row ?? "")
+    .replace(/\s*\(\s*(?:None|null|undefined|N\/A)\s*\)\s*$/i, "").trim()).filter(Boolean);
+}
+
+function positioningStateRows(data, live) {
+  const payload = live?.ok ? live.payload : null;
+  if (!payload?.rows?.length) return null;
+  const publishedTickers = new Set((data?.positioning ?? []).map(row => {
+    const match = String(row ?? "").match(/^([A-Za-z][A-Za-z0-9.\-]{0,11}):/);
+    return match ? match[1].toUpperCase() : "";
+  }).filter(Boolean));
+  const matched = payload.rows.filter(row =>
+    !publishedTickers.size || publishedTickers.has(String(row.ticker || "").toUpperCase()));
+  const selected = matched.length ? matched : payload.rows;
+  return selected.map(row => ({
+    ticker: String(row.ticker || ""),
+    date: row.date || null,
+    stale: row.stale === true,
+    state: [row.flowState ? `flow state ${row.flowState}` : "",
+      row.priceState ? `price state ${row.priceState}` : "",
+      row.regimeBias ? `regime bias ${row.regimeBias}` : ""].filter(Boolean).join(" · ") || "state unavailable"
+  }));
+}
+
+function positioningSection(data, live) {
+  const payload = live?.ok ? live.payload : null;
+  const stateRows = positioningStateRows(data, live);
+  if (payload && stateRows) {
+    const staleCount = stateRows.filter(row => row.stale).length;
+    return `<p class="fine"><span class="badge">Live gateway · positioning</span> Signal states as of ${escape(payload.observationDate || "N/A")}` +
+      (staleCount ? ` · ${staleCount} stale row${staleCount === 1 ? "" : "s"} kept at its own date` : "") +
+      ` · State only; no flow amount is reported (source has no flow_20d).</p>` +
+      `<ul class="text-list">${stateRows.map(row => `<li><strong>${escape(row.ticker)}</strong> · ${escape(row.state)}` +
+        (row.date ? ` <span class="fine">· ${escape(row.date)}${row.stale ? " · Stale" : ""}</span>` : "") +
+        `</li>`).join("")}</ul>`;
+  }
+  const fallback = positioningFallbackRows(data);
+  const banner = live?.error
+    ? `<p class="callout" role="status" data-positioning-live-status><span class="badge">Published snapshot · not live</span> Live positioning API unavailable (${escape(live.error)}); showing the published snapshot${data?.asOf ? ` (asOf ${escape(data.asOf)})` : ""} · state only.</p>`
+    : `<p class="fine" role="status" aria-live="polite" data-positioning-live-status><span class="badge">Published snapshot · state only</span> Positioning states from the published snapshot${data?.asOf ? ` (asOf ${escape(data.asOf)})` : ""}; no live positioning route answered.</p>`;
+  return banner + (fallback.length
+    ? `<ul class="text-list">${fallback.map(row => `<li>${escape(row)}</li>`).join("")}</ul>`
+    : empty("No positioning states were published in this edition."));
+}
+
 function mergeBreadthTable(data, live) {
   const published = data?.breadthTable ?? null;
   const payload = live?.ok ? live.payload : null;
@@ -394,6 +466,67 @@ function mergeBreadthTable(data, live) {
     live: true,
     liveSourceLabel: live.sourceLabel || ""
   };
+}
+
+// Phase 2.2C: the gateway /etf-flows route is merged over the published
+// flowsTable at render time. The published snapshot stays the fallback: a
+// failed or unavailable route never blanks the table. Every live row keeps its
+// own observationDate and is flagged stale when that date is older than the
+// headline observationDate, so stale State Street SPDR rows are never shown as
+// current and are never forward-filled.
+function mergeFlowsTable(data, live) {
+  const published = data?.flowsTable ?? null;
+  const payload = live?.ok ? live.payload : null;
+  if (!payload?.observationDate || !Array.isArray(payload.rows) || !payload.rows.length) {
+    return published;
+  }
+  const base = published ?? {};
+  const baseCoverage = base.coverage ?? {};
+  const liveCoverage = payload.coverage ?? {};
+  const rows = payload.rows.map(row => {
+    const observationDate = row?.observationDate ?? null;
+    const stale = row?.stale === true
+      || Boolean(observationDate && payload.observationDate && observationDate < payload.observationDate);
+    return { ...row, observationDate, stale };
+  });
+  return {
+    ...base,
+    ...payload,
+    retrievedAt: base.retrievedAt ?? null,
+    coverage: {
+      ...baseCoverage,
+      ...liveCoverage,
+      tickersRequested: Number.isFinite(liveCoverage.tickersSupported)
+        ? liveCoverage.tickersSupported : baseCoverage.tickersRequested,
+      staleTickers: Array.isArray(liveCoverage.staleTickers) ? liveCoverage.staleTickers : []
+    },
+    rows,
+    live: true,
+    liveSourceLabel: live.sourceLabel || ""
+  };
+}
+
+// One honest status line for the live ETF flow table. A route error falls back
+// to the published snapshot, which is labelled with its own dated edition.
+function flowsStatus(data, live) {
+  const payload = live?.ok ? live.payload : null;
+  if (!payload?.observationDate) return "";
+  const coverage = payload.coverage ?? {};
+  const source = live?.sourceLabel || "Live gateway";
+  const staleByIssuer = coverage.staleByIssuer && typeof coverage.staleByIssuer === "object"
+    ? Object.entries(coverage.staleByIssuer)
+      .filter(([, count]) => Number.isFinite(count) && count > 0)
+      .map(([issuer, count]) => `${issuer}: ${count} stale`).join(", ")
+    : "";
+  const staleRows = Number.isFinite(coverage.tickersStale) ? coverage.tickersStale : 0;
+  const currentRows = Number.isFinite(coverage.tickersCurrent) ? coverage.tickersCurrent : 0;
+  const signalTickers = Number.isFinite(coverage.signalLayerTickers)
+    ? coverage.signalLayerTickers : (data?.flowsTable?.coverage?.signalLayerTickers ?? "N/A");
+  return `${source} · ETF flow observation ${payload.observationDate} · ` +
+    `${currentRows} current / ${staleRows} stale rows kept at their own dates · ` +
+    `signal layer ${signalTickers} tickers` +
+    (staleByIssuer ? ` · Stale rows by issuer: ${staleByIssuer}` : "") +
+    ` · Daily/EOD, not real-time.`;
 }
 
 // Live sector breadth (public.sector_breadth_daily via /breadth) is a nested
@@ -482,19 +615,63 @@ async function loadBreadthLive() {
   }
 }
 
-// Non-blocking: fetch both gateway routes in parallel, keep the published
-// snapshot visible underneath and re-render when the result lands.
+async function loadEtfFlowsLive() {
+  try {
+    const result = await fetchSectorsFlowsJson(ETF_FLOWS_GATEWAY, "aegis-universe-etf-flows-v1",
+      payload => Boolean(payload.observationDate) && Array.isArray(payload.rows)
+        && payload.rows.length > 0);
+    return { ok: true, ...result, error: "" };
+  } catch (error) {
+    return { ok: false, payload: null, sourceLabel: "", error: error?.message || "etf_flows_unavailable" };
+  }
+}
+
+async function loadPositioningLive() {
+  try {
+    const result = await fetchSectorsFlowsJson(POSITIONING_GATEWAY, "aegis-universe-positioning-v1",
+      payload => Boolean(payload.observationDate) && Array.isArray(payload.rows)
+        && payload.rows.length > 0);
+    return { ok: true, ...result, error: "" };
+  } catch (error) {
+    return { ok: false, payload: null, sourceLabel: "", error: error?.message || "positioning_unavailable" };
+  }
+}
+
+// Non-blocking: fetch the positioning signal states for #risk; the published
+// snapshot stays visible underneath and the page re-renders when it lands.
+async function activatePositioning() {
+  if (!payload?.current || !document.querySelector("main")) return;
+  if (positioningInFlight) return positioningInFlight;
+  if (positioningFetchedAt && Date.now() - positioningFetchedAt < UNIVERSE_REFRESH_MS) return;
+  positioningInFlight = (async () => {
+    positioningLive = await loadPositioningLive();
+    positioningFetchedAt = Date.now();
+    positioningInFlight = null;
+    const hash = location.hash.slice(1);
+    const active = Object.hasOwn(aliases, hash) ? aliases[hash] : Object.hasOwn(pages, hash) ? hash : "overview";
+    if (active === "risk") render();
+  })();
+  return positioningInFlight;
+}
+
+// Non-blocking: fetch the three gateway routes in parallel, keep the published
+// snapshot visible underneath and re-render when the results land.
 async function activateSectorsFlows() {
   if (!payload?.current || !document.querySelector("main")) return;
   if (sectorsFlowsInFlight) return sectorsFlowsInFlight;
   if (sectorsFlowsFetchedAt && Date.now() - sectorsFlowsFetchedAt < UNIVERSE_REFRESH_MS) return;
   sectorsFlowsInFlight = (async () => {
-    const [rotation, breadth] = await Promise.all([loadSectorsRotationLive(), loadBreadthLive()]);
+    const [rotation, breadth, flows] = await Promise.all([
+      loadSectorsRotationLive(), loadBreadthLive(), loadEtfFlowsLive()
+    ]);
     sectorsRotationLive = rotation;
     breadthLive = breadth;
+    etfFlowsLive = flows;
     sectorsFlowsFetchedAt = Date.now();
     sectorsFlowsInFlight = null;
-    if (location.hash.slice(1) === "sectors") render();
+    const hash = location.hash.slice(1);
+    const active = Object.hasOwn(aliases, hash) ? aliases[hash] : Object.hasOwn(pages, hash) ? hash : "overview";
+    if (active === "sectors" || active === "overview") render();
   })();
   return sectorsFlowsInFlight;
 }
@@ -928,13 +1105,19 @@ const flowCommentary = data => data.flows?.length
   : empty("No flow commentary was published in this edition.");
 
 function flowsBreadthSection(data) {
-  const flows = data.flowsTable;
+  const flows = mergeFlowsTable(data, etfFlowsLive);
+  const flowsLive = etfFlowsLive?.ok ? etfFlowsLive.payload : null;
   const breadth = mergeBreadthTable(data, breadthLive);
   const status = sectorsFlowsStatus(data, sectorsRotationLive, breadthLive);
   const coverage = flows?.coverage;
   const summary = coverage
     ? `<p class="fine">ETF flow observation ${escape(flows.observationDate)} · ${wholeNumber(coverage.tickersWithData)} of ${wholeNumber(coverage.tickersRequested)} tracked tickers observed that session · ${wholeNumber(coverage.tickersPublished)} rows published, including ${wholeNumber(coverage.staleTickers.length)} stale rows kept at their own date · signal layer ${wholeNumber(coverage.signalLayerTickers)} tickers.</p>`
     : `<p class="fine">Flows ${text(data.flowsDate)} · Breadth ${text(data.breadthDate)}. ETF flows describe fund activity. Breadth describes participation across stocks.</p>`;
+  const flowsBadge = flowsLive
+    ? `<p class="fine"><span class="badge">Live gateway · ETF flows</span> Rows keep their own observation date; a row older than ${escape(flows.observationDate)} is flagged stale and never presented as current. ${escape(flowsStatus(data, etfFlowsLive))}</p>`
+    : etfFlowsLive?.error
+    ? `<p class="callout" role="status" data-flows-live-status><span class="badge">Published snapshot · not live</span> Live ETF flow API unavailable (${escape(etfFlowsLive.error)}); showing the published snapshot${flows?.observationDate ? ` · ETF flow observation ${escape(flows.observationDate)}` : ""}.</p>`
+    : `<p class="fine" role="status" aria-live="polite" data-flows-live-status><span class="badge">Published snapshot · not live</span> ETF flows remain the published snapshot; no live flow route ships in this edition.</p>`;
   const breadthLine = breadth?.observationDate
     ? `<p class="fine">Breadth observation ${escape(breadth.observationDate)} · ${wholeNumber(breadth.universe.constituents)} constituents · ${wholeNumber(breadth.universe.priceRows)} priced rows.</p>`
     : `<p class="fine">Market breadth is unavailable in this edition.</p>`;
@@ -948,7 +1131,7 @@ function flowsBreadthSection(data) {
     ? `<p class="callout" role="status" data-breadth-live-status>${escape(status.breadthBanner)}</p>`
     : `<p class="fine" role="status" aria-live="polite" data-breadth-live-status>${escape(status.breadth)}</p>`;
   return `${summary}
-    <div class="panel"><h2>ETF flows</h2><p class="fine"><span class="badge">Published snapshot · not live</span> ETF flows remain the published snapshot; no live flow route ships in this edition.</p>${flowTablePanel(flows)}<p class="fine">Flow is in US dollars. Flow/AUM is a fraction of assets under management. A zero flow is shown only when the source proves no creation or redemption.</p></div>
+    <div class="panel"><h2>ETF flows</h2>${flowsBadge}${flowTablePanel(flows)}<p class="fine">Flow is in US dollars. Flow/AUM is a fraction of assets under management. A zero flow is shown only when the source proves no creation or redemption.</p></div>
     <div class="panel"><h2>Market breadth</h2>${breadthStatus}${breadthLine}${sectorLine}${breadthTablePanel(breadth)}</div>
     ${sectorBreadthPanel(breadth)}
     <div class="panel"><h2>Published flow and breadth commentary</h2>${flowCommentary(data)}</div>`;
@@ -1032,7 +1215,7 @@ function riskPage(data) {
     <section class="panel"><h2>Volatility outlook</h2>${risk ? `<p>Annualized volatility <strong>${fmt(risk.annual)}%</strong></p>
       <p>Five-session one-sigma range <strong>${fmt(risk.fiveDay)}%</strong></p>
       <p class="fine">Volatility describes the magnitude of market moves. It does not forecast their direction.</p>` : empty()}</section></div>` +
-    section("Short positioning", `<div class="panel">${list(data.positioning)}
+    section("Short positioning", `<div class="panel">${positioningSection(data, positioningLive)}
     <p class="fine">Daily short volume measures trading activity. Published short interest measures outstanding positions.</p>
     ${lookup("short", "Short interest lookup")}</div>`) + section("Market scenarios", scenarioSection(data));
 }
@@ -1149,7 +1332,8 @@ function render(navigate = false) {
   $("#main").innerHTML = payload ? pages[page](payload.current) :
     head(nav[page], "The investor data feed is currently unavailable.") + empty("Try again when a research edition is available.");
   if (page === "markets") activateMarketsChart();
-  if (page === "sectors") activateSectorsFlows();
+  if (page === "sectors" || page === "overview") activateSectorsFlows();
+  if (page === "risk") activatePositioning();
   if (page === "equity" && state.equitySymbol) {
     const result = $(".lookup-result");
     if (result) {
