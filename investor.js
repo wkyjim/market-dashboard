@@ -54,6 +54,7 @@ const HISTORY_GATEWAY = UNIVERSE_GATEWAY.replace(/\/markets-snapshot$/, "/market
 const EQUITY_HISTORY_GATEWAY = UNIVERSE_GATEWAY.replace(/\/markets-snapshot$/, "/equities-history");
 const SECTORS_ROTATION_GATEWAY = UNIVERSE_GATEWAY.replace(/\/markets-snapshot$/, "/sectors-rotation");
 const BREADTH_GATEWAY = UNIVERSE_GATEWAY.replace(/\/markets-snapshot$/, "/breadth");
+const SHORT_ANALYTICS_GATEWAY = UNIVERSE_GATEWAY.replace(/\/markets-snapshot$/, "/short-analytics/latest");
 let sectorsRotationLive = null;
 let breadthLive = null;
 let sectorsFlowsFetchedAt = 0;
@@ -389,6 +390,30 @@ function mergeBreadthTable(data, live) {
     live: true,
     liveSourceLabel: live.sourceLabel || ""
   };
+}
+
+// Live sector breadth (public.sector_breadth_daily via /breadth) is a nested
+// block; the published snapshot keeps its scalar/null sectorBreadth field.
+function liveSectorBreadth(table) {
+  const sector = table?.sectorBreadth;
+  if (!sector || typeof sector !== "object" || !Array.isArray(sector.sectors) || !sector.sectors.length) {
+    return null;
+  }
+  return sector;
+}
+
+// A sector breadth score is withheld when any component is missing. The most
+// common case is a sector with no new 52-week highs and no new lows
+// (new_high_low_share denominator is zero); say so in one concise line.
+function sectorBreadthScoreNote(row) {
+  if (Number.isFinite(row?.breadthScore)) return "";
+  const highs = Number.isFinite(row?.newHighsNew) ? row.newHighsNew : null;
+  const lows = Number.isFinite(row?.newLowsNew) ? row.newLowsNew : null;
+  if (highs !== null && lows !== null && highs + lows === 0) {
+    return "No new 52-week highs or lows; score withheld";
+  }
+  const missing = row?.breadthScoreMissingInputs;
+  return missing ? `Score withheld (${missing})` : "Score withheld";
 }
 
 function sectorsFlowsStatus(data, rotation, breadth) {
@@ -794,35 +819,68 @@ function flowTablePanel(table) {
 function breadthTablePanel(table) {
   if (!table?.observationDate) return empty("Structured market breadth data is unavailable in this edition.");
   const pick = path => path.reduce((node, key) => (node && typeof node === "object" ? node[key] : null), table);
-  const sectorObserved = table.sectorBreadthObservationDate || "N/A";
-  const sectorStatus = table.sectorBreadthStatus === "STALE"
-    ? `STALE · ${sectorObserved} · value withheld` : "Not published";
+  const sectorLive = liveSectorBreadth(table);
+  const sectorObserved = (sectorLive?.observationDate || table.sectorBreadthObservationDate) || "N/A";
+  const sectorStatus = sectorLive ? `${sectorLive.stale ? "STALE · " : ""}${sectorObserved} · live` : table.sectorBreadthStatus === "STALE" ? `STALE · ${sectorObserved} · value withheld` : "Not published";
   const percent = value => Number.isFinite(value) ? fixed(value, 2) + "%" : NA;
   const ratio = value => Number.isFinite(value) ? fixed(value, 3) : NA;
   const score = value => Number.isFinite(value) ? fixed(value, 2) : NA;
+  const signed = value => Number.isFinite(value)
+    ? `<span class="${direction(value)}">${value > 0 ? "+" : ""}${fixed(value)}</span>` : NA;
+  const flag = value => value === true ? "Yes" : value === false ? "No" : NA;
   const indicators = [
     ["Advancers", pick(["advanceDecline", "advancers"]), "count", wholeNumber],
     ["Decliners", pick(["advanceDecline", "decliners"]), "count", wholeNumber],
     ["Advance/decline ratio", pick(["advanceDecline", "advanceDeclineRatio"]), "ratio", ratio],
+    ["Net advances", pick(["advanceDecline", "netAdvances"]), "count", wholeNumber],
+    ["Advance/decline line", pick(["advanceDecline", "adLine"]), "count", wholeNumber],
+    ["A/D line change, 5 sessions", pick(["advanceDecline", "adLineChange5d"]), "count", wholeNumber],
+    ["A/D line change, 20 sessions", pick(["advanceDecline", "adLineChange20d"]), "count", wholeNumber],
     ["New 52-week highs", pick(["highsLows", "newHighs"]), "count", wholeNumber],
     ["New 52-week lows", pick(["highsLows", "newLows"]), "count", wholeNumber],
+    ["New 52-week highs (close-based)", pick(["highsLows", "newHighsNew"]), "count", wholeNumber],
+    ["New 52-week lows (close-based)", pick(["highsLows", "newLowsNew"]), "count", wholeNumber],
+    ["% near 52-week high", pick(["highsLows", "pctNear52wHigh"]), "percent", percent],
+    ["% near 52-week low", pick(["highsLows", "pctNear52wLow"]), "percent", percent],
     ["% above 50-day average", pick(["movingAverageParticipation", "pctAbove50d"]), "percent", percent],
     ["% above 200-day average", pick(["movingAverageParticipation", "pctAbove200d"]), "percent", percent],
     ["% up over 20 sessions", pick(["movingAverageParticipation", "pctPositive20d"]), "percent", percent],
     ["% above 20-day average", pick(["movingAverageParticipation", "pctAbove20dma"]), "percent", percent],
+    ["% above 20-day average change, 5 sessions", pick(["movingAverageParticipation", "pctAbove20dmaChange5d"]), "percent", percent],
+    ["% above 20-day average change, 20 sessions", pick(["movingAverageParticipation", "pctAbove20dmaChange20d"]), "percent", percent],
     ["Breadth score", table.breadthScore, "score", score],
+    ["Breadth score change, 5 sessions", pick(["changes", "breadthScoreChange5d"]), "score", signed],
+    ["Breadth score change, 20 sessions", pick(["changes", "breadthScoreChange20d"]), "score", signed],
+    ["McClellan oscillator (S&P 500)", pick(["mcclellan", "oscillator"]), "count", signed],
+    ["McClellan summation index", pick(["mcclellan", "summationIndex"]), "count", score],
+    ["Breadth thrust ratio", pick(["thrust", "ratio"]), "ratio", ratio],
+    ["Breadth thrust signal", pick(["thrust", "flag"]), "boolean", flag],
+    ["Price-breadth divergence", pick(["divergence", "priceBreadthDivergence"]), "percent", signed],
+    ["Standardized divergence", pick(["divergence", "standardizedDivergence"]), "z", score],
+    ["Negative divergence", pick(["divergence", "negativeDivergence"]), "boolean", flag],
+    ["S&P 500 bearish divergence vs 20-DMA", pick(["divergence", "spxBreadthBearishDivergence20dma"]), "boolean", flag],
     ["S&P 500 close", pick(["index", "spxClose"]), "USD", usd],
     ["S&P 500 20-session return", pick(["index", "spxReturn20dPct"]), "percent", signedPercent],
     ["Sector breadth", table.sectorBreadth, "percent", percent]
   ];
   const rows = indicators.map(([label, value, unit, format]) => {
-    const available = Number.isFinite(value);
+    const available = Number.isFinite(value) || typeof value === "boolean";
     const sector = label === "Sector breadth";
-    const observed = available ? table.observationDate : sector ? sectorObserved : "N/A";
-    const status = available ? "Available" : sector ? sectorStatus : "Not reported";
+    const observed = available
+      ? (sector && sectorLive ? sectorObserved : table.observationDate)
+      : sector ? sectorObserved : "N/A";
+    const status = available ? "Available" : sector ? sectorStatus
+      : label === "Breadth score" && table.breadthScoreStatus ? `Withheld (${table.breadthScoreStatus})` : "Not reported";
     return [[label], [available ? value : null, available ? format(value) : NA], [unit],
       [observed], [status]];
   });
+  const scoreNote = table.breadthScoreStatus
+    ? `<p class="fine">Breadth score vintage ${escape(table.breadthScoreVersion || "N/A")} · ${escape(table.breadthScoreStatus)}` +
+      `${table.breadthScoreMissingInputs ? ` · missing inputs: ${escape(table.breadthScoreMissingInputs)}` : ""}` +
+      `${table.metricVersion ? ` · metric ${escape(table.metricVersion)}` : ""}` +
+      `${table.consistencyStatus ? ` · consistency ${escape(table.consistencyStatus)}` : ""}` +
+      `${Number.isFinite(table.provisionalRows) ? ` · ${wholeNumber(table.provisionalRows)} provisional rows` : ""}</p>`
+    : "";
   const history = (table.history || []).filter(point => Number.isFinite(point.pctAbove50d));
   const visual = history.length >= 2
     ? `<p class="fine">Share of constituents above their 50-day average, ${history.length} sessions to ${escape(table.observationDate)}</p>` +
@@ -831,7 +889,32 @@ function breadthTablePanel(table) {
     : "";
   return sortable("breadth",
     "Market breadth describes participation across S&P 500 constituents. An indicator the source does not carry, or one observed on an older session, is labelled unavailable or stale; no value is inferred or zero-filled.",
-    ["Indicator", "Value", "Unit", "Observed", "Status"], rows) + visual;
+    ["Indicator", "Value", "Unit", "Observed", "Status"], rows) + scoreNote + visual;
+}
+
+function sectorBreadthPanel(table) {
+  const sector = liveSectorBreadth(table);
+  if (!sector) return "";
+  const rows = sector.sectors.map(row => {
+    const note = sectorBreadthScoreNote(row);
+    const scoreCell = Number.isFinite(row.breadthScore)
+      ? `<strong>${fixed(row.breadthScore, 2)}</strong>`
+      : `<span class="fine">${escape(note || "Score withheld")}</span>`;
+    return [
+      [row.sector, `${escape(row.sector)}${row.stale ? ' <span class="badge stale">Stale</span>' : ""}`],
+      [row.observationDate || null, escape(row.observationDate || "N/A")],
+      [row.pctAbove20dma, Number.isFinite(row.pctAbove20dma) ? fixed(row.pctAbove20dma, 2) + "%" : NA],
+      [row.breadthScore, scoreCell],
+      [row.breadthScoreBand || row.breadthScoreStatus || null,
+        escape(row.breadthScoreBand || row.breadthScoreStatus || "N/A")],
+      [row.newHighsNew, Number.isFinite(row.newHighsNew) ? wholeNumber(row.newHighsNew) : NA],
+      [row.newLowsNew, Number.isFinite(row.newLowsNew) ? wholeNumber(row.newLowsNew) : NA],
+      [row.netAdvances, Number.isFinite(row.netAdvances) ? wholeNumber(row.netAdvances) : NA]
+    ];
+  });
+  const caveat = sector.caveat
+    || "Sector labels use the current GICS snapshot; historical sector attribution carries a look-ahead caveat.";
+  return `<div class="panel"><h2>Sector breadth</h2><p class="fine">Observation ${escape(sector.observationDate || "N/A")}${sector.stale ? " · STALE" : ""} · ${wholeNumber(sector.sectors.length)} GICS sectors · ${escape(caveat)}</p>${sortable("sector-breadth", "Sector breadth describes participation within each S&P 500 GICS sector. A score stays N/A when an input is unavailable (for example no new 52-week highs or lows); it is never zero-filled.", ["Sector", "Observed", "% above 20-DMA", "Breadth score", "Band / status", "New highs", "New lows", "Net advances"], rows)}</div>`;
 }
 
 const flowCommentary = data => data.flows?.length
@@ -849,7 +932,10 @@ function flowsBreadthSection(data) {
   const breadthLine = breadth?.observationDate
     ? `<p class="fine">Breadth observation ${escape(breadth.observationDate)} · ${wholeNumber(breadth.universe.constituents)} constituents · ${wholeNumber(breadth.universe.priceRows)} priced rows.</p>`
     : `<p class="fine">Market breadth is unavailable in this edition.</p>`;
-  const sectorLine = breadth?.sectorBreadthStatus === "STALE"
+  const sectorLive = liveSectorBreadth(breadth);
+  const sectorLine = sectorLive
+    ? `<p class="fine">Sector breadth · ${escape(sectorLive.observationDate || "N/A")}${sectorLive.stale ? " · STALE" : ""} · ${wholeNumber(sectorLive.sectors.length)} sectors · current GICS snapshot (look-ahead caveat)</p>`
+    : breadth?.sectorBreadthStatus === "STALE"
     ? `<p class="fine">Sector breadth · STALE · ${escape(breadth.sectorBreadthObservationDate || "N/A")} · value withheld</p>`
     : "";
   const breadthStatus = status.breadthBanner
@@ -858,6 +944,7 @@ function flowsBreadthSection(data) {
   return `${summary}
     <div class="panel"><h2>ETF flows</h2><p class="fine"><span class="badge">Published snapshot · not live</span> ETF flows remain the published snapshot; no live flow route ships in this edition.</p>${flowTablePanel(flows)}<p class="fine">Flow is in US dollars. Flow/AUM is a fraction of assets under management. A zero flow is shown only when the source proves no creation or redemption.</p></div>
     <div class="panel"><h2>Market breadth</h2>${breadthStatus}${breadthLine}${sectorLine}${breadthTablePanel(breadth)}</div>
+    ${sectorBreadthPanel(breadth)}
     <div class="panel"><h2>Published flow and breadth commentary</h2>${flowCommentary(data)}</div>`;
 }
 
@@ -1135,11 +1222,17 @@ document.addEventListener("change", event => {
   $(`[data-state="${key}"]`)?.focus({ preventScroll: true });
 });
 
-async function marketData(path) {
-  const base = globalThis.MARKET_DASHBOARD_CONFIG?.marketApiBaseUrl;
-  const response = await fetch(base.replace(/\/+$/, "") + path, { signal: AbortSignal.timeout(8000) });
-  if (!response.ok) throw new Error("Unavailable");
-  return (await response.json()).data;
+// Gateway-only short-positioning lookup (replaces the retired Neon API read).
+async function fetchShortAnalyticsLive(symbol) {
+  const response = await fetch(`${SHORT_ANALYTICS_GATEWAY}?ticker=${encodeURIComponent(symbol)}`, {
+    cache: "no-store", signal: AbortSignal.timeout(8000)
+  });
+  if (!response.ok) throw new Error(`Unavailable (${response.status})`);
+  const payload = await response.json();
+  if (payload?.schema !== "aegis-universe-short-analytics-v1" || payload.ticker !== symbol) {
+    throw new Error("Unsupported payload");
+  }
+  return payload;
 }
 
 document.addEventListener("click", async event => {
@@ -1173,19 +1266,14 @@ document.addEventListener("submit", async event => {
     await activateEquityChart();
     return;
   }
-  const base = globalThis.MARKET_DASHBOARD_CONFIG?.marketApiBaseUrl;
-  if (typeof base !== "string" || !base) {
-    result.innerHTML = empty("Market data lookup is unavailable in this edition.");
-    return;
-  }
-  result.innerHTML = empty("Loading market snapshot…");
+  result.innerHTML = empty("Loading short positioning…");
   try {
-    const data = await marketData("/short-analytics/latest/" + encodeURIComponent(symbol));
-    if (!data || data.ticker !== symbol) throw new Error("Unavailable");
-    result.innerHTML = `<h3>${escape(symbol)} · Published short positioning</h3>
-      <p>Short interest ${fmt(data.short_interest, 0)} · Days to cover ${fmt(data.days_to_cover)}
-      · Short interest change ${move(data.si_change_pct_latest)}</p>
-      <p class="fine">Settlement ${text(data.latest_si_settlement_date)} · Publication ${text(data.latest_si_publication_date)}</p>`;
+    const data = await fetchShortAnalyticsLive(symbol);
+    result.innerHTML = `<h3>${escape(symbol)} · Live short positioning</h3>
+      <p>Short interest ${fmt(data.shortInterest, 0)} · Days to cover ${fmt(data.daysToCover)}
+      · Short interest change ${move(data.siChangePctLatest, "%")}</p>
+      <p class="fine">Settlement ${text(data.latestSiSettlementDate, "N/A")} · Publication ${text(data.latestSiPublicationDate, "N/A")} · Short volume ratio ${Number.isFinite(data.shortVolumeRatio) ? fixed(data.shortVolumeRatio, 3) : NA}</p>
+      <p class="fine">Live gateway · Analytics date ${text(data.analyticsDate, "N/A")} · Daily FINRA short-sale volume is distinct from settled short interest.</p>`;
   } catch {
     result.innerHTML = empty("No observations are available for that ticker.");
   }
