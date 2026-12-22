@@ -1,47 +1,47 @@
 # AEGIS Public Market Report
 
-Research edition: 2026-12-21T13:16:20.946Z
+Research edition: 2026-12-22T06:26:52.683Z
 
-Market data as of: 2026-12-18
+Market data as of: 2026-12-21
 
 ## Market regime
 
-- A cautious, quality- and large-cap-biased stance fits the narrow rebound, weak breadth and restrictive backdrop; rate-sensitive sectors need disinflation to improve.
+- A fragile, narrow rebound with restrictive policy, sticky inflation and wide credit spreads argues for a defensive, quality-and-defensive bias rather than broad risk-on.
 
 ## Investment brief
 
-- Restrictive, inflation-sensitive policy: Dec 9 FOMC raised the target range to 4.00%-4.25% and called inflation elevated; the effective funds rate was 4.14% on 2026-12-16.
-- Slowing near-term activity: December flash composite PMI fell to 51.3 from 53.7 and factory output fell to 49.2, while Q3 GDP strength and stable labor conditions contrast.
-- Narrow large-cap rebound: S\&P 500 up 1.75% over 20 days, but only 41.45% above 50-day and 50.1% above 200-day averages, with 0.0% new highs and 0.21% new lows on 2026-12-18.
-- Wide credit and high long-end yields: HY OAS at a 99.6th percentile, 10-year at 4.976%, 30-year at 5.374%, and MOVE low at 87.04; HYG/LQD flow z-scores were near neutral.
-- Neutral equities: large-cap inflows and a 1.75% 20-day return contrast with weak breadth and rich valuations, so a neutral stance fits the narrow rebound.
-- Neutral credit: wide HY and IG spreads at extreme percentiles leave little cushion, but neutral flows and concentrated CCC/BB stress support neutrality.
+- Restrictive policy and elevated real yields keep the long end under pressure, with a 4.00%-4.25% target range, 4.14% effective fed funds rate and 2.84% 10-year real yield.
+- Wide HY OAS at 3.89% (99.6th percentile) and IG OAS at 1.03% (100th percentile) signal cheap credit compensation amid selective CCC-BB stress and absent default data.
+- The S\&P 500 closed at 7,349.16 and the Nasdaq 100 rose 0.26% on 2026-12-21, but the 60-day S\&P 500 return is -5.09% and the Nasdaq 100 decline is 8.85%, making the rebound narrow and fragile.
+- ETF flows show large-cap and bond inflows (IVV $20.033 billion, SGOV $6.862 billion, TLT $4.687 billion) alongside IBIT's -$3.812 billion outflow, favoring high yield credit and long duration rotation.
+- Overweight credit with selectivity: wide HY and IG OAS provide compensation, but CCC-BB stress and absent default data argue against broad exposure.
+- Overweight USD: a 106.134 dollar index, 161.674 USD/JPY and 1.0705 EUR/USD reflect higher-for-longer US yields and rate differentials, though the ECB hike may limit euro weakness.
 
 ## Macro analysis
 
-- The latest canonical data are October 2026: CPI headline is 4.08% year over year (M01) and core CPI 2.87% (M02), while unemployment is 4.1% (M05) and payrolls rose 165.0 thousand (M06). Industrial production is 1.66% year over year (M03) and retail sales 6.82% (M04); sentiment is 48.0 (M08). The December 9 FOMC raised the target range to 4.00%-4.25% and called inflation elevated (Q-MACRO-FED-FOMC-20261209). BEA reported Q3 real GDP growth of 4.3% annualized, with PCE prices at 2.1% and core PCE at 2.5% (Q-MACRO-BEA-GDP-20261125). The December flash composite PMI fell to 51.3 from 53.7, and factory output fell to 49.2 (Q-MACRO-REUTERS-PMI-20261216). The effective funds rate was 4.14% on 2026-12-16 (M09). Interpretation: strong Q3 activity and tight labor coexist with elevated inflation and a sharp December activity slowdown; the policy impulse is restrictive, and the mix favors caution over a clean soft-landing call.
-- The December 9 FOMC raised the target range to 4.00%-4.25% and called inflation elevated, while the effective funds rate was 4.14% on 2026-12-16; October CPI was 4.08% headline and 2.87% core, and the 2-year at 4.819% sits 0.679% above policy, implying a restrictive expected path.
-- Tight U.S. financial conditions and higher real yields support the dollar, while wide HY/IG spreads at extreme percentiles leave little valuation cushion; TLT and IEF flow z-scores are positive but MOVE is low at 87.04.
+- The latest database observations are dated 2026-10-01: CPI headline is 4.08% year over year (M01) and core CPI 2.87% (M02), while unemployment is 4.1% (M05) and payrolls rose 165.0 thousand (M06). Online FRED data show the effective federal funds rate at 4.14% on 2026-12-18 (OM01) and unemployment at 4.0% on 2026-11-01 (OM03); the CPI index is 337.196 on 2026-11-01 (OM02). The December 9 FOMC raised the target range to 4.00%-4.25% and called inflation elevated (Q-MACRO-FED-FOMC-20261209). BEA reported Q3 2026 real GDP growth of 4.3% annualized, with PCE prices at 2.1% and core PCE at 2.5% (Q-MACRO-BEA-GDP-20261125). Reuters' December flash composite PMI fell to 51.3 from 53.7, with factory output at 49.2 (Q-MACRO-REUTERS-PMI-20261216). Interpretation: strong Q3 activity and a hawkish policy stance coexist with a sharp December survey slowdown and persistent inflation. Forward view: policy remains restrictive; the key question is whether the survey slowdown feeds into weaker hiring and inflation. The latest observation date is 2026-12-18 for DFF, older than the 2026-12-21 data cutoff; monthly data are stale.
+- The December 9 FOMC raised the target range to 4.00%-4.25% and called inflation elevated, while the effective fed funds rate was 4.14% on 2026-12-16 and the 2-year yield at 4.858% on 2026-12-21 sits 0.718 percentage points above it; the policy path is restrictive, with the key question whether the December flash PMI slowdown to 51.3 and factory output at 49.2 feeds into weaker hiring and inflation.
+- Tight US financial conditions are supported by a 4.14% effective fed funds rate, a 4.858% 2-year yield and a 5.025% 10-year yield, while wide HY OAS at 3.89% (99.6th percentile) and IG OAS at 1.03% (100th percentile) indicate cheap credit compensation; the BIS links tighter US conditions and higher real yields to broad dollar appreciation.
 
 ## Cross-asset outlook
 
-- equities: NEUTRAL — Large-cap inflows and a 1.75% 20-day return contrast with weak breadth and elevated valuations, so a neutral stance fits the narrow rebound.
-- rates: NEUTRAL — The 10-year at 4.976% and 30-year at 5.374% keep the long end attractive, but a hot-inflation scenario and a 0.157% 10Y-2Y spread limit urgency.
-- credit: NEUTRAL — Wide HY and IG spreads at extreme percentiles leave little cushion, but neutral flows and concentrated CCC/BB stress support a neutral stance.
-- fx: OVERWEIGHT — The dollar-supported, rate-differential regime favors the dollar, with the index at 106.441 and EUR/USD at 1.0671.
-- energy: NEUTRAL — Crude is range-bound with WTI at 81.05 and Brent at 88.23, while XLE outflows signal equity-sector weakness distinct from commodity prices.
-- metals: UNDERWEIGHT — Gold at 3675.10 and silver at 43.105 face real-rate and dollar pressure, with the dollar up 5.29% over 60 days.
-- crypto: UNDERWEIGHT — Bitcoin at 46406.33 and Ether at 1540.16 are in downtrends, with IBIT's -4.339 billion 20-day flow and -2.20 z-score signaling persistent outflows.
+- equities: UNDERWEIGHT — Risk-off positioning and persistent SPY outflows argue against extending the narrow rebound, while the BIS and Fed flag elevated valuations and a low equity risk premium.
+- rates: NEUTRAL — The 10-year at 5.025% and 30-year at 5.402% leave room for a steepener, but TLT and IEF inflows and a 2.84% real yield make the level range-bound rather than clearly attractive or expensive.
+- credit: OVERWEIGHT — Wide HY and IG OAS at high percentiles provide compensation, but selective CCC-BB stress and absent default data argue for selectivity rather than broad exposure.
+- fx: OVERWEIGHT — A 106.134 dollar index, 161.674 USD/JPY and 1.0705 EUR/USD reflect higher-for-longer US yields and rate differentials, though the ECB hike may limit euro weakness.
+- energy: NEUTRAL — WTI at $81.81 and Brent at $88.73 are supported by supply disruptions and inventory draws, but the EIA's $85/b 2027 Brent average and Q4 stock build cap upside while XLE outflows weigh on equities.
+- metals: UNDERWEIGHT — Gold at $3,634.60 and silver at $42.285 face real-rate and dollar pressure, with silver's 30.71% 60-day decline leaving more downside room than gold's 12.39%.
+- crypto: UNDERWEIGHT — Bitcoin at $46,406.33 and Ether at $1,540.16 remain in downtrends with IBIT's -2.0542 flow z-score and real-yield pressure, though the packet lacks valuation and on-chain evidence.
 
 ## Risks and monitoring
 
-- Hot inflation could push real yields higher and hurt duration, especially at the long end.
-- A broader equity-valuation correction or bank-sector stress could revive safe-haven demand and lower yields.
+- A sharper growth slowdown than the December flash PMI suggests could force a policy reassessment and pressure risk assets.
+- Hot inflation or a hawkish policy path could keep real yields elevated and extend the long-end selloff.
 
 ## Undated research catalysts
 
-- A durable disinflation print and a Fed signal of a less restrictive path would weaken the restrictive regime and support rate-sensitive sectors.
-- Stabilization of the December PMI slowdown and resilient retail sales would improve near-term activity and earnings expectations.
+- A clearer policy reassessment or a decline in real yields that supports risk assets and rate-sensitive equities.
+- Credit spreads tighten materially and default or issuer-quality data show selective CCC-BB stress is contained.
 
 ## Published investment ideas
 
@@ -49,90 +49,90 @@ No investment-ready ideas were published in this edition.
 
 ## ETF flows
 
-Coverage: 65 master tickers · 61 with flow support (46 current, 15 stale) · 4 unsupported (QQQ, RSP, VEA, VWO). Observation date: 2026-12-18; 61 rows published, including 15 stale rows shown at their own observation date (DIA, JNK, SPY, XAR, XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY)
+Coverage: 65 master tickers · 61 with flow support (44 current, 17 stale) · 4 unsupported (QQQ, RSP, VEA, VWO). Observation date: 2026-12-21; 61 rows published, including 17 stale rows shown at their own observation date (CIBR, DIA, GRID, JNK, SPY, XAR, XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY)
 
 Flow is in US dollars. Flow/AUM is the rolling 20- or 60-session sum of the daily flow/AUM fraction. Returns and the price change are percent. z-scores are standard deviations of the daily flow/AUM ratio over a 20- or 60-observation window. N/A means the source has no value and is never zero; a zero flow is only published when the source proves no creation or redemption. Rolling windows: unverified short lookback for EEM, NLR
 
 | Ticker | Observed | Flow 1D (USD) | Flow 5D (USD) | Flow 20D (USD) | Flow 60D (USD) | Flow/AUM 1D | Flow/AUM 20D | z 20 | z 60 | Return 1D % | Return 20D % | Price (USD) | Price 1D % | Flow state | Signal state | Source | Stale |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACWI | 2026-12-18 | 178,678,774.8 | 940,788,199.6 | 1,925,729,341 | 2,698,010,936.4 | 0.0054 | 0.0593 | 0.46 | 1.04 | 1 | 0.86 | 149.01 | 1 | Accumulation | inflow | issuer: BlackRock historical | no |
-| AGG | 2026-12-18 | 0 | 817,904,291.9 | 885,936,256.8 | 1,737,762,772.6 | 0 | 0.0064 | -0.43 | -0.23 | -0.28 | -0.02 | 95.54 | -0.28 | Quiet Accumulation | inflow | issuer: BlackRock historical | no |
-| CIBR | 2026-12-18 | 719,197,798.75 | 888,286,897.84 | 1,623,413,800.76 | 2,550,065,718.59 | 0.0114 | 0.0624 | 1.87 | 2.69 | 4.27 | 20.76 | 116.36 | 4.27 | Accumulation | inflow | issuer: First Trust price history | no |
-| DGRO | 2026-12-18 | 46,709,943.6 | 1,300,747,503.7 | 1,499,823,333.15 | 2,020,434,369.55 | 0.001 | 0.0233 | -0.04 | 0.23 | 1.21 | -0.52 | 77.89 | 1.21 | Buying Weakness | N/A | issuer: BlackRock historical | no |
-| DIA | 2026-12-17 | 220,581,393.75 | 717,273,510.05 | 1,698,591,355.1 | 1,582,904,552.75 | 0.0051 | 0.0384 | 0.57 | 0.54 | 2.25 | -2.29 | 490.23 | 2.25 | Buying Weakness | N/A | issuer: State Street / SPDR navhist | yes |
-| DYNF | 2026-12-18 | 142,018,954 | 209,840,984.05 | 494,097,590.4 | 2,997,216,900.6 | 0.0035 | 0.0164 | 1.2 | 1.28 | 1.62 | 2.07 | 64.61 | 1.62 | Accumulation | neutral | issuer: BlackRock historical | no |
-| EEM | 2026-12-18 | 0 | 226,360,259.1 | 277,862,718.15 | 187,231,321.35 | 0 | 0.0109 | -0.27 | -0.11 | -0.83 | 0.53 | 57.05 | -0.83 | Accumulation | inflow | issuer: BlackRock historical | no |
-| EFA | 2026-12-18 | 0 | 803,377,105.2 | 1,810,178,967 | 2,121,796,812 | 0 | 0.022 | -0.49 | -0.3 | 0.33 | -1.13 | 97.66 | 0.33 | Buying Weakness | inflow | issuer: BlackRock historical | no |
-| GLD | 2026-12-18 | 1,661,744,155 | 652,270,355.8 | 173,150,079.8 | -1,766,958,617.5 | 0.0095 | -0.0028 | 2.96 | 3.48 | -1.53 | -0.36 | 333.99 | -1.53 | Distribution | inflow | issuer: State Street / SPDR navhist | no |
-| GOVT | 2026-12-18 | 37,545,123.9 | 88,535,540.1 | -221,379,230.7 | -3,565,103,102.2 | 0.001 | -0.0057 | 0.58 | 0.41 | -0.27 | -0.16 | 22.09 | -0.27 | Distribution | N/A | issuer: BlackRock historical | no |
-| GRID | 2026-12-18 | -15,579,809.61 | -154,424,045.5 | -400,312,581.51 | -451,419,987.97 | -0.0015 | -0.04 | 0.21 | -0.2 | 0.69 | 4.32 | 159.01 | 0.69 | Price Up / Flow Out | N/A | issuer: First Trust price history | no |
-| HYG | 2026-12-18 | -265,488,727 | 251,126,279.7 | 1,296,081,990.1 | 2,989,189,906.1 | -0.0146 | 0.0763 | -1.53 | -1.13 | -0.29 | -0.64 | 76.04 | -0.29 | Buying Weakness | neutral | issuer: BlackRock historical | no |
-| IAU | 2026-12-18 | 0 | -41,655,858 | -80,871,048.25 | -445,003,500.35 | 0 | -0.0015 | 0.09 | 0.19 | -1.54 | -0.32 | 68.5 | -1.54 | Distribution | neutral | issuer: BlackRock historical | no |
-| IBIT | 2026-12-18 | -36,107,226.4 | -524,529,858.6 | -4,339,171,734.48 | -5,412,961,643.24 | -0.0011 | -0.0981 | 0.75 | 0.22 | -0.88 | -26.4 | 25.82 | -0.88 | Distribution | outflow | issuer: BlackRock historical | no |
-| IEF | 2026-12-18 | -309,042,602.2 | 298,723,522.2 | 2,316,266,177.2 | 3,413,613,824.6 | -0.0068 | 0.0294 | -1.43 | -1.2 | -0.24 | 0.14 | 90.95 | -0.24 | Accumulation | inflow | issuer: BlackRock historical | no |
-| IEFA | 2026-12-18 | 363,208,004 | 1,591,634,807 | 2,776,073,419 | 4,101,018,562.8 | 0.002 | 0.0149 | 0.78 | 1.55 | 0.3 | -1.02 | 91.02 | 0.3 | Buying Weakness | N/A | issuer: BlackRock historical | no |
-| IEMG | 2026-12-18 | 0 | 2,367,303,338.4 | 3,465,580,226.4 | 2,584,472,980.2 | 0 | 0.016 | -0.38 | -0.16 | -0.84 | 0.55 | 69.55 | -0.84 | Accumulation | inflow | issuer: BlackRock historical | no |
-| IJH | 2026-12-18 | -131,600,817.45 | 592,286,884.9 | 429,915,917.3 | 849,081,760.1 | -0.0011 | 0.0037 | -0.56 | -0.79 | 0.85 | 0.98 | 71.18 | 0.85 | Accumulation | inflow | issuer: BlackRock historical | no |
-| IJR | 2026-12-18 | 59,928,968.25 | 127,023,590.45 | 399,357,061.5 | -128,725,048.05 | 0.0006 | 0.0039 | 0.75 | 0.65 | 1.02 | -1.06 | 133.23 | 1.02 | Buying Weakness | neutral | issuer: BlackRock historical | no |
-| ITA | 2026-12-18 | 76,799,760.45 | 73,189,569.95 | -249,831,132.55 | -886,379,292.2 | 0.0066 | -0.0217 | 2.59 | 2.55 | 2.45 | 7.4 | 73.25 | 2.45 | Price Up / Flow Out | inflow | issuer: BlackRock historical | no |
-| ITOT | 2026-12-18 | 190,573,388.4 | 1,022,743,966.2 | 2,155,056,390.2 | 3,341,925,516.05 | 0.002 | 0.0232 | 0.68 | 1.57 | 1.42 | 1.67 | 158.82 | 1.42 | Accumulation | inflow | issuer: BlackRock historical | no |
-| IUSB | 2026-12-18 | 17,760,542 | 653,869,078.9 | 1,072,563,473.9 | 2,572,379,816.6 | 0.0004 | 0.0215 | -0.28 | -0.47 | -0.29 | -0.11 | 44.45 | -0.29 | Buying Weakness | neutral | issuer: BlackRock historical | no |
-| IVE | 2026-12-18 | -92,894,200.4 | -81,442,414.2 | 369,401,525.05 | -441,693,308.05 | -0.0019 | 0.0038 | -1.1 | -0.61 | 1.41 | 0.24 | 232.29 | 1.41 | Accumulation | neutral | issuer: BlackRock historical | no |
-| IVV | 2026-12-18 | 8,864,045,342.55 | 31,913,874,038.6 | 9,520,269,249.5 | 20,368,548,776.75 | 0.0106 | 0.0061 | 1.33 | 2.28 | 1.47 | 1.5 | 729.86 | 1.47 | Accumulation | inflow | issuer: BlackRock historical | no |
-| IVW | 2026-12-18 | 12,831,972.4 | 5,445,792,561.25 | 5,899,643,726.7 | 6,697,505,569.4 | 0.0002 | 0.0127 | -0.4 | -0.21 | 1.49 | 2.65 | 128.33 | 1.49 | Accumulation | inflow | issuer: BlackRock historical | no |
-| IWB | 2026-12-18 | 318,609,677.6 | 897,176,420.3 | 2,488,093,469.9 | 2,378,777,160.2 | 0.0065 | 0.0532 | 1.9 | 2.93 | 1.52 | 1.73 | 398.61 | 1.52 | Accumulation | N/A | issuer: BlackRock historical | no |
-| IWD | 2026-12-18 | 475,829,456.4 | 830,663,949.3 | 2,709,406,362.45 | 1,699,825,217.95 | 0.0058 | 0.0329 | 2.72 | 2.16 | 1.38 | -0.43 | 250.43 | 1.38 | Buying Weakness | inflow | issuer: BlackRock historical | no |
-| IWF | 2026-12-18 | 727,608,000.9 | 1,612,405,206.85 | 4,153,699,667.75 | 5,148,843,058.7 | 0.0062 | 0.0326 | 1.68 | 2.47 | 1.51 | 4.22 | 112.81 | 1.51 | Accumulation | inflow | issuer: BlackRock historical | no |
-| IWM | 2026-12-18 | -226,601,706.55 | 1,446,322,745.1 | 270,265,710 | 1,473,059,546.7 | -0.0031 | 0.0016 | -0.25 | -0.32 | 0.71 | 0.98 | 266.81 | 0.71 | Accumulation | neutral | issuer: BlackRock historical | no |
-| IWR | 2026-12-18 | 155,432,267.15 | -2,399,574,352.75 | 885,495,349.4 | 2,831,469,383.5 | 0.0027 | 0.0096 | 0.55 | 0.76 | 1.14 | 1.81 | 107.29 | 1.14 | Accumulation | N/A | issuer: BlackRock historical | no |
-| IXUS | 2026-12-18 | 251,543,616.2 | 914,421,101.6 | 2,356,621,926.2 | 2,938,631,074.5 | 0.0045 | 0.0368 | 0.74 | 1.55 | -0.06 | -0.37 | 86.94 | -0.06 | Buying Weakness | N/A | issuer: BlackRock historical | no |
-| IYE | 2026-12-18 | -9,431,151.45 | -73,881,978 | -47,336,107.8 | 30,920,339.9 | -0.0059 | -0.0293 | -0.3 | -0.48 | 2.24 | -1.93 | 62.89 | 2.24 | Distribution | N/A | issuer: BlackRock historical | no |
-| IYF | 2026-12-18 | 6,238,820.8 | 6,196,907.15 | -111,080,018 | -387,084,255.9 | 0.0018 | -0.0297 | 0.74 | 0.47 | 1.24 | -3.16 | 124.85 | 1.24 | Distribution | N/A | issuer: BlackRock historical | no |
-| IYH | 2026-12-18 | -63,526,857.15 | -130,948,011.15 | 177,802,487.55 | 685,445,087.3 | -0.0132 | 0.0297 | -0.98 | -1.35 | 0.03 | 0.61 | 74.77 | 0.03 | Accumulation | N/A | issuer: BlackRock historical | no |
-| IYR | 2026-12-18 | -50,368,098.5 | -116,576,487.1 | 212,244,849.95 | 24,755,406.25 | -0.0117 | 0.0526 | -0.96 | -0.74 | 0.15 | 1.9 | 100.78 | 0.15 | Accumulation | N/A | issuer: BlackRock historical | no |
-| IYW | 2026-12-18 | 22,538,950.4 | -29,274,102.65 | 163,193,596.15 | -33,246,506.05 | 0.001 | -0.0106 | 0.45 | 0.34 | 1.88 | 3.17 | 225.45 | 1.88 | Price Up / Flow Out | N/A | issuer: BlackRock historical | no |
-| JNK | 2026-12-17 | 127,616,763.4 | 182,058,467.8 | -73,492,705.2 | -589,541,568.8 | 0.0218 | -0.0163 | 1.48 | 1.63 | 0.3 | -0.72 | 91.29 | 0.3 | Distribution | neutral | issuer: State Street / SPDR navhist | yes |
-| LQD | 2026-12-18 | 443,524,764.2 | 983,403,219.8 | 1,793,914,614.8 | 7,687,946,829.8 | 0.0128 | 0.053 | 1.32 | 0.66 | -0.24 | 0.12 | 103.2 | -0.24 | Accumulation | neutral | issuer: BlackRock historical | no |
-| MBB | 2026-12-18 | 0 | -100,993,581.4 | -1,069,954,940.1 | -2,959,082,288.3 | 0 | -0.0304 | 0.55 | 0.42 | -0.31 | 0.1 | 90.99 | -0.31 | Quiet Redemption | N/A | issuer: BlackRock historical | no |
-| MUB | 2026-12-18 | 40,782,241.6 | 1,166,937,532.8 | 144,328,354.9 | 6,833,822,535.2 | 0.0008 | 0.0075 | 0.12 | -0.33 | -0.3 | -0.86 | 102.21 | -0.3 | Buying Weakness | N/A | issuer: BlackRock historical | no |
-| NLR | 2026-12-18 | 1,155.26 | -44,148,280.44 | -187,502,257.78 | -424,532,460.35 | 0 | -0.0651 | 0.89 | 0.81 | 2.22 | 4.33 | 84.29 | 2.22 | Price Up / Flow Out | outflow | issuer: VanEck history | no |
-| QUAL | 2026-12-18 | -53,734,132 | -449,204,182.2 | -1,462,546,276.45 | -869,427,212.15 | -0.0012 | -0.032 | 0.19 | -0.42 | 1.47 | 0.81 | 53.74 | 1.47 | Price Up / Flow Out | outflow | issuer: BlackRock historical | no |
-| SGOV | 2026-12-18 | -310,876,456.8 | 1,187,519,893.95 | 6,577,541,444.45 | 14,132,533,792.7 | -0.0025 | 0.0542 | -0.99 | -1.05 | -0.29 | -0.32 | 100.29 | -0.29 | Buying Weakness | neutral | issuer: BlackRock historical | no |
-| SHY | 2026-12-18 | -48,645,068.4 | -48,619,715.8 | -96,334,778 | 294,961,052 | -0.0018 | -0.0036 | -0.49 | -0.82 | -0.31 | -0.33 | 81.11 | -0.31 | Distribution | neutral | issuer: BlackRock historical | no |
-| SLV | 2026-12-18 | 17,263,433.7 | 9,562,405.1 | -197,179,870.65 | 229,033,953.05 | 0.0008 | -0.0084 | 0.49 | 0.27 | -1.99 | -2.85 | 38.51 | -1.99 | Distribution | N/A | issuer: BlackRock historical | no |
-| SMH | 2026-12-18 | -70,509,588.79 | 1,509,358,026.59 | -482,913,711.82 | 3,678,094,715.92 | -0.0011 | -0.004 | -0.07 | -0.19 | 0.5 | 5.17 | 470.61 | 0.5 | Price Up / Flow Out | neutral | issuer: VanEck history | no |
-| SOXX | 2026-12-18 | -111,404,467.5 | 3,013,152,357.95 | 7,114,574,040.15 | 6,594,422,430.6 | -0.0025 | 0.2 | -0.45 | -0.25 | -0.03 | 7.82 | 148.74 | -0.03 | Accumulation | inflow | issuer: BlackRock historical | no |
-| SPY | 2026-12-17 | -6,073,420,616.9 | -16,072,261,735.2 | -28,954,593,000.7 | -9,995,950,688.05 | -0.0084 | -0.037 | -1.05 | -1.42 | 3.3 | -1.51 | 719.14 | 3.3 | Distribution | outflow | issuer: State Street / SPDR navhist | yes |
-| TLT | 2026-12-18 | 666,685,838.5 | 1,522,620,522.7 | 3,741,888,222.9 | 6,262,987,167.2 | 0.0131 | 0.0649 | 1.22 | 1.23 | -0.3 | -0.01 | 80.34 | -0.3 | Quiet Accumulation | neutral | issuer: BlackRock historical | no |
-| XAR | 2026-12-17 | 0 | 104,384,935 | -13,935,181.5 | -398,920,933.65 | 0 | -0.0029 | 0.03 | 0.15 | 2.4 | 4.91 | 229.7 | 2.4 | Price Up / Flow Out | N/A | issuer: State Street / SPDR navhist | yes |
-| XLB | 2026-12-17 | 65,421,949.05 | -8,633,690.85 | -210,763,114.35 | -252,981,108.1 | 0.0088 | -0.0235 | 1.03 | 1.14 | 1.11 | -3.94 | 48.47 | 1.11 | Distribution | neutral | issuer: State Street / SPDR navhist | yes |
-| XLC | 2026-12-17 | -16,667,962.8 | -347,623,819.05 | -273,628,157.8 | -171,756,091 | -0.0008 | -0.0113 | -0.04 | -0.08 | 2.13 | 5.25 | 111.12 | 2.13 | Price Up / Flow Out | neutral | issuer: State Street / SPDR navhist | yes |
-| XLE | 2026-12-17 | -5,870,642.9 | -958,119,176.7 | -1,607,088,374.45 | -1,300,619,239 | -0.0002 | -0.0409 | 0.32 | 0.08 | 2.62 | -4.24 | 58.69 | 2.62 | Distribution | outflow | issuer: State Street / SPDR navhist | yes |
-| XLF | 2026-12-17 | -165,387,518.8 | -504,451,537.55 | -528,287,198.9 | -2,002,798,680.75 | -0.0034 | -0.0098 | -0.5 | -0.38 | 2.03 | -3.85 | 54.25 | 2.03 | Distribution | neutral | issuer: State Street / SPDR navhist | yes |
-| XLI | 2026-12-17 | -139,060,783.7 | -318,427,169.4 | -483,720,635.9 | 128,462,725.9 | -0.0048 | -0.0167 | -0.64 | -0.86 | 2.2 | -0.62 | 163.64 | 2.2 | Distribution | neutral | issuer: State Street / SPDR navhist | yes |
-| XLK | 2026-12-17 | -74,436,871.5 | -549,930,923.9 | 1,958,827,047.1 | 5,674,131,765.3 | -0.0007 | 0.018 | -0.67 | -0.68 | 5.71 | 1.02 | 165.48 | 5.71 | Accumulation | outflow | issuer: State Street / SPDR navhist | yes |
-| XLP | 2026-12-17 | -88,015,581 | -490,813,206.55 | 726,471,002.45 | 82,507,254.2 | -0.0059 | 0.0501 | -0.49 | -0.37 | 0.34 | -3.47 | 88.02 | 0.34 | Buying Weakness | outflow | issuer: State Street / SPDR navhist | yes |
-| XLRE | 2026-12-17 | 4,421,394.9 | -19,168,975.45 | 35,786,647.95 | 262,161,005.05 | 0.0005 | -0.0073 | 0.09 | 0.02 | 1.03 | 1.35 | 44.21 | 1.03 | Price Up / Flow Out | neutral | issuer: State Street / SPDR navhist | yes |
-| XLU | 2026-12-17 | -55,517,841.6 | -219,281,265 | -266,090,663.5 | -12,542,421.4 | -0.0025 | -0.0119 | -0.53 | -0.38 | 1.81 | -1.91 | 42.72 | 1.81 | Distribution | neutral | issuer: State Street / SPDR navhist | yes |
-| XLV | 2026-12-17 | -97,768,688.6 | -108,528,678.3 | -1,828,261,127.15 | -77,420,029.45 | -0.0022 | -0.0382 | -0.06 | -0.48 | 0.83 | -1.86 | 177.8 | 0.83 | Distribution | neutral | issuer: State Street / SPDR navhist | yes |
-| XLY | 2026-12-17 | -69,205,756.2 | -400,205,825.45 | -250,101,072.05 | -903,701,560.1 | -0.0032 | -0.0108 | -0.31 | -0.36 | 1.79 | -3.22 | 115.36 | 1.79 | Distribution | outflow | issuer: State Street / SPDR navhist | yes |
+| ACWI | 2026-12-21 | 180,027,328.8 | 1,120,815,528.4 | 2,105,756,669.8 | 2,878,038,265.2 | 0.0054 | 0.0646 | 0.4 | 1 | 0.76 | 5.29 | 150.14 | 0.76 | Accumulation | inflow | issuer: BlackRock historical | no |
+| AGG | 2026-12-21 | 333,543,637 | 804,403,666.5 | 1,219,479,893.8 | 2,023,749,612.1 | 0.0024 | 0.0088 | 2.27 | 2.23 | -0.22 | -0.85 | 95.33 | -0.22 | Buying Weakness | inflow | issuer: BlackRock historical | no |
+| CIBR | 2026-12-18 | 719,197,798.75 | 888,286,897.84 | 1,623,413,800.76 | 2,550,065,718.59 | 0.0114 | 0.0624 | 1.87 | 2.69 | 4.27 | 20.76 | 116.36 | 4.27 | Accumulation | inflow | issuer: First Trust price history | yes |
+| DGRO | 2026-12-21 | -1,121,093,075.55 | 83,255,363.15 | 378,730,257.6 | 891,686,889.9 | -0.014 | 0.0092 | -3.04 | -5.27 | 0.31 | 1.13 | 78.13 | 0.31 | Accumulation | N/A | issuer: BlackRock historical | no |
+| DIA | 2026-12-18 | -544,537,075.5 | 417,862,502.05 | 614,182,956.4 | 1,320,362,715.5 | -0.0122 | 0.0139 | -2.2 | -1.52 | 1.04 | 0.93 | 495.34 | 1.04 | Accumulation | N/A | issuer: State Street / SPDR navhist | yes |
+| DYNF | 2026-12-21 | -9,742,644.3 | 172,316,212.3 | 426,511,012.65 | 2,941,956,683.55 | -0.0002 | 0.0147 | -0.44 | -0.84 | 0.54 | 6.6 | 64.96 | 0.54 | Accumulation | neutral | issuer: BlackRock historical | no |
+| EEM | 2026-12-21 | 0 | 226,360,259.1 | 277,862,718.15 | 187,231,321.35 | 0 | 0.0109 | -0.27 | -0.11 | 0.86 | 6.87 | 57.54 | 0.86 | Accumulation | inflow | issuer: BlackRock historical | no |
+| EFA | 2026-12-21 | 531,741,672 | 1,335,118,777.2 | 2,341,920,639 | 2,653,538,484 | 0.0068 | 0.03 | 1.96 | 3.56 | 0.99 | 2.59 | 98.63 | 0.99 | Accumulation | inflow | issuer: BlackRock historical | no |
+| GLD | 2026-12-21 | -165,740,663.5 | 1,093,574,601.9 | 432,608,135.7 | -1,932,699,281 | -0.0014 | -0.0007 | -0.42 | -0.41 | -0.81 | 2.61 | 331.29 | -0.81 | Price Up / Flow Out | inflow | issuer: State Street / SPDR navhist | no |
+| GOVT | 2026-12-21 | -13,228,199.4 | 79,769,426.9 | -107,710,615.8 | -3,602,499,089.2 | -0.0003 | -0.0027 | -0.1 | -0.13 | -0.18 | -1.01 | 22.05 | -0.18 | Distribution | N/A | issuer: BlackRock historical | no |
+| GRID | 2026-12-18 | -15,579,809.61 | -154,424,045.5 | -400,312,581.51 | -451,419,987.97 | -0.0015 | -0.04 | 0.21 | -0.2 | 0.69 | 4.32 | 159.01 | 0.69 | Price Up / Flow Out | N/A | issuer: First Trust price history | yes |
+| HYG | 2026-12-21 | 516,727,192.4 | 821,073,767.2 | 1,873,795,984.9 | 3,117,539,008.5 | 0.0289 | 0.1088 | 1.78 | 1.63 | 0.16 | -0.22 | 76.16 | 0.16 | Buying Weakness | inflow | issuer: BlackRock historical | no |
+| IAU | 2026-12-21 | 0 | -41,655,858 | -80,871,048.25 | -445,003,500.35 | 0 | -0.0015 | 0.09 | 0.19 | -0.8 | 2.6 | 67.95 | -0.8 | Price Up / Flow Out | neutral | issuer: BlackRock historical | no |
+| IBIT | 2026-12-21 | 18,184,088.16 | -430,454,599.56 | -3,811,951,934.52 | -5,556,429,249.48 | 0.0006 | -0.087 | 0.98 | 0.62 | -2.13 | -23.47 | 25.27 | -2.13 | Distribution | outflow | issuer: BlackRock historical | no |
+| IEF | 2026-12-21 | -9,069,015.2 | -23,190,577 | 2,444,575,730 | 3,377,562,759.6 | -0.0002 | 0.0324 | -0.32 | -0.15 | -0.25 | -1.01 | 90.72 | -0.25 | Buying Weakness | inflow | issuer: BlackRock historical | no |
+| IEFA | 2026-12-21 | 0 | 1,591,634,807 | 2,776,073,419 | 4,101,018,562.8 | 0 | 0.0149 | -0.46 | -0.35 | 0.97 | 2.64 | 91.9 | 0.97 | Accumulation | N/A | issuer: BlackRock historical | no |
+| IEMG | 2026-12-21 | 0 | 2,367,303,338.4 | 3,465,580,226.4 | 2,584,472,980.2 | 0 | 0.016 | -0.38 | -0.16 | 0.81 | 6.73 | 70.11 | 0.81 | Accumulation | inflow | issuer: BlackRock historical | no |
+| IJH | 2026-12-21 | -670,580,913 | 97,149,076.9 | -182,335,767.85 | 32,598,753.1 | -0.0056 | -0.0014 | -2.1 | -3.27 | 0.2 | 3.97 | 71.32 | 0.2 | Price Up / Flow Out | outflow | issuer: BlackRock historical | no |
+| IJR | 2026-12-21 | -93,479,129.1 | 7,264,232.95 | 312,440,008.85 | -222,204,177.15 | -0.0009 | 0.0031 | -1.82 | -0.92 | 0.27 | 1.78 | 133.59 | 0.27 | Accumulation | neutral | issuer: BlackRock historical | no |
+| ITA | 2026-12-21 | 18,676,739.5 | 88,229,187.8 | -174,875,694.15 | -867,702,552.7 | 0.0016 | -0.0152 | 0.81 | 0.9 | 1.94 | 12.85 | 74.67 | 1.94 | Price Up / Flow Out | inflow | issuer: BlackRock historical | no |
+| ITOT | 2026-12-21 | 87,884,991.7 | 1,026,656,110.15 | 1,979,546,048.65 | 3,429,810,507.75 | 0.0009 | 0.0212 | -0.11 | 0.35 | 0.58 | 5.99 | 159.74 | 0.58 | Accumulation | inflow | issuer: BlackRock historical | no |
+| IUSB | 2026-12-21 | 323,638,061.3 | 408,463,993.3 | 1,396,201,535.2 | 2,674,160,852.9 | 0.0064 | 0.028 | 1.8 | 2.64 | -0.2 | -0.83 | 44.36 | -0.2 | Buying Weakness | neutral | issuer: BlackRock historical | no |
+| IVE | 2026-12-21 | 11,661,144.95 | -69,781,269.25 | 141,968,007.9 | -441,637,113.85 | 0.0002 | -0.0003 | 0.15 | 0.14 | 0.4 | 2.4 | 233.21 | 0.4 | Price-Led Move | neutral | issuer: BlackRock historical | no |
+| IVV | 2026-12-21 | 11,309,362,341.2 | 51,699,805,772.3 | 20,033,250,439.35 | 29,973,482,121.35 | 0.0132 | 0.0183 | 1.49 | 2.65 | 0.6 | 5.85 | 734.26 | 0.6 | Accumulation | inflow | issuer: BlackRock historical | no |
+| IVW | 2026-12-21 | -5,483,622,286.45 | -1,685,531.1 | 451,458,728.45 | 1,192,387,759.6 | -0.0036 | 0.0095 | -2.75 | -3.05 | 0.86 | 9.43 | 129.43 | 0.86 | Accumulation | outflow | issuer: BlackRock historical | no |
+| IWB | 2026-12-21 | -120,242,937 | 834,345,052.25 | 2,197,948,135.1 | 2,258,534,223.2 | -0.0025 | 0.0471 | -2.07 | -1.65 | 0.55 | 5.94 | 400.8 | 0.55 | Accumulation | N/A | issuer: BlackRock historical | no |
+| IWD | 2026-12-21 | 62,943,977 | 844,339,245.3 | 2,661,164,883.05 | 1,762,769,194.95 | 0.0008 | 0.0322 | -0.56 | 0.11 | 0.52 | 1.75 | 251.73 | 0.52 | Accumulation | inflow | issuer: BlackRock historical | no |
+| IWF | 2026-12-21 | -68,200,486.2 | 337,506,223.9 | 4,131,293,077.4 | 5,086,954,559.05 | -0.0006 | 0.0324 | -0.81 | -0.56 | 0.74 | 11.73 | 113.65 | 0.74 | Accumulation | inflow | issuer: BlackRock historical | no |
+| IWM | 2026-12-21 | -802,370,625 | 944,015,837.9 | -955,856,170.95 | 304,392,583.5 | -0.0108 | -0.015 | -0.78 | -1 | 0.29 | 4.28 | 267.59 | 0.29 | Price Up / Flow Out | neutral | issuer: BlackRock historical | no |
+| IWR | 2026-12-21 | 64,513,300.2 | 402,101,929.2 | 944,869,627.35 | 2,868,919,167.7 | 0.0011 | 0.0108 | 0.14 | 0.14 | 0.2 | 4.56 | 107.5 | 0.2 | Accumulation | N/A | issuer: BlackRock historical | no |
+| IXUS | 2026-12-21 | 0 | 914,421,101.6 | 2,356,621,926.2 | 2,938,631,074.5 | 0 | 0.0367 | -0.52 | -0.33 | 0.92 | 4.03 | 87.74 | 0.92 | Accumulation | N/A | issuer: BlackRock historical | no |
+| IYE | 2026-12-21 | -6,375,261.4 | -18,836,745.4 | -15,485,879.2 | 27,813,344.6 | -0.0039 | -0.0107 | -0.24 | -0.32 | 1.37 | -0.02 | 63.75 | 1.37 | Quiet Redemption | N/A | issuer: BlackRock historical | no |
+| IYF | 2026-12-21 | 0 | 6,196,907.15 | -111,080,018 | -387,084,255.9 | 0 | -0.0297 | 0.33 | 0.2 | 0.41 | -0.65 | 125.36 | 0.41 | Distribution | N/A | issuer: BlackRock historical | no |
+| IYH | 2026-12-21 | 60,058,492.8 | -14,580,606.6 | 274,891,089.35 | 698,433,671.5 | 0.0127 | 0.0503 | 0.68 | 0.87 | 0.41 | 1.35 | 75.08 | 0.41 | Accumulation | N/A | issuer: BlackRock historical | no |
+| IYR | 2026-12-21 | 35,387,780.05 | -50,989,033.95 | 193,724,429.5 | -36,477,660.7 | 0.0083 | 0.0473 | 0.4 | 0.54 | 0.34 | 3.14 | 101.12 | 0.34 | Accumulation | N/A | issuer: BlackRock historical | no |
+| IYW | 2026-12-21 | -22,675,606 | -51,949,708.65 | 160,909,353.15 | -29,311,750.25 | -0.001 | -0.0107 | -0.14 | -0.36 | 0.59 | 11 | 226.78 | 0.59 | Price Up / Flow Out | N/A | issuer: BlackRock historical | no |
+| JNK | 2026-12-18 | 182,791,962 | 364,850,429.8 | -19,313,776 | -331,798,884.4 | 0.0262 | -0.0072 | 1.65 | 1.82 | 0.24 | -0.37 | 91.51 | 0.24 | Distribution | inflow | issuer: State Street / SPDR navhist | yes |
+| LQD | 2026-12-21 | 195,587,521.9 | 637,959,227.3 | 2,362,665,792.3 | 8,017,604,542.5 | 0.0056 | 0.0698 | 0.3 | 0.1 | -0.22 | -0.69 | 102.97 | -0.22 | Buying Weakness | neutral | issuer: BlackRock historical | no |
+| MBB | 2026-12-21 | 0 | -82,592,741.4 | -950,708,291.8 | -2,959,082,288.3 | 0 | -0.027 | 0.5 | 0.42 | -0.36 | -1.02 | 90.66 | -0.36 | Distribution | N/A | issuer: BlackRock historical | no |
+| MUB | 2026-12-21 | 122,017,363.2 | 1,022,689,652.6 | 266,345,718.1 | 6,955,839,898.4 | 0.0023 | 0.0099 | 0.54 | -0.02 | -0.34 | -1.59 | 101.86 | -0.34 | Buying Weakness | N/A | issuer: BlackRock historical | no |
+| NLR | 2026-12-21 | -16,850,900.75 | -57,042,874.02 | -198,615,534.16 | -441,381,819.32 | -0.0067 | -0.0696 | -0.87 | -1.44 | -0.62 | 9.59 | 83.77 | -0.62 | Price Up / Flow Out | outflow | issuer: VanEck history | no |
+| QUAL | 2026-12-21 | -24,235,506.9 | -439,759,509.45 | -1,494,549,798.7 | -927,208,045.25 | -0.0005 | -0.0327 | 0.54 | -0.08 | 0.2 | 3.82 | 53.85 | 0.2 | Price Up / Flow Out | outflow | issuer: BlackRock historical | no |
+| SGOV | 2026-12-21 | 707,075,752.65 | 1,416,975,484.85 | 6,861,962,259.5 | 14,577,923,674.15 | 0.0056 | 0.0563 | 0.54 | 0.83 | 0.01 | -0.34 | 100.3 | 0.01 | Buying Weakness | neutral | issuer: BlackRock historical | no |
+| SHY | 2026-12-21 | 24,311,504.4 | 89,711,000.2 | -6,754,148.8 | 392,341,874.3 | 0.0009 | -0.0002 | 0.28 | 0.01 | -0.07 | -0.69 | 81.05 | -0.07 | Price Weakness Without Confirmed Outflow | neutral | issuer: BlackRock historical | no |
+| SLV | 2026-12-21 | 235,051,641.6 | 252,315,075.3 | -19,471,126.05 | 428,853,355.85 | 0.0111 | 0.0002 | 3.12 | 3.66 | -1.58 | 2.52 | 37.9 | -1.58 | Price-Led Move | N/A | issuer: BlackRock historical | no |
+| SMH | 2026-12-21 | -326,089,584.75 | 599,034,623.12 | -924,164,187.85 | 3,628,572,079.6 | -0.0053 | -0.011 | -0.35 | -0.55 | -0.99 | 16.47 | 465.93 | -0.99 | Price Up / Flow Out | neutral | issuer: VanEck history | no |
+| SOXX | 2026-12-21 | -427,734,342.9 | 717,076,784.1 | 6,600,578,901.65 | 6,052,170,814.5 | -0.0095 | 0.1878 | -0.67 | -0.51 | -0.82 | 19.55 | 147.52 | -0.82 | Accumulation | neutral | issuer: BlackRock historical | no |
+| SPY | 2026-12-18 | 5,087,978,504 | -5,621,699,222.8 | -12,447,888,946.6 | -19,834,607,402.15 | 0.0069 | -0.0162 | 1.32 | 1.36 | 1.15 | 1.61 | 727.39 | 1.15 | Price Up / Flow Out | outflow | issuer: State Street / SPDR navhist | yes |
+| TLT | 2026-12-21 | 847,522,268.6 | 2,156,159,705.1 | 4,687,072,093.1 | 5,992,643,585.2 | 0.0164 | 0.0833 | 1.45 | 1.67 | -0.45 | -1.8 | 79.98 | -0.45 | Buying Weakness | inflow | issuer: BlackRock historical | no |
+| XAR | 2026-12-18 | 0 | 5,674,396.33 | -8,553,855.37 | -434,873,127.75 | 0 | -0.0018 | 0.02 | 0.16 | 2.62 | 9.54 | 235.72 | 2.62 | Price Up / Flow Out | N/A | issuer: State Street / SPDR navhist | yes |
+| XLB | 2026-12-18 | -22,036,892.4 | -33,163,473.55 | -232,800,006.75 | -277,502,933 | -0.0029 | -0.0264 | -0.16 | -0.29 | 1.01 | -0.93 | 48.96 | 1.01 | Distribution | outflow | issuer: State Street / SPDR navhist | yes |
+| XLC | 2026-12-18 | 153,875,170.8 | -238,164,545.45 | -376,613,897 | 107,508,682.6 | 0.0068 | -0.0163 | 1.81 | 1.05 | 2.58 | 10.93 | 113.99 | 2.58 | Price Up / Flow Out | neutral | issuer: State Street / SPDR navhist | yes |
+| XLE | 2026-12-18 | -21,027,678.35 | -782,070,465.5 | -900,462,723.4 | -1,440,622,910.95 | -0.0006 | -0.0248 | 0.14 | 0.01 | 2.32 | -1.38 | 60.05 | 2.32 | Distribution | outflow | issuer: State Street / SPDR navhist | yes |
+| XLF | 2026-12-18 | -181,142,751.9 | -522,685,190.45 | -670,524,117.4 | -2,197,574,784.15 | -0.0037 | -0.0127 | -0.52 | -0.41 | 1.22 | -1.21 | 54.91 | 1.22 | Distribution | neutral | issuer: State Street / SPDR navhist | yes |
+| XLI | 2026-12-18 | 107,851,543.15 | 91,990,797.05 | -537,203,036.75 | 92,765,354.45 | 0.0037 | -0.0184 | 0.75 | 0.64 | 1.43 | 2.86 | 165.98 | 1.43 | Price Up / Flow Out | neutral | issuer: State Street / SPDR navhist | yes |
+| XLK | 2026-12-18 | 117,731,747 | -244,886,450.1 | 1,650,654,732 | 5,830,815,453.9 | 0.001 | 0.0152 | 0.13 | 0.09 | 1.69 | 4.72 | 168.27 | 1.69 | Accumulation | outflow | issuer: State Street / SPDR navhist | yes |
+| XLP | 2026-12-18 | -4,455,396.8 | -334,513,292.55 | 578,211,216.85 | 69,880,295.4 | -0.0003 | 0.0401 | -0.14 | -0.03 | 1.27 | -0.8 | 89.14 | 1.27 | Buying Weakness | neutral | issuer: State Street / SPDR navhist | yes |
+| XLRE | 2026-12-18 | -11,071,360 | 2,425,919.8 | 24,715,287.95 | 221,933,183.45 | -0.0013 | -0.0086 | -0.08 | -0.23 | 0.2 | 3.31 | 44.3 | 0.2 | Price Up / Flow Out | neutral | issuer: State Street / SPDR navhist | yes |
+| XLU | 2026-12-18 | -169,730,196.5 | -326,319,591.5 | -498,196,462.65 | -170,461,538.4 | -0.0075 | -0.022 | -1.67 | -1.06 | 0.59 | -0.09 | 42.97 | 0.59 | Quiet Redemption | neutral | issuer: State Street / SPDR navhist | yes |
+| XLV | 2026-12-18 | 106,806,418.2 | 114,945,742 | -1,393,177,999.45 | -4,583,581.85 | 0.0023 | -0.0291 | 0.93 | 0.51 | 0.14 | 0.33 | 178.04 | 0.14 | Price Up / Flow Out | neutral | issuer: State Street / SPDR navhist | yes |
+| XLY | 2026-12-18 | 147,036,687.5 | -183,993,655.95 | -271,065,393.8 | -756,664,872.6 | 0.0067 | -0.0114 | 0.86 | 1.03 | 2 | 1.54 | 117.67 | 2 | Price Up / Flow Out | neutral | issuer: State Street / SPDR navhist | yes |
 
 ## Market breadth
 
-Observation date: 2026-12-18 · 503 constituents, 501 priced rows. An indicator that the source does not carry, or that is older than this session, is published as N/A with an explicit status; no value is inferred or zero-filled.
+Observation date: 2026-12-21 · null constituents, null priced rows. An indicator that the source does not carry, or that is older than this session, is published as N/A with an explicit status; no value is inferred or zero-filled.
 
 | Indicator | Value | Unit | Observed | Status |
 | --- | --- | --- | --- | --- |
-| Advancers | 404 | count | 2026-12-18 | Available |
-| Decliners | 97 | count | 2026-12-18 | Available |
-| Advance/decline ratio | 4.165 | ratio | 2026-12-18 | Available |
-| New 52-week highs | 0 | count | 2026-12-18 | Available |
-| New 52-week lows | 1 | count | 2026-12-18 | Available |
-| % above 50-day average | 41.45 | percent | 2026-12-18 | Available |
-| % above 200-day average | 50.1 | percent | 2026-12-18 | Available |
-| % up over 20 sessions | 52.5 | percent | 2026-12-18 | Available |
+| Advancers | N/A | count | N/A | Not reported |
+| Decliners | N/A | count | N/A | Not reported |
+| Advance/decline ratio | N/A | ratio | N/A | Not reported |
+| New 52-week highs | N/A | count | N/A | Not reported |
+| New 52-week lows | N/A | count | N/A | Not reported |
+| % above 50-day average | N/A | percent | N/A | Not reported |
+| % above 200-day average | N/A | percent | N/A | Not reported |
+| % up over 20 sessions | N/A | percent | N/A | Not reported |
 | % above 20-day average | N/A | percent | N/A | Not reported |
 | Breadth score | N/A | score | N/A | Not reported |
-| S&P 500 close | 7,301.33 | USD | 2026-12-18 | Available |
-| S&P 500 20-session return | 1.75 | percent | 2026-12-18 | Available |
+| S&P 500 close | N/A | USD | N/A | Not reported |
+| S&P 500 20-session return | N/A | percent | N/A | Not reported |
 | Sector breadth | N/A | percent | 2026-11-09 | Stale |
