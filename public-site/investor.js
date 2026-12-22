@@ -63,7 +63,11 @@ const UNIVERSE_SNAPSHOT = "assets/universe-markets.json";
 const UNIVERSE_REFRESH_MS = 15 * 60 * 1000;
 // Phase 2D interactive chart: market-chart.js exposes a global namespace so the
 // page still loads without a build step; lightweight-charts is vendored under assets/vendor.
-const marketChart = globalThis.AegisMarketChart;
+// Re-resolve it at render/activation time as well: the classic script installs
+// `AegisMarketChart` on globalThis, and a module that evaluates before it (or a
+// script that arrives late) must not stay stuck on a permanent undefined.
+let marketChart = globalThis.AegisMarketChart;
+const resolveMarketChart = () => (marketChart = marketChart || globalThis.AegisMarketChart);
 let chartController = null;
 let equityChartController = null;
 const historyCache = new Map();
@@ -577,6 +581,7 @@ async function activateMarketsChart() {
   const plot = $("[data-market-chart]");
   const legend = $("[data-chart-legend]");
   if (!status || !plot) return;
+  resolveMarketChart();
   if (!marketChart) {
     status.classList.add("error");
     status.textContent = "The chart module did not load; market history cannot be drawn.";
@@ -702,6 +707,7 @@ async function activateEquityChart() {
   const plot = $("[data-equity-market-chart]");
   const legend = $("[data-equity-chart-legend]");
   if (!status || !plot) return;
+  resolveMarketChart();
   if (!marketChart) {
     status.classList.add("error");
     status.textContent = "The chart module did not load; company history cannot be drawn.";
@@ -1130,6 +1136,7 @@ const pages = { overview, news: newsPage, markets: marketsPage, sectors: sectorP
 
 function render(navigate = false) {
   if (!loaded) return;
+  resolveMarketChart();
   const hash = location.hash.slice(1);
   const page = Object.hasOwn(aliases, hash) ? aliases[hash] : Object.hasOwn(pages, hash) ? hash : "overview";
   document.title = (page === "overview" ? "" : nav[page] + " · ") + "AEGIS Market Intelligence";
@@ -1262,6 +1269,7 @@ document.addEventListener("submit", async event => {
   if (kind === "equity") {
     state.equitySymbol = symbol;
     state.equityWindow = "max";
+    resolveMarketChart();
     result.innerHTML = equityChartMarkup(symbol);
     await activateEquityChart();
     return;

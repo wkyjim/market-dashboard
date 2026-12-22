@@ -6,20 +6,21 @@
   <meta name="description" content="Global markets, sector rotation, investment research and risk from AEGIS Market Intelligence.">
   <meta name="color-scheme" content="dark">
   <title>AEGIS Market Intelligence</title>
-  <link rel="icon" href="assets/images/aegis/investor-avatar.webp?v=5ad2029871679e4f">
-  <link rel="stylesheet" href="investor.css?v=5ad2029871679e4f">
-  <script src="config.js?v=5ad2029871679e4f" defer></script>
+  <link rel="icon" href="assets/images/aegis/investor-avatar.webp?v=2f8ee6d7b4056c95">
+  <link rel="stylesheet" href="investor.css?v=2f8ee6d7b4056c95">
+  <script src="config.js?v=2f8ee6d7b4056c95" defer></script>
   <!-- Vendored TradingView lightweight-charts v4.2.3 (Apache-2.0; see assets/vendor/lightweight-charts.LICENSE.txt) -->
-  <script src="assets/vendor/lightweight-charts.standalone.production.js?v=5ad2029871679e4f" defer></script>
-  <script src="market-chart.js?v=5ad2029871679e4f" defer></script>
-  <script src="investor.js?v=5ad2029871679e4f" type="module"></script>
+  <script src="assets/vendor/lightweight-charts.standalone.production.js?v=2f8ee6d7b4056c95" defer></script>
+  <!-- market-chart.js stays a synchronous classic script so it installs AegisMarketChart before investor.js evaluates. -->
+  <script src="market-chart.js?v=2f8ee6d7b4056c95"></script>
+  <script src="investor.js?v=2f8ee6d7b4056c95" type="module"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
     <div class="mast-inner">
       <a class="brand" href="#overview" aria-label="AEGIS Market Intelligence overview">
-        <img src="assets/images/aegis/investor-avatar.webp?v=5ad2029871679e4f" alt="" width="42" height="42">
+        <img src="assets/images/aegis/investor-avatar.webp?v=2f8ee6d7b4056c95" alt="" width="42" height="42">
         <span><strong>AEGIS</strong><small>MARKET INTELLIGENCE</small></span>
       </a>
       <div class="vintage" id="vintage"><span>Loading research dates…</span></div>

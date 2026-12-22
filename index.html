@@ -11,7 +11,8 @@
   <script src="config.js" defer></script>
   <!-- Vendored TradingView lightweight-charts v4.2.3 (Apache-2.0; see assets/vendor/lightweight-charts.LICENSE.txt) -->
   <script src="assets/vendor/lightweight-charts.standalone.production.js" defer></script>
-  <script src="market-chart.js" defer></script>
+  <!-- market-chart.js stays a synchronous classic script so it installs AegisMarketChart before investor.js evaluates. -->
+  <script src="market-chart.js"></script>
   <script src="investor.js" type="module"></script>
 </head>
 <body>
