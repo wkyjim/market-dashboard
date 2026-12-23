@@ -66,9 +66,6 @@ BREADTH_INDICATORS = (
     ("S&P 500 20-session return", "spxReturn20dPct", ("index", "spxReturn20dPct"), "percent", "number", 2),
     ("Sector breadth", "sectorBreadth", ("sectorBreadth",), "percent", "number", 2),
 )
-# Indicators the source schema does not carry, or that are stale. A number here would be a
-# fabrication, so the gate refuses one.
-UNAVAILABLE_BREADTH = frozenset({"pctAbove20dma", "breadthScore", "sectorBreadth"})
 FLOW_AVAILABILITY_FIELDS = (
     "flow1d", "flow5d", "flow20d", "flow60d", "flowPctAum1d", "flowPctAum20d", "flowPctAum60d",
     "z20", "z60", "return1dPct", "return20dPct", "price", "flowState", "signalState",
@@ -294,38 +291,226 @@ def validate_flows_table(table, cutoff=None):
     return table
 
 
+BREADTH_SECTOR_STATUSES = ("AVAILABLE", "STALE", "UNAVAILABLE")
+BREADTH_LEGACY_SOURCES = ("legacy", "v2_raw", "derived_counts", "unavailable")
+BREADTH_LEGACY_KEYS = {
+    "pct_above_50d": "pctAbove50d",
+    "pct_above_200d": "pctAbove200d",
+    "pct_positive_20d": "pctPositive20d",
+}
+
+
+def _get_path(table, path):
+    value = table
+    for step in path:
+        value = value.get(step) if isinstance(value, dict) else None
+    return value
+
+
+def _text_or_none(value, field):
+    if value is None:
+        return None
+    if not isinstance(value, str):
+        raise ValueError("Invalid public " + field)
+    return value
+
+
+def _assert_flag(value, field):
+    if value is not None and not isinstance(value, bool):
+        raise ValueError("Invalid public " + field)
+    return value
+
+
+def breadth_indicator_status(table, key, path):
+    """Mirror scripts/investor-data.mjs breadthIndicatorStatus."""
+    if key == "sectorBreadth":
+        status = table.get("sectorBreadthStatus")
+        observed = table.get("sectorBreadthObservationDate")
+        if status == "AVAILABLE":
+            return None, observed or "N/A", "Available · sector table"
+        if status == "STALE":
+            return None, observed or "N/A", "Stale"
+        return None, "N/A", "Not published"
+    value = _get_path(table, path)
+    if value is not None:
+        return value, table["observationDate"], "Available"
+    return None, "N/A", "Not reported"
+
+
 def validate_breadth_table(table):
-    """Refuse a structured breadth table that breaks the data contract."""
+    """Refuse a structured breadth table that breaks the Breadth v2 contract."""
     if not isinstance(table, dict):
         raise ValueError("Invalid public breadthTable")
-    _day(table.get("observationDate"), "breadthTable observationDate")
+    observed = _day(table.get("observationDate"), "breadthTable observationDate")
+    # Legacy published editions (before Breadth v2 exporter sync) carry only the
+    # old projection keys. They stay accepted as immutable published history; new
+    # exporter output must carry the full honest contract below.
+    legacy_format = "rawObservationDate" not in table and "legacyMetricsSource" not in table
+    if legacy_format:
+        raw_observed = observed
+        latest_complete = observed
+    else:
+        raw_observed = _day(table.get("rawObservationDate"), "breadthTable rawObservationDate")
+        latest_complete = _day(table.get("latestCompleteObservationDate"),
+                               "breadthTable latestCompleteObservationDate")
+        if raw_observed < observed or latest_complete > raw_observed:
+            raise ValueError("Invalid public breadthTable observation dates")
     availability = table.get("availability")
     if not isinstance(availability, dict):
         raise ValueError("Missing public breadth availability flags")
-    for field in UNAVAILABLE_BREADTH:
-        if table.get(field) is not None:
-            raise ValueError("Public breadth " + field + " must be null; the source has no such column")
-        if availability.get(field) is not False:
-            raise ValueError("Public breadth availability must be false for " + field)
-    participation = table.get("movingAverageParticipation") or {}
-    if participation.get("pctAbove20dma") is not None:
-        raise ValueError("Public breadth pctAbove20dma must be null; the source has no such column")
-    for field in ("pctAbove50d", "pctAbove200d", "pctPositive20d"):
-        _number(participation.get(field), field, 0, 100)
+    if any(not isinstance(value, bool) for value in availability.values()):
+        raise ValueError("Invalid public breadth availability flags")
+    universe = table.get("universe") or {}
     advance = table.get("advanceDecline") or {}
-    advancers, decliners = advance.get("advancers"), advance.get("decliners")
-    ratio = advance.get("advanceDeclineRatio")
-    price_rows = (table.get("universe") or {}).get("priceRows")
+    highs = table.get("highsLows") or {}
+    participation = table.get("movingAverageParticipation") or {}
+    index = table.get("index") or {}
+    changes = table.get("changes") or {}
+    divergence = table.get("divergence") or {}
+    mcclellan = table.get("mcclellan") or {}
+    thrust = table.get("thrust") or {}
+
+    def _count(value, field, low=0):
+        if value is None:
+            return None
+        if isinstance(value, bool) or not isinstance(value, int):
+            raise ValueError("Invalid public " + field)
+        if low is not None and value < low:
+            raise ValueError("Out-of-range public " + field)
+        return value
+
+    advancers = _count(advance.get("advancers"), "advancers")
+    decliners = _count(advance.get("decliners"), "decliners")
+    price_rows = _count(universe.get("priceRows"), "priceRows")
+    ratio = _number(advance.get("advanceDeclineRatio"), "advanceDeclineRatio", 0)
     if None not in (advancers, decliners, price_rows) and advancers + decliners > price_rows:
         raise ValueError("Public advancers plus decliners exceed the priced universe")
     if None not in (advancers, decliners, ratio) and decliners:
         if abs(ratio - advancers / decliners) >= 0.002:
             raise ValueError("Public advance/decline ratio disagrees with its counts")
-    status = table.get("sectorBreadthStatus")
-    if status not in ("STALE", "AVAILABLE_NOT_PUBLISHED", "UNAVAILABLE"):
+
+    for field in ("pctAbove50d", "pctAbove200d", "pctPositive20d", "pctAbove20dma"):
+        _number(participation.get(field), field, 0, 100)
+    _number(index.get("spxClose"), "spxClose", 0)
+    _number(index.get("spxReturn20dPct"), "spxReturn20dPct", -100, 100)
+    for field in ("breadth50dChange5d", "breadth50dChange20d", "breadth200dChange5d",
+                  "breadth200dChange20d", "breadthScoreChange5d", "breadthScoreChange20d"):
+        _number(changes.get(field), field, -100, 100)
+    _number(divergence.get("priceBreadthDivergence"), "priceBreadthDivergence", -100, 100)
+    _number(divergence.get("standardizedDivergence"), "standardizedDivergence", -10, 10)
+    for field in ("negativeDivergence", "bullishDivergence", "bearishDivergence",
+                  "spxBreadthBearishDivergence20dma"):
+        _assert_flag(divergence.get(field), field)
+    _number(mcclellan.get("oscillator"), "mcclellan oscillator", -10000, 10000)
+    _number(mcclellan.get("summationIndex"), "mcclellan summationIndex", -1e9, 1e9)
+    _number(thrust.get("ratio"), "thrust ratio", 0, 1)
+    _assert_flag(thrust.get("flag"), "thrust flag")
+
+    legacy_source = table.get("legacyMetricsSource")
+    legacy_complete = all(participation.get(flag) is not None
+                          for flag in BREADTH_LEGACY_KEYS.values())
+    if legacy_format:
+        legacy_source = {key: ("legacy" if participation.get(flag) is not None else "unavailable")
+                         for key, flag in BREADTH_LEGACY_KEYS.items()}
+    elif not isinstance(legacy_source, dict) or set(legacy_source) != set(BREADTH_LEGACY_KEYS):
+        raise ValueError("Invalid public breadth legacy metric sources")
+    for source in legacy_source.values():
+        if source not in BREADTH_LEGACY_SOURCES:
+            raise ValueError("Invalid public breadth legacy metric source")
+    if legacy_format:
+        table["legacyMetricsComplete"] = legacy_complete
+        table["legacyRowMissing"] = not legacy_complete
+    if legacy_complete != (table.get("legacyMetricsComplete") is True):
+        raise ValueError("Public breadth legacy completeness disagrees with its metrics")
+    if not isinstance(table.get("legacyRowMissing"), bool):
+        raise ValueError("Invalid public breadth legacyRowMissing flag")
+    if not legacy_complete and table.get("legacyRowMissing") is not True:
+        raise ValueError("A breadth row with NULL legacy metrics must be marked legacyRowMissing")
+    for legacy_key, flag in BREADTH_LEGACY_KEYS.items():
+        available = participation.get(flag) is not None
+        if available != (legacy_source[legacy_key] != "unavailable"):
+            raise ValueError("Public breadth legacy metric source disagrees with " + flag)
+
+    score = _number(table.get("breadthScore"), "breadthScore", 0, 100)
+    score_status = _text_or_none(table.get("breadthScoreStatus"), "breadthScoreStatus")
+    if score is not None and score_status != "OK":
+        raise ValueError("Public breadth breadthScore carries a value without breadthScoreStatus OK")
+    if score is None and score_status == "OK":
+        raise ValueError("Public breadth breadthScore is null while breadthScoreStatus is OK")
+
+    expected_availability = {
+        "constituents": universe.get("constituents") is not None,
+        "advancers": advancers is not None,
+        "decliners": decliners is not None,
+        "advanceDeclineRatio": ratio is not None,
+        "newHighs": highs.get("newHighs") is not None,
+        "newLows": highs.get("newLows") is not None,
+        "pctAbove50d": participation.get("pctAbove50d") is not None,
+        "pctAbove200d": participation.get("pctAbove200d") is not None,
+        "pctPositive20d": participation.get("pctPositive20d") is not None,
+        "pctAbove20dma": participation.get("pctAbove20dma") is not None,
+        "breadthScore": score is not None,
+    }
+    for key, expected in expected_availability.items():
+        if availability.get(key) is not expected:
+            raise ValueError("Public breadth availability disagrees for " + key)
+
+    sector_status = table.get("sectorBreadthStatus")
+    if sector_status not in BREADTH_SECTOR_STATUSES:
         raise ValueError("Invalid public sector breadth status")
-    if status == "STALE":
-        _day(table.get("sectorBreadthObservationDate"), "sectorBreadthObservationDate")
+    sector = table.get("sectorBreadth")
+    sector_observed = table.get("sectorBreadthObservationDate")
+    if availability.get("sectorBreadth") is not (sector is not None):
+        raise ValueError("Public breadth availability disagrees for sectorBreadth")
+    if sector_status == "UNAVAILABLE":
+        if sector is not None or sector_observed is not None:
+            raise ValueError("Unavailable sector breadth still carries a value or date")
+    elif legacy_format and sector_status == "STALE" and sector is None:
+        _day(sector_observed, "sectorBreadthObservationDate")
+    else:
+        _day(sector_observed, "sectorBreadthObservationDate")
+        if not isinstance(sector, dict) or not sector.get("sectors"):
+            raise ValueError("Sector breadth block has no sector rows")
+        if sector.get("status") != sector_status or sector.get("observationDate") != sector_observed:
+            raise ValueError("Sector breadth block disagrees with the table status")
+        if sector_status == "STALE" and not sector_observed < observed:
+            raise ValueError("Sector breadth is STALE without an older observation date")
+        if sector_status == "AVAILABLE" and sector_observed < observed:
+            raise ValueError("Sector breadth is AVAILABLE while older than the breadth row")
+        seen = set()
+        for item in sector["sectors"]:
+            if not isinstance(item, dict):
+                raise ValueError("Invalid public sector breadth row")
+            name = item.get("sector")
+            if not isinstance(name, str) or not name.strip() or name in seen:
+                raise ValueError("Sector breadth has an empty or duplicate sector")
+            seen.add(name)
+            if item.get("observationDate") != sector_observed or item.get("stale") is not (
+                    sector_status == "STALE"):
+                raise ValueError("Sector breadth row date/stale flag disagrees: " + str(name))
+            for field in ("pctAbove20dma", "pctAbove50d", "pctAbove200d", "pctPositive20d",
+                          "pctNear52wHigh", "pctNear52wLow"):
+                _number(item.get(field), "sector " + field, 0, 100)
+            _number(item.get("advanceDeclineRatio"), "sector advanceDeclineRatio", 0)
+            item_score = _number(item.get("breadthScore"), "sector breadthScore", 0, 100)
+            if item_score is not None and item.get("breadthScoreStatus") != "OK":
+                raise ValueError("Sector breadth score carries a value without breadthScoreStatus OK")
+            if item_score is None and item.get("breadthScoreStatus") == "OK":
+                raise ValueError("Sector breadth score is null while breadthScoreStatus is OK")
+
+    history = table.get("history")
+    if not isinstance(history, list):
+        raise ValueError("Invalid public breadth history")
+    for point in history:
+        if not isinstance(point, dict):
+            raise ValueError("Invalid public breadth history")
+        day = _day(point.get("date"), "breadth history date")
+        if day > raw_observed:
+            raise ValueError("Public breadth history is newer than the raw observation date")
+        _number(point.get("advanceDeclineRatio"), "history ratio", 0)
+        for field in ("pctAbove20dma", "pctAbove50d", "pctAbove200d", "pctPositive20d",
+                      "breadthScore"):
+            _number(point.get(field), "history " + field, 0, 100)
     return table
 
 
@@ -363,19 +548,9 @@ def reconcile_breadth_table(table, markdown):
     for cells, (label, key, path, unit, kind, digits) in zip(rows, BREADTH_INDICATORS):
         if len(cells) != 5:
             raise ValueError("Public market breadth table row width is invalid")
-        value = table
-        for step in path:
-            value = value.get(step) if isinstance(value, dict) else None
-        available = value is not None
+        value, observed, status = breadth_indicator_status(table, key, path)
         if cells[0] != label or cells[2] != unit:
             raise ValueError("Public market breadth row is out of contract order: " + label)
-        if available:
-            observed, status = table["observationDate"], "Available"
-        elif key == "sectorBreadth":
-            observed = table.get("sectorBreadthObservationDate") or "N/A"
-            status = "Stale" if table.get("sectorBreadthStatus") == "STALE" else "Not published"
-        else:
-            observed, status = "N/A", "Not reported"
         if cells[3] != observed or cells[4] != status:
             raise ValueError("Public market breadth availability disagrees for " + label)
         _assert_number_cell(cells[1], value, key, digits)
